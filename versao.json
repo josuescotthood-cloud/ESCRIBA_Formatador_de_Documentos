@@ -1,13 +1,13 @@
 {
-  "versao": "1.0.0",
-  "html": "formatador_documentos_v1.html",
+  "versao": "1.2.5",
+  "html": "formatador_documentos_v1_2_5.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1.html",
+    "formatador_documentos_v1_2_5.html",
     "manifest.json",
     "sw.js",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "v1.0.0 - Formatador de Documentos Policiais (Oficios, Cautelares, Relatorios, Portarias) com painel em 4 fases, cadastros permanentes, busca web de varas/foros, juntada de imagens posicionavel, marca d'agua em escala de cinza transparente e integracao automatica com Livro de Oficios (:8086), Painel de Controle (:8085) e Custodia FAV (:8083)."
+  "notas": "Assinaturas sempre lado a lado (1 a 3+ inclusive vitima/suspeito), lista editavel de condicao para participantes e sincronizacao automatica das portas reais com o ESCRIBA HUB."
 }

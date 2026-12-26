@@ -321,29 +321,30 @@
     }
     .doc-header {
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
+      text-align: center;
       border-bottom: 2px solid #111827;
-      padding-bottom: 8px;
+      padding-bottom: 9px;
       margin-bottom: 14px;
     }
     .doc-header-logo {
-      width: 58px;
-      height: 58px;
+      width: 66px;
+      height: 66px;
       object-fit: contain;
-      flex-shrink: 0;
+      display: block;
+      margin: 0 auto 6px auto;
     }
     .doc-header-text {
-      flex: 1;
+      width: 100%;
       text-align: center;
       font-family: "Segoe UI", Arial, sans-serif;
-      line-height: 1.25;
+      line-height: 1.28;
     }
-    .doc-header-text .org { font-size: 10pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
-    .doc-header-text .reg { font-size: 9.5pt; font-weight: 600; }
-    .doc-header-text .del { font-size: 10.5pt; font-weight: 800; text-transform: uppercase; }
-    .doc-header-text .end { font-size: 8pt; color: #374151; margin-top: 2px; }
+    .doc-header-text .est,
+    .doc-header-text .org,
+    .doc-header-text .reg { font-size: 12pt; font-weight: 400; text-transform: uppercase; letter-spacing: 0.3px; }
+    .doc-header-text .del { font-size: 12pt; font-weight: 700; text-transform: uppercase; letter-spacing: 0.3px; }
 
     .doc-epigrafe {
       font-weight: 700;
@@ -355,14 +356,38 @@
       text-align: right;
       margin-bottom: 12px;
     }
-    .doc-meta-box {
-      border: 1px solid #9ca3af;
-      background: rgba(248, 250, 252, 0.85);
-      padding: 7px 10px;
+    .doc-meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 7px;
       margin-bottom: 14px;
-      font-size: 10.5pt;
-      line-height: 1.4;
       font-family: "Segoe UI", Arial, sans-serif;
+      page-break-inside: avoid;
+    }
+    .doc-info-box {
+      border: 1px solid #9ca3af;
+      border-top: 3px solid #1e3a8a;
+      border-radius: 4px;
+      background: rgba(248, 250, 252, 0.9);
+      padding: 5px 9px;
+      line-height: 1.3;
+    }
+    .doc-info-box-full {
+      grid-column: 1 / -1;
+    }
+    .doc-info-lbl {
+      font-size: 7.5pt;
+      font-weight: 800;
+      text-transform: uppercase;
+      color: #475569;
+      letter-spacing: 0.4px;
+      margin-bottom: 2px;
+    }
+    .doc-info-val {
+      font-size: 10pt;
+      font-weight: 700;
+      color: #0f172a;
+      word-break: break-word;
     }
     .doc-destinatario {
       margin-bottom: 14px;
@@ -381,42 +406,142 @@
       white-space: pre-wrap;
     }
     .doc-figure {
-      margin: 12px 0;
+      margin: 14px 0;
       page-break-inside: avoid;
+    }
+    .doc-figure-frame {
+      display: inline-block;
+      max-width: 100%;
+      border: 1.5px solid #475569;
+      border-radius: 5px;
+      background: #ffffff;
+      padding: 8px 10px 7px;
+      box-sizing: border-box;
+    }
+    .doc-figure-frame.moldura-destaque {
+      border: 1.5px solid #1e3a8a;
+      background: #f8fafc;
+      box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+    }
+    .doc-figure-frame.moldura-simples {
+      border: 1px solid #cbd5e1;
+      padding: 5px;
+    }
+    .doc-figure-title {
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 9.5pt;
+      font-weight: 700;
+      color: #0f172a;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 4px;
+      margin-bottom: 7px;
+      text-align: center;
     }
     .doc-figure img {
       display: block;
-      max-height: 480px;
+      max-width: 100%;
+      max-height: 470px;
       object-fit: contain;
-      border: 1px solid #cbd5e1;
-      border-radius: 3px;
+      margin: 0 auto;
+      border-radius: 2px;
     }
     .doc-figure-cap {
-      font-size: 9.5pt;
-      color: #374151;
-      font-style: italic;
-      margin-top: 4px;
-    }
-    .doc-assinatura {
-      margin-top: 28px;
-      text-align: center;
-      page-break-inside: avoid;
-    }
-    .doc-ass-govbr {
-      display: inline-block;
-      border: 1px dashed #64748b;
-      background: rgba(241, 245, 249, 0.7);
-      padding: 8px 22px;
-      border-radius: 4px;
-      font-family: "Segoe UI", Arial, sans-serif;
       font-size: 9pt;
       color: #334155;
-      margin-bottom: 8px;
+      font-style: italic;
+      margin-top: 5px;
+      text-align: center;
+    }
+    .a4-sheet {
+      display: flex;
+      flex-direction: column;
+    }
+    .a4-content {
+      flex: 1 0 auto;
+    }
+    .doc-sheet-footer {
+      margin-top: 22px;
+      padding-top: 6px;
+      border-top: 1px solid #94a3b8;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.5pt;
+      color: #374151;
+    }
+    .doc-sheet-footer-info {
+      text-align: left;
+      line-height: 1.3;
+    }
+    .doc-sheet-footer-page {
+      text-align: right;
+      font-weight: 700;
+      white-space: nowrap;
+      color: #1e293b;
+    }
+    .doc-assinaturas-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px 14px;
+      margin-top: 28px;
+      align-items: end;
+      page-break-inside: avoid;
+    }
+    .doc-assinaturas-row.cols-1 {
+      grid-template-columns: minmax(220px, 360px);
+      justify-content: center;
+    }
+    .doc-assinaturas-row.cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .doc-assinaturas-row.cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px 10px;
+    }
+    .doc-assinaturas-row.coluna {
+      grid-template-columns: minmax(240px, 380px);
+      justify-content: center;
+    }
+    .doc-assinaturas-row.direita {
+      grid-template-columns: minmax(240px, 360px);
+      justify-content: end;
+    }
+    .doc-ass-topo {
+      font-size: 10pt;
+      margin-bottom: 6px;
+      font-style: italic;
+    }
+    .block-card.is-sig {
+      border-left: 4px solid #15803d;
+    }
+    .doc-assinatura {
+      min-width: 0;
+      text-align: center;
+      page-break-inside: avoid;
+      word-wrap: break-word;
+      overflow-wrap: anywhere;
+    }
+    .doc-ass-govbr {
+      display: block;
+      border: 1px dashed #64748b;
+      background: rgba(241, 245, 249, 0.78);
+      padding: 7px 8px;
+      border-radius: 4px;
+      font-family: "Segoe UI", Arial, sans-serif;
+      font-size: 8.2pt;
+      line-height: 1.32;
+      color: #1e293b;
+      overflow-wrap: anywhere;
     }
     .doc-ass-linha {
-      width: 280px;
+      width: 92%;
+      max-width: 240px;
       border-top: 1px solid #111827;
-      margin: 28px auto 4px;
+      margin: 24px auto 5px;
     }
 
     .app-footer {
@@ -473,16 +598,27 @@
     .status-ok { background: #dcfce7; color: #166534; }
 
     @media print {
-      @page { size: A4 portrait; margin: 15mm 15mm 15mm 20mm; }
+      @page {
+        size: A4 portrait;
+        margin: 15mm 15mm 20mm 20mm;
+        @bottom-right {
+          content: "Página " counter(page) " de " counter(pages);
+          font-family: "Segoe UI", Arial, sans-serif;
+          font-size: 8.5pt;
+          font-weight: 700;
+          color: #334155;
+        }
+      }
       body { background: #ffffff !important; }
       .aop-header, .sidebar, .preview-toolbar, .app-footer, .modal-bg, .toast { display: none !important; }
       .workspace { display: block !important; margin: 0 !important; padding: 0 !important; }
       .preview-wrap { background: #ffffff !important; padding: 0 !important; min-height: auto !important; }
       .a4-sheet {
+        display: block !important;
         width: 100% !important;
         min-height: auto !important;
         box-shadow: none !important;
-        padding: 0 !important;
+        padding: 0 0 12mm 0 !important;
         margin: 0 !important;
         overflow: visible !important;
       }
@@ -492,7 +628,20 @@
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
-      .doc-meta-box, .doc-ass-govbr {
+      .doc-sheet-footer {
+        position: fixed !important;
+        bottom: 0 !important;
+        left: 0 !important;
+        right: 40mm !important;
+        margin-top: 0 !important;
+        padding-top: 4px !important;
+        background: #ffffff !important;
+        border-top: 1px solid #94a3b8 !important;
+      }
+      .doc-sheet-footer-page {
+        display: none !important;
+      }
+      .doc-meta-box, .doc-info-box, .doc-ass-govbr, .doc-figure-frame {
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -506,14 +655,14 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.0.0 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:8083)</small>
+        <small>Versão 1.0.0 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
       <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCADIASwDASIAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5xY80m6mnmlHXrXiH4dYU80x1yKeOaMc0gvYqnMZzV+xv9uAajMQYdKjMBU5HFA3aS1NxZFlXrUUkec1QglaPjNaEcm8c1NjncbMo3EJBzVMsUNbbxhveqdxaBgcUy1LoUHVLhcHrWZcW7W75HIrSaJo3xTpUEiYIzTOiMrehFpurNFgH6V0EV0t0gwea5KWAxtwKs2d60JGciiwp0+bVHRSRkGmhtppLa/WZQGqwYVcZWkctrbjA2RTJY9wyKVomXmgOV60CKE0RGeKoy1vlVlGDVS60/dyv6U0y1K25lIxGKmWTmkkt2iPIqM9aZtoyz5npTlfJqsGpwfnrQKxY307OagDVIHFBm1YdRtzQKkUdqRNxhXBowQKmCgml2AikCKpzmkq7b2ct5cJBbwyXE7nCxRIWZvoBya62L4T6jaQLc6/eWXhm2Iz/AMTCTM5+kK5bP1xWNSvTpfHKx6GDy/F5hP2eEpOb8l/VjhTx3q7pGg6n4huvs+l2NxqE/wDct4y5HucdB9a7EXHgjw4n7mxuvEV0oyLjU3+z2/8AwGFPnPP944rM1j4paxfWxs4J/sVgDxZ2CC1gH1VMFvxNcjxM5/wofN6fhv8Akfr+S+FGcZhaeMapR+9/5L8S7H8NU0kg+Jdcs9Ib/nytz9quj/wBDtH4tUzeI/CXhdgdH0MX864xea44mb6rAmEH/Aq8+mvppgQz7VPVUG0H646/jUXasnSnU/izv5LRf5/ifu+TeGGR5XadaHtZrrLX8NjqfEfxJ13xQoS9v554VAVIWOyFFHQLGuFA9jmuXe5nYjMrYAwADgD6Cm9TSHnp/OtYU4U1aCsj9UoYWhho8lGCS8iU8GlHWg0CvTP8zBwPFPXk0wCpoUyRQRInjizUn2fNTQR+lWPLCjJ4qTFsom2CjpUbSCLvUl5eLGCBWHdakATzQjWEHI1Xvwo61SuNVwOGrEnvmfoSaS2iknYZqrHSqKSuzXhnac57Vc8rio7O18tBVkjApHNJ66Gfcx/L0rPf5TWxKm7PFZ89uQTimjohIS2uzGQM1rWuo4A+bmuckVozxxRHcsvWguVJS1R2Ud8knBqXar5wa5KLUCuOauwasV70rHPKk1sbbwuvI6UwTup5Gaht9UDDkirYnhm+tIwaa3IzJHKMMKry6erjKH8KtPbK4JXmoPLkhOR0oEtClLZunaofLK9q1luQeGFPMUcgzwDRcrnfUxgDT1/lWhJZoBxWzoHw48QeJl82x05/sg+9d3BEMC/WR8D8qidSFNc03ZHRRo1cVNU6MXJvold/gc2GpwfnHc9B613R8G+GfDh3a3r7apOo5s9DTKA+jTvhR+ANO/4WjaaEhTw1otlojgYFzGv2i66dfOfOD/ujFcTxnN/Bi5eey+9/omfp+T+Gme5q1KcPZR7y3+5f5lXRfhlr2p2q3lzFFounkZ+2atILdCPUA/M34A1prpPg3w3h7q7uvFE4/hg/0S0z/vnLuP8AdArhtT8S6hq921zc3Es87HPnTOZH/M9PwAqh5zSPudizHuTkmsmq1T452XZf57/dY/eMl8IcqwVqmPk6suz2+7/O56Pd/E+6itntdFht9AtWGDFpcYjZh/tSnLtXIXFxcXDs7SNub7zbiWb6seT+dZ0dwFPNWY7kU4UYU9Yr/P7z9pwOU4DLoKnhaSil2RBLZkkkck81Ua3KmthZVPWholk6AVseq4owmQim4NaU1rgnAqpJCVoMJRaICaCPpTiuOtNOM0EE7jmkHSkLHPNKDXoH+YaFT71XLeMkiqsK5atixg7mpbMJysWIo9iZNUNRvBGCAatX90IY8A81yWpX5JPNJahSg5siv9QJY1llmlan8zt61p2OndCRWmx6l40ole009n61uWlgIwOKmtrYLjAq7tCipucFSq5shwEGKhc5qV+pxTFTPJoMRgjJNMkhyOlWgMU1hQNNoyZrUHtVOS0x2rcZAaikhGKLm8attzn3hI6UwbkrqNI8L6l4mvls9JsJ9Qum/wCWUEZYj3PoPc16JoH7LviTWZFS6vLOylPW2t1e9nX6rCrAfiawqYilSdpys+3X7tz2cJg8Zj1fD0nJd7afe9PxPF1umTvU0eqMh619MwfsL6zPCWafW92M5GilQfpukB/Suf179jDXtKjeRb+5t1XvqWkzwr/30m8Co+t0lq00v8Mv8j0pcPZlb+En6Si/1PFbbXSvU1owa3FJwxFdSv7Nmv2VlPqOq6nY2elQHDT2W68dhnqEQcf8CK1lR6p4P8IyA6fpL61dr0utbkBTPqsCcfg5NZPGUpaUvefl/nsellvA2cZrL93S5V3lp/wSzoXhjVPFjldH0y5vwD8zwxkon+83Qfia6q3+GmmaOd3iPxLbW0gGTYaWPtVx9CR8i/ma4nVvjDrmtRC3mu3FovC2sIEEC8do0wP1rLg195l2u/y9do4X8hWDliKm75V5av73p+B+1ZH4PYOLU8zrOfktF/n+J6a3ivw/4cJTQtAt2mX7t9qzfa5s+oTiNfyrmte8Yax4il3397Pdf3VlfKL9EHyj8qxYruOXuPwqbCnoc0o0IJ8z1fd6v8T97yvhjKcngoYOhFfIpXKSXDAyOz46bj0/DtVZrcr2rWKimGIY6V0H03KrWRjMpHagZGK05LQMOOtVZbVkpmUotFYnFJ5xHenMMGoWXmgxuWY7kjqatQ3foazB8tOVyPekNTaNtJlkHvTJIg9UIZTVuOTI5NBupXK8ttgEiqjxkN0rWIyOtQNGueRTJlFFFutCnJ9qGOWp0S7mAruP8u9kX7GDeQTWszLBFVWxjCrUGpXO0YBqd2cvxSsZmrXpJPNc1PIZXq3qFyWY81Vto975NWtD1qUeSNy9p1mWIJrora3AXpVGwjCqBWumEWpOKrNyY5FCgU2RhiqtzeiPNVotQEpwaLGXK3qXOtLTEcEZpzGgQhNJk4pRTo42mlWONWkkY4VFGST7Ci9gInOBXsPwi/Z+vvHN1ZT6nb3IguRvt9Nt8LcXKf32J4ii/wBtuvYGtf4EfAjUNb1+zu9Y00/aJX/0DTLtMB8fenmB5ESen8RwK+6dIh0L4cWrWkL/AGvUm2y303/LeRe7kf3VHRB0UcDg1x8zxMmoS5YLeX6R8+76H6JknD0eWOKx0Lt/DB/nLy7Lr10Oa8Dfs7eHfC9jaW+q/ZdrYCaTaHyrUt/tH787e7HHtXdWvinS9N8MahPodrD5GnFo3s4UEIUqcHgDgcE5xziufTTdR8Q63cXun38E1tHmO21G4i8xVUvuPl/7aEYDdCCOeK6TSvB+laRbyoIPtLzrIk8sxJ85XYsQyj5T1wOOB9TXoYak4JrDwUVrq9W+zvrfXvoffzcbJTe1tFol5W6GCPiZdTpERaW8LyEx/vZCEjbzVTc+QCq4bPIB6etaCfEW3i02J5Y99/JIY0t7cnZLhyu9XbC7OCck9K1r+407SfKMttEv2ydLXiIHezcKD6j5R+VT6hpdlqtmLW5gV7dSCqKSmwjoVK4K49q6o08RG9ql3bt/X6kOVJ29zQ42/tPCHjqWCO5tlsdUuY9yTQHybgclQPMThslTgEkEdjXzh8d/2M7G5tJ9SsgkMwy39pWsG3H/AF8RLwR/00QDHcV9O3Xw6trIwS6G0NlcROGX7SrSouAAhAyMlCCwznliaxNB8Wanoc9rpuq291N5ks6yz3XLzSbsqsYOBtCkMW4UDPoa8qvRi5f7RHll0nH5b99+q9D1sDj8RgZqrg6j06P+v8z8pPFXgrVPBury6dqduYLhOVYHcki9mRhwyn1FYZ8yI5Ga/TX4+fAvw9478KSX+mmN9PO6SOa3G77FJn/WJ/0yJ+8nbqMc1+eniPwneeGdZu9M1CLy7q3fY2OQR2YHuCOQa5FKUJulV+Ja6bNd1/Wh+85BnFLO6Onu1I7r9Uc3DqUkRGSfxrWtNa4wTVOfTvQVSe2eI8VqfUqdWkdZBqSydTVpZ1cda4mO5eM45q5DqbrjmlY64YpPc64OD3pGAIweawoNUJ6mrseoBhyc0HSqsWTTWauMjg1QkiKHkVd+2Ke9RySrJ9aBySepTCU+OLLdKdtGas20eTn1oM4xux0FrgZxSONhrRCBIzxWZdTYzQbO0UNa421GbtfWs25uyDwcVUa655NBxSr2ZqkZPFXLSEsRUUceWFadrFtFdzP8v5y0Jiwhj9KwdSuslua09QugiEA4rlr+4LMaSKowbdyhO5eU1oWEHSqNvHvkya3bOLaoqzuqS5VYuWw2gVZkm+WoFGKVsbeeKk86+upTuBv71FFFtrp9B8Ca74qDPpmmT3EC/fuSNkKe7SNhR+dbsXgbw5ogJ17xELydPvWOhJ5pHs0zYRfwzXPUxNKm+VvXstX+B9NluR5pm7UcFQlJd7WX3s4aKTYPeut0T4beJNdtxdLYf2fp/e91JxbQ49Qz43f8BBrSi8aWGgvjw1o1npm3pdzr9ru/rvb5VP8AuisjWfFeo67MZdQupbyXOd9y5kI+meB+ArllXrT+CPL66v7l/mfs+TeDeNxLVTM6vIu0d/vf+R0tr4b8F6Eu7U9WufEdyvWDTV+z2oPoZnGW/wCAgVveDPEdzrPiKPS/DNlZ+GNNVWmvLjT4d86QLyx858uSfujHcivIZ5t/zM5ZuxJzX1f+xt4DF+9pcXMJYXsn2+diOPs0LbY0Ps8uTjuErjrUpVEoOTlKTsr7a9bbaLU/Va/COQ8H5fLE0aKlU2Terv8AP7z6Q8F6RH4G8ILdagTb6/qwTZF5gEscYIKW6sQei9SerMcnvV3TfBr6/rV3qswuClvIrhJYDC104G7BDD5GBCqzLww49aZr4n8R+KPL8ieKUXCw2dxHzGyhlYhsZRgNrOQcEYA4qx43+Kk3w08RxQawkUmjXbRmK/kdYhbFnWPa7E4xuPBOOvJ4r2adOhFKLX7uDSWj37vzb/Nd2fk0pVG218UtX/wDpfDfivS/E9ox02VHlgXElmAFkhOSNpXtyCPSjVNVC+H7XVrZyLdpLeRiRz5TSKrg+mAxz9K+PPhv+09pvhX9prxLBLOqeBtYujZxzu24Wzq5CXG487XYsW9AwP8ADX1fcKJb3VfB88bR2mppNPY3YAKDdhnQDPJDFm47Yr1FVn7O0rc22m1+n3nkYbEUMW5Sou6i9e+m/wDwPIrfFDUrSw/sKOS6hidNShuWDuAQiE5b6Z4zXQapf4u9EhtZVYXtzyyHO6JY3ckexwvPvXlfxKvLa80DwNJqksb6k3iW30e7cnaXQyMJEI6YICkmu4a9hi1/U9UeQLpfhuD7PDAgHLtGC2G65xtXBz1FZRnNTlPpLlt5aXd/kelKlanB+v52/M6prpVv5LbnMcQmduygkhQfc4Y/hXLXF7pPxJnu9NsnWcWaKW1BFDRgsQfKB6srbfmAIGBjNcT8XvjA3wf+FOqeI9Qt1h8Ta1K66dps5DMrbQqbgOqooDH1JA/iry79mv8AaA0rw/8AB+JLpVvPFcupSwTWnnYlucRmRZlQdggwcAD5eTyKurVTiuf4bNve9uh50cRSjifqyf7y112/rse3+HtRvvDmp6guryWqaY1y6XAkUITIQBkLnAG3ZtQBtyknOcivnH9sT4MJZD+2dOgINrH5ilV+/b5+ZD6mMkY/2SPSvpHxNpN7rfhjR9av3WG+V0nuHt4gGjjbJVFbB2hMjJwSSO3UJe2I8ZfDG4t7u0C3lpGSsBcu7pt5zuJb5lLL83UjNeNXoycXCPxR96N9/NP1Wlu6ufU5XmNTLMXTxlJ7OzXR/wBfkz8tPs4ftUM1iuORzXR+ONCbwn4s1TSiMJbzHyz6xnlT+RFc68xc1lCanFSWzP6qp1adelGrDaST+8zJtOBPAqs9gy9q3FXPUUNHnrWhDoRlqjAELoaeHde9a72yntUEtsPSgx9i47FIXTA1Yjucnk1DJbHsMUsNs5YUAudGlbjzCK0bdcMBVW0h2KK07OHLbj0FSz0IJ21HXjCOMj2rmtRuQuea2NXugmeegrjb+7MkhxTRyYqryKwyScu1AjYjNJbRGRgetaa2xAHAqjzoRlPVnSxW2DyKkmnWCPA61BPqKICRxWJe6ruzzXUtT/M6MHJ6i6hd7881jSZkbFTwRXOq3S29pBLdzucLFChdj+A5rt9O+Ed/BGk/iG+s/DNu3IW8ffcN9IUy2frioqVqdH45W/P7j6DA5di8bJU8JSc35L9dji7OHBHFdX4c8Nap4jn8jStPuNQlHUQRlgvuT0H1NdPaS+CfCmDa6XP4ivF5E+sP5UGfUQJyR/vGo9Y+Jutazb/ZftH2WxHC2dkgtrcDP9xMZ/E1xyxU5/wofN6fhv8AkfrGU+FGb5k1PGSVKP3v/JfiXE+Gtro+1vEniG0058ZNjY/6ZdH22r8q/i1WP+Ej8MeHxjQ/D8U9wowLzW2FzJn1ES/Ip+tcO9xLKCGfCnkqvAJ9/WliTJAA61i4zqfxJN+S0X4a/ez90yTwtyLK2p1Ie1mustfw2X3G/rfjXWvEeFv7+a4hHCRMdsSD0WNcKP1rmb2QscO2cdB0A+g7VbuZVgT3rn7m6M0uAeM1pCEYK0VY/VYUMPg4KFGCXojSguABUM90WbANVA5C4FTW0Jc5NaWNeeUtET2tvJcOqKCXchVHqTwK/UD9nDwlFo3hjUAimMRiLTIyvULDGAxHuZHc/Wvzk8AWqX/jrw7aMMpJfwhh7BwT/Kv1S+ENutt8PdMmPDXRlumz3MkjN/IirwsfaY2N9oxb+bsv8z8f8RcQ4woYdPzf9fIXwr8Po/C+rzXa3C3SMv7ovFtkiOAp5B2nIHJ2gk9TXgX/AAUN8TyaZ8NfDukJwNS1Myy+6Qxk4PtudD+Ar6rM6etfDn/BSHU92teArEAPGLe8nYddpJQA/jtNe5KlCjRcKasj8MxON+qweJqK9v8Ahj4vmtfvyxEtAgO5PT5e3tX1t4E+NPjfxD8MvDWhLNJZS2FwI7DUbYM+oXSbSscSD2BK7uSRt6YJr5l8HaM/ibxDYWdvl0kkDyKOpjCgt+eK+y9H+G+pD4bW/irSrmPTNRlvvIsZHBLQW0WQfLxwDIyEE9dqqAeTnFSVGnKrLZK/yX6329GfIcOYapUbrN7+7bv6+n6lzTv2WvFXiOJ73UotMsLmaQzP/alw9xcOT1MhUEBu/wB4nNZWr+DfHXwSkRY5PsGiTXEcn7iZrjTriVTuVJFOGQsQo/h6cE9K9z+Lfxvf4YNotgEsrzV3jF/qcLTCJY7NP9a0e45LschFPoc1n/GJ9T8c2XhGXw/qNpL4a1BhNLDKC0d+km1VV8H7mJM8c5+grsqYinTjLme1r6t7+T0PsIU3OVo7nwn+0b8TvEXxV+JF3c67bHT5oIjBaWKtuitoeCMHvk8ljyTx2AHHfC7xI3gn4k+Gtdicu2n6jbySkjllEgVh9CrMMehr2r9pD4eHw7davp6rvn0SUBLpx801o2GQk9yARn3U186pcJAI2wJJRtdfTlif6D8q5Kyalfr/AF+HVeTR8PWnLK8zWIleUXd+eqat8rn7S6npwvbG6ti5jWaNo9y8FcgjNc14V8FWHhKSWSBxvmQLMkahUdsDJ9TyD1P8Rq/p1/calo+nzgkiW2jkz65QGp47V85Y5rslShKaqNarY+9U5KLinoz87/2xPDCaJ8RYZoFxHKj254x9xvl/8dYV4OsGK+xf26tGSH7Hd7BuFxG27/eQr/7JXyBI4X2r5KlH2bnS/lk18r6fgf1FwhXeJyelKX2br9f1IZCE4qu83vSXEnvzVYMWPtXSfWSk29CyJulOHzVAi5PtVhAeOKBq7HJbhjUyWwXmnRjAFTJyaVzZIWGLLCr0si28JA9KZbxhfmPArO1a7xkA8VJTfKrmLrd7w3PWueiUzSetWdSuPOlIzT9Nt8tk1ofPzbrVbdDRsbUKoJ61d2VJbWckiHy13AdT2H41u2HgTW9UtluLXTb25hPAkt7SSRD9GVcH8KylOMdZM7pVKVBe/JIrQ/DLxHNbpc6mkPh+zPPnapKImx7R8ufyqddL8F+H1DTteeJrof3z9ktc/q7j6Vj3ep3moTmaed5ZicmV2Lvn/eOSPwqi1tuYsclj3PNT++n8creS0/Hf8j8TyjwpyvBWnim6kvPb7tjqJvifqUVq1npEcGiWZ48rS4hACP8Aaf77fiRWA15c3Ll3lYM3UgnJ+p6n86gjgwamVcU4UoQ+FH69gsrwmXwUMPTUUvIdEu2rEYz3qDOKljJ6Vdj10yYDnFWN4hQsajhXnJ7VS1W82KVBpbmrkoRuVNSvzIxGaq2yb23GoEUzSeta1tBsUcYqzghzVZczFjgyAasD92OKM7VwOKYzZFI7LJHWfCCQH4q+FyRn/TV/PBxX6eeAJ5v+ED0BY84FlGP/AB2vyx8CXn9leONAvN20Q30LE56DeAa/V34URrc+AtLA+YwB4Gz6o7L/AErXA6Y1+cPyf/BPw7xEhJVqE3tb9WXozcs3Oa+Hv+CgrTy/EzwhCCMJpLOQ3vLKP6V+gi26J1Ar4E/4KIQNafFDwteKMo2kBM/SeTP/AKGPzr2cXJxoto/PMiyvCZzmFPB41Xpu7ava9le2mttNbHz98KIkttclniu102SKwLpMwJLHn5OPUgD0r9EJ4Uh+BHgyGNMgWdsyrnGSYCTz7kmvzm8A3drZ+LrJLqJJoZHaB1diFAY5UkjnGa+zrXxzoup/CDw9our6gsOpaLPJZvAJCjNEqERPgHO1laMc9ww7GuGvVjLLJx6pPt3fz6rfurdT08/wMcBnjp04KMLR5UtEkopbbLVP7tTl7HXtY8YnVNd8SeGori8k1O7ts3NrE7Q3CMghtw7KSVRARt6HOe5rqvhlr2tXOu3mh6rY/YtM0fUoVhQRiIW87CFpYFUADG758Dp5mO9XfjTompXEPhrxH4O1+7tdK1pY7Jbawu44UN6yqsVwxfquFw/f5R6mr/xGt9D8Dx+GdBv9YFxq9nEZr26aUiWaVmjJkkC922HGegA9BU45y9lNt6Xj0Xddep8nhUvaRjazV7vvozkP2zoEfxQn+mJZLPoMhkRgf9IKyOFTj2J68V8LG3KwtJEPnHlAlug6nj8+lfWH7V/xBsPE2u63eW7w3thHFHpdhcxtkNglpJFI6jLMM9Pkr5WkcGOMqAVkkaXk/wAIGAf5V05hVScVDdX7eX39tex95wrw9g88wmJp5hTUoScUn1TV7tPp8UdtH1TP2C+Gk63Pw38KTtyZNJtHJPfMKGt6R1HpXn/wxu5bX4XeD4XyHTRrNSD2PkpW+t+8j8k16S2PgJRUJOK6HzL+3m6HQbP182D+b18Q3D4FfXH7d2sgtpNlvG4zAkeypn+bV8eXM2K+RWtaq/7z/Cy/Q/pLgiLhkyv1k3+CIZHy1PiUHHFVlJdquRJgVsfcRV3clRB2/KpkAFMHSl34pHSThuPepIeWqCPLsAAST0A61s6P4d1DV7lbeztZrq4bpFBGZHP/AAFQSPxxUOSSuxSnCmrzdivLMIosA9q5rU5pJmKxK0jeijNe0aN8DNW1Nx9tYW/TMMY+0TD6oh2r/wACcfSuwsfglpeh4a5tUncdDfMJD9fKTCD/AIEWrxMTnWCwrtOd32Wp8tjuIcJTThSfO/Lb79j5i0DwRrHii4ZbG0lnwfmMa7lX/eb7q/iRXs3gn9na8vVjN1Mpb+KOzTz2H1c7Yl/Nq9u8PeGrRpYw0RnVPupJjy1+iDCj8q9W0yzEcSAKAAOABgV8XmHFtRe7ho282fGVM3xdS/JaC+9/5fgeY+FvgDpOjGOVoIo5FAxJOBdTA+oLDYv/AAFPxruv+EN0ogCaCS6cceZNK7N/Pgew4rpJF2KKovL8xr4LE5ljMXLmq1H+R5Mm6r5qr5n56n5tRTKe9WFYE1mNFJEalhuSPvV/SB+0wnZ2kaQQHkVG3y02OcEU4tuFBu7MbnrU8PJxUIHerNquWpMUVqWWJSPNYN9ullPeuguBiPFZqwb5ORxSQqkebQisLLGCRV2RQgqcKsUY7YrNurwNIQDRuX7tKNhxk7U9OarR5cgmrka4WmTH3tRQxjYOpw6kMD6Gv1B/Zs8arr3gbeGH7xY7tRntIgDf+Po/51+XrN+FfWX7FfxIFtP/AGPdSKq27eSSx58mRvlP/AZMfgxrOM/YV6dZ7Xs/SWn52PzrjvAPFZdGvBa03+D/AKX3n2zfaw0UM0io0hRGcIvVsDOB7mvz0+OPjm4/aMv/AA3ZWktuNZhlnhhsr1TaTvHJsxgvtBXK8cZOepr7o+JPjKy+GXhS516/iZ7eFhHgHaAxBxubsMjGfUgd6+Xde+PGh+IbJxJqU91FcwhlkkkAbzDklQcEj1C5wCMjmvQzWq4RUIt3aeyuvK+34O5+H5RXq4PELFUrXj3+5/gzkfAn7MGmaPp9trfiG7bXONtxYWmYkgA7lvvMVPJHy9+uKzvHPgG6sr+Gyu5Ua/U7NOvSMRX0OMhWYcBxjnvk8Ag5rrvBnx78Oajqn2aLxJCmrDh1k2mK7XHBI4w4746+h7dde3/h7XLCUTxRGBh+9hSUeQT1+6yEr+AGOcV+U4fOc0yvGS+uxcovdWsvJrZf/JLezSa+izNf23HnqzvJbf5eX+euvX5tn0nWVSO3ubK9EaMTHGimWME4yV25HPHP0qyPDl9f3Hm64ZbK2k+Zprh8zTYOCo6kE9OefQV6x4g8I6q4s5vCkV6lrmS4uftOoGNWtkAZzEXRmzlsjsewPWur0jw14e0W8VLq3uE1IZ2zXtxuuB6lNw2bT/eXFfX1+IsJQoQxMKcnzXstN1o766Wf+I+NpZFKVRwlLRW/rz/A5PTfgzY+MNDih1kSwefhNPgtpArWUQ4Z36guc7dpBxx3zjyb4hfs+XPgnU/MXWLK60dGjjluH+SS3Qno0ZPJwCcKTwueK+iNb8X+HPA+mz3j6hb6ZBCuGuZphNIg6fKB8gP459u1cFoXxy8F6nc/aBfu9vbndGonG9nbgO3HLse5PAAA718tl2PzTG4uWIk37LqrXS8lf/Pe7eu/3+FzCrk9H2GGna/R9318vl5I9/8AgP8AFiL4otq9pbr51vpqRBLiG2aKDadyqsZPUYX1PQ817BBYDOTwK8A+FHx/0q58U22hi9udTl1FokWBmDNBKzEZUAfdx1AxgJn1r2f4leLrfwX4O1HULhxHtiYAk47c/p+pFfrVDFQWEdaTdle99/67H5/Uoydb2aSu+x+fv7YfixNe+KTW8L7orSI8g92Of5YrwN2Ln2ra8X+I5fF3iXUtXmPz3czSAegzwPyrNgsZpSCsZ2nox4H5mvDoJxprn3er9Xqz+qMowiwGX0qEtLLX1eokMYxU64GBXb+HfhDr2sJHLLamxt5PuzXp+zo3+7uG5v8AgKmvW/Cn7NiJskuTPeP3KD7JCP8AgTAyt+ASuDFZpg8Gr1aiQYjOsHhfdcrvstf+GPnu10y6u3VI4WLPwq4OW+g6n8BXoHh34Ha5qjRm7iXTg/IW7JWQj2hUGQ/iFHvX1N4U+FWnaDGVRIrXcMMmnp5Jb2aQkyN+LfhXcabo9lpERSztordT12KAT9T1P418PjeMYRvHCwv5s+XxPEeJq+7Qjyru9X93/BZ4T4J/ZltYGSW9ge4/6/D5Ef8A36jJdv8AgTj6V7LpHw70jQrQQrGDCP8Al3hQQQf98Jjd/wACJrpYBtXNUdSvRFE3NfC4vOcdjX+8qO3ZaHzFetWxUr1puXrt92xga5fQaZbGG3jjgjAwEjUKo/AV5te3TX12epya2fE2pGeVlBNZ2i2JnnUkZrnpRUI8z3M32Oo8K6SFCuwrt4YwidKydKhFvCox2rR+0qvGa8+pLmlcdht0xIrLcHccg1q7llFR/ZVNQUfm26xuD0qlNbgnjio0mYdTU6S5Ff1EftTlGe6IEUxmrMb560xhn6U1AQaZKXLsW0Ga0LWPbzWfAu5q1QNkY7VLOuK6kVy4OeeKqrKsZyaW4kwSTWLqN/tBAPNNIyqVFBNsn1LVwBtU81Tsi00m41mR5uJeeea6Gxg8pBxT2PPpzlXnzPYtxIFHIp5fApOn1ppPA9KR6aVkBJY+9dB4C8YT+BPFVlq0ILpG22aLtJEeGX8v5Vzu7b0oZt1ROCqRcZbMxrUaeIpyo1FeMlZn6zfCXx/b/EPwrbXUVwtxKsa7mH8aH7rH39fcGvGPGPwU+Fdh8SdX13/hGbTWdWvrpLmS0vL2RYVuAWLGKJWC5ba5KndkqxwBmvm39nD48XPwu12CyvJiulSv8jseIWPUN/sHv6cGvtLxR8NPDnxt0qHW7F1tdUwsgljfawbIIO5SDzj7w4P15HXh8RUqw+rzfvx6/wAy7rz7r5n8vZ5ktTJcZKE1eD2fSxqeD9d8JSmOz07wtb6dI4x5dlpsbKB0P3FyBz3GK2/EHwr8P63o17p0Gn2ulSXYAN3Y28aSIwYEHIHPI6d68I/tzxV8J7+OHXtMutVt4NzrqkI/fHa38QTk5TJzkKSMEnrXsK/Ea9srBb7UEsY4HmAePzdjwI3ILEkg9xx1IrqhUTg4YrX5dD52Udealp8zkPgZ4Uh1N9fu9WjOoRIP7LVpldQevngJuwuRsBwMggjPFZvwt+G0Wq+M9W/teWW5i8PS/Zls5oi0cruJASzOWLfKFbH+0h9K9li8YaPIFIvkIbkfIwzk/T1rP1Xx3BbXdrbaeI72aaQLISWCwrwN7cZxyPzFclPL8HQhRV01Su1t1/4JrKvWnKenxfoGo6N4Y8H2Etz/AMI/bGF/lk+z2CyZHX5uOB9TivG/iBoHwz8aWc32/wCH+jG3hxcNelPssisD8pLwbWxnoNxycAAmtX4g/G57S5k0VNPk1rVLefy5bTSkfCk52F9xxtAAycOBuGcZqr4V+E/iD4h3C6j4ocaZpol86HTLNmRVO0qCzK3zn5mPHGcfMQAo7JyqTkoUXyx7WV3/AJGUVGKbnq/U7P8AZ/8Ah34T+HPgIWvhJD9kuZWvp7iWYyvK7jIYucHbtwAD0Awec14f+1N441P4gSN4T8PwvNZg7by73LHFEvXa0jEKC3p1xjivW/iJ45j8OWkfg/wnFG1/MNpMY+WMd3fHYfr0HFclofgnS9HQSNAt3fsfMlu7j53eQ9W5zj8K+D4i4lpYTlwsPea3ts2tvkvxfofU5Lg5U6qxco7bJnzt4U/ZoF0sc1zcSXmf4LFdsY+s0ox/3yh+tey+E/gtpfhwrIkUNvKP44F8yf8A7/Plh/wELXom4D8KA1fl2M4ix+LuublXkfcV8XicV/GqN+Wy+5frcp2Gh6fpbF7e1RZj1mf55G+rnJP51cDFjxSHmp7eHcwJFfNSk5vmk7s5ElFaFi2TABNTqc+9IF2qOKdGuOTWW4mOml8uM1x/iPUcKyg9a6O/mwhritY/eSGt6au7sS0OVnQzzkn1ro9AtQu3is2K23Sjiuk0qDy1WuqrP3bIaNn/AFcPHpWZPNICcGtInK4qGSAOOlcastyzOTVHh4JNWV11ccmobjTw44qi2msD1NaWixH5/mAelAiwastioHev6bP21qw0rxSBelG4mrFvFvYUCirstWUOealup9uRU20W8HPU1lXU3BPaludMmooqX12EB5rm7qczOcc1c1G4ySAaowRmRxVpHgYio6kuVF/TIMkEiugj2qoFZ9jCETNXN4HuaR6FCChElZwBTGfIqMnJo7daDpch2cinLkUwHHan7+PegpWFZsD1r174K/tHa38Lb2C3mnkutJBxtzl4h6DPVfY15Ta6TdX8qRxQs0j/AHUwSzfRRyfwFd/4f+Bes6rJELsJpyvyBdE+YR7QoDIfxC1xYmdGEb1ZWt1vZr0PBzeOW4ig6WOat+PyP0D8B/HDwj8UdJj/ANJtpiw+aN8MM+69VP8AnNdBr3gLQ/Fujx2eWW0UDYYJN3IOQcnJyCcg5yK+RPA/7PUGg3cV4v2k3CcrNPKbZAfXyoyWb23v+Feq2GieI9EjX+zfFVwZAMH7XAsg/MEN+ZNeC+McHQn7Ks1UX8yVn+F/0PwLF5HTVSX1Kbcel0dgP2aNFQzeTqt9Csyqsih2YMqsGUfMxxgqMFcHrzWt4X+A+j+Fbp57a8uzI8XkOdxYtH8vyEsWyPlHXn3rjYvEvxFhVVGo6VPtGC7iVSfwyaiuL7x5qalLvxBaW0TDBFtA7Hp6s2P0rqnxjlCjom/LX/gnmrJ8XfdHr2qXXhfwqZr68NtbsCXbeQdp9geF/SvLvE/xh1Txo8mn+EYvJsvuS6pMD5YH+z/fPsOPUmsIeBrOeVZtVuLnW5lOVN6+UB9Qgwv6VvIiwRhUUKijAVRgCvjM042rYiDpYOPJF9f6/wCB8z2MLktOk1Ks+ZmdomhwaJFIVd7m7mO6e7mOZJW9SfT0A4FaLNgUwtzQBur80nOVSTnN3bPpUlFWQm85pykmnLFk1Yjt89qi4CRR5IrRt4cLntSW9r0J6VPI4A2joKm6RF76DCMmnSny4xTok/iPSql/cBBycUIXkZt/PtRq5HUJgXP1rQ1rVQMgNXLy3nmv1rtpwdrjZoWah5B9a6SxjworndKXcwPvXT2gwoqKg0WtvHvTCKeDTlTcea5xlV3welNJBq6bdT6Uot0FMD81GusjrURkLnvUIUmrUEOcV/UJ+0XcmPgQkite0hCLuPaoLS3xyelS3E4UbRxUt3OyC5Vcbe3OcgHgVgX93tBGat3k5ANc/dzb3PNNI4cTWsrIhkJlf1q9Y2/IqpbxlmFbVrEFFUcOHp8z5mWUUKuKCMGpY7aaVCyIdg6ueFH1J4rqtA+GGua9Gk6WciWjdLqYiCH8JHwD/wABDVjOpCmrzdjtq4ijh481WSSOPJ5qaKynmClYyFY4DNwD9M9fwr6D8I/s1i48qW6kmuwTki2U28X/AH+kBY/8BQfWvZvCvwX0rw/tdEgtXAxmyjPmH6zybpPyK18vjOJsBhLpS5n5Hy+I4ioQ0w8XN/cv69LnyboHwc8Qaskcs9qdPt3+7LfHyA3+6pBdv+Aoa9c8Ifs1RgJLepPcngkn/RIf1zK3/jlfR1hoVhpeTa2yRyHrK3zSN9WOSfzq7sr4bGcX4qteNBcq/E+axGb43E6OXKuy/wA/8rHAeG/hPpmgR7Y0S3VvvRWMfkK3sz5Mjfi1djp2j2umpstLaO3U9RGuCfqe9aCQ7jxVuO04zXxmIxlfFPmrTbPGe/M9X3erKSW5PapBbkVfEaoKgklUVxiuQFNtROQOtNuL5IxyRWXcauucAiqSbLL0kgAqq849aoNfGTgZqWIFyOtVawE6tuPWrcKE4xTba0LHpWtb2IHXpUthexBDblscfpWhb2oQZanApCPl61GZWkOBUORGrHyy4+VelNiiLnJ6VIsQUbnqpf6nHboTkDFCjfcV7aIku7tbeM8gVw3iDxEqFgrVV8R+KfvIj/jmuGu72S6c5JNejRoN6yDYt3mqNO55pLXMjjvUNrYtMRxW9p2kkEcZrtk4wVg3NTR4zgV0kC4UetUNPsvKUZFasa4AFeVUldloULT19acqe1PKBRmsSiB5NoNZ8l8Q5+bFT3s4QHmsGWXMh+atYxuI/PuOIdcVft4s81AqgVKZwg4r+nGz9wjGxYlnCDaKoXNxtoeYu2ACzHsBk0+08O6nrFz5FrbTTyd44YzI6j3A6fjik2oq7ZzV8RCmm5OxiXl2WyM1nxwS3cpEaNIR12jOK9a0D4G3moSD7dLHAe8Uf+kSj6qh2L/wJ/wr17wf8B9NsDGz2qMRzvvsTsD6iMARr+TV4mLzvBYNPmnd9kfG4nO8OnaHvPy/z2Pnbwv8PtX8QYa1tJZYx96RF/dr/vSEhB+f4V7P4Q/Zwnvmie6naYHlo7FBIBx3mcCMf8BDV9F6H4M060WN5YTdyJ91rg7wv+6v3V/AV1iYRcAYxXweN4wqzvHDQt5s8StnOMqq0GoLy1f+X4HmHhb4HaboJSQ29tBIo/1hX7TP/wB/JBhT/uKK7200KwspBKkAlnAx585Mkn/fTZI/CtAvkelMBr4jE5hisY71ptnjSbqS5qjbfd6jzIamhm3cE1AFzSDKOK84Ro0DnFNjO9QanRMdagVyeCPABqVpgintVd5xGvWsTVdaWEN8wzVKLbItc07vUVjB5rBvtcWPcN1c5f8AiBpGIBrMe5kuD1JrrhQe7KRr3OsvKxAJot/MnbPNRadpTzMCwrqtP0gIo+WibjDRFFKzsWbBIrbtdOJwcVoW+nqgBIxVpmCLheK5JSJv2IoYUhAzyae0xJ4pAhc0/CQrljzWesheoiQs5y3ApXmitlznms++1uOBThgK4/WfFoAYK+TW0KTlsLc6PVfEccCtl64DXfFjTFlRsD61hapr0lyx+Y1lIsl1J3Oa9WlhlHWQXJ5J5Lt+pOa09M0lpiCRVrR9BZ8My11+n6UsKj5aqrWUdECRRsNFCqMjFbNvZrH2q3FEAMVMFGK8yU3Iuw2KPFWY4/WkjTHepiQBWQxMBRmqV5eLGp5xT7y58qMnNchqurNIxVTVwg5sNiTUdT3MQp5qoqTSDd60mm2D3cu5gce9dVBpqrGBit5NU9ETufnvY6Je6jKkdvA8sr8JGilnb6KMk/lXd6H8DtY1CVFvVWwZsfupstN/35jy3/fRWiiv3XM8dVwkL07H22dZticIoKlZcx6n4f8A2eLHTkD3Nu1xnqb9tifhDGcnr/G5+ldV/wAIlY6bbC2C74F6QIixQj/tmgA/PNFFfk9bN8ZjZWqz07LQ+Kq1amIfNWk5ev8AlsX9PsVXCRIsadlQYArrNL07YATRRXj15MEjcRAgGKcWoorgLsIOlKBmiigRIBwKa4+YUUUwLVs3yYqdpQgooqSWYWs6ysCH5ua4PUtXe4c8miivQoRVriZWtYnunwMmus0jQScMwooorTa0QI6yy0wRgDbitaGJIV460UV57JbHM5fpTgqqMsaKKnzAq3OpRwKcECuY1jxMIwQGoorppRUnqVY4jVfEUk7EBuK524unlJ5JzRRXswiorQgW00+S7cYBOa67RvDYTDMOaKK5q9SSVkCOstbBYVAAq6sYFFFeW23uaIcoxT1AoopDRMvAqGeYIpooqQOf1a8LKRnrWdZ6YbqQMRRRXTfljoI6qy09IEAAFXcBeKKK5r3epSR//9k=" alt="Bandeira RS" class="aop-flag">
       <button class="btn btn-escuro" onclick="alternarTema()">🌙 Tema</button>
       <button class="btn btn-dourado" onclick="abrirModalRascunhos()">📂 Salvos</button>
-      <button class="btn btn-verde" onclick="window.print()">🖨️ Imprimir / PDF</button>
+      <button class="btn btn-verde" onclick="imprimirComVinculoAutomatico()">🖨️ Imprimir / PDF</button>
     </div>
   </header>
 
@@ -537,7 +686,7 @@
                 <label>Tipo de Documento:</label>
                 <select id="doc-tipo" onchange="onTipoDocChange()">
                   <option value="oficio">Ofício (Integrado ao Livro de Ofícios)</option>
-                  <option value="cautelar">Representação por Medida Cautelar (Integrado ao Painel)</option>
+                  <option value="cautelar">Ofício Representação por Medida Cautelar (Livro + Painel)</option>
                   <option value="relatorio">Relatório de Investigação / Inquérito Policial</option>
                   <option value="portaria">Portaria de Instauração</option>
                   <option value="despacho">Despacho / Informação Policial</option>
@@ -557,7 +706,7 @@
                 </select>
               </div>
               <div>
-                <label>Número / Referência:</label>
+                <label>Nº Ofício / Documento:</label>
                 <input type="text" id="doc-numero" placeholder="Automático ao registrar" oninput="atualizarPreview()">
               </div>
               <div>
@@ -565,21 +714,26 @@
                 <input type="date" id="doc-data" oninput="atualizarPreview()">
               </div>
               <div>
-                <label>Procedimento:</label>
+                <label>Tipo de Procedimento:</label>
                 <select id="doc-proc-tipo" onchange="atualizarPreview()">
                   <option value="IP">Inquérito Policial (IP)</option>
-                  <option value="BO">Boletim de Ocorrência (BO)</option>
-                  <option value="Processo Judicial">Processo Judicial / Eproc</option>
+                  <option value="TCO">Termo Circunstanciado (TCO)</option>
+                  <option value="APF">Auto de Prisão em Flagrante (APF)</option>
                   <option value="Cautelar">Medida Cautelar</option>
+                  <option value="VPI">Verificação Preliminar (VPI)</option>
                   <option value="Administrativo">Administrativo</option>
                 </select>
               </div>
               <div>
-                <label>Nº Procedimento:</label>
+                <label>Nº IP / Procedimento:</label>
                 <input type="text" id="doc-proc-num" placeholder="Ex: 123/2026" oninput="atualizarPreview()">
               </div>
-              <div class="full">
-                <label>Nº Processo Judicial / Eproc (se houver):</label>
+              <div>
+                <label>Nº Ocorrência (BO / RO):</label>
+                <input type="text" id="doc-ocorrencia" placeholder="Ex: 4567/2026" oninput="atualizarPreview()">
+              </div>
+              <div>
+                <label>Nº Processo Judicial / Eproc:</label>
                 <input type="text" id="doc-eproc" placeholder="Ex: 5001234-56.2026.8.21.0000" oninput="atualizarPreview()">
               </div>
               <div class="full">
@@ -595,9 +749,10 @@
           <div class="sec-box">
             <div class="sec-title">🏛️ Cabeçalho Permanente da Delegacia</div>
             <div class="grid-2">
-              <div class="full"><label>Órgão Superior:</label><input type="text" id="cfg-orgao" oninput="salvarConfigUnidade()"></div>
-              <div class="full"><label>Região / Divisão Policial:</label><input type="text" id="cfg-regiao" oninput="salvarConfigUnidade()"></div>
-              <div class="full"><label>Nome da Delegacia / Unidade:</label><input type="text" id="cfg-delegacia" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Estado:</label><input type="text" id="cfg-estado" placeholder="Ex: ESTADO DO RIO GRANDE DO SUL" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Instituição:</label><input type="text" id="cfg-instituicao" placeholder="Ex: POLÍCIA CIVIL" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Região Policial e Departamento:</label><input type="text" id="cfg-regiao" placeholder="Ex: 7ª REGIÃO POLICIAL / DPI" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Nome da Delegacia / Unidade:</label><input type="text" id="cfg-delegacia" placeholder="Ex: DELEGACIA DE POLÍCIA DE SÃO JOSÉ DO NORTE" oninput="salvarConfigUnidade()"></div>
               <div><label>Cidade (para data):</label><input type="text" id="cfg-cidade" oninput="salvarConfigUnidade()"></div>
               <div><label>Telefone / E-mail:</label><input type="text" id="cfg-contato" oninput="salvarConfigUnidade()"></div>
               <div class="full"><label>Endereço da Unidade:</label><input type="text" id="cfg-endereco" oninput="salvarConfigUnidade()"></div>
@@ -676,7 +831,49 @@
             <div class="grid-2" style="margin-bottom:8px;">
               <input type="hidden" id="pes-id">
               <div><label>Nome Completo:</label><input type="text" id="pes-nome" placeholder="Nome"></div>
-              <div><label id="lbl-pes-det1">Cargo / Função:</label><input type="text" id="pes-det1" placeholder="Ex: Delegado de Polícia"></div>
+              <div>
+                <label id="lbl-pes-det1">Cargo / Função:</label>
+                <input type="text" id="pes-det1" list="datalist-cargos-pcrs" placeholder="Ex: Delegado(a) de Polícia">
+                <datalist id="datalist-cargos-pcrs">
+                  <option value="Comissário(a) de Polícia">
+                  <option value="Escrivão(ã) de Polícia">
+                  <option value="Inspetor(a) de Polícia">
+                  <option value="Delegado(a) de Polícia">
+                </datalist>
+                <datalist id="datalist-condicoes-partes">
+                  <option value="Vítima">
+                  <option value="Suspeito(a)">
+                  <option value="Investigado(a)">
+                  <option value="Indiciado(a)">
+                  <option value="Testemunha">
+                  <option value="Declarante">
+                  <option value="Comunicante">
+                  <option value="Autor(a) do Fato">
+                  <option value="Representante Legal">
+                </datalist>
+              </div>
+              <div class="full" id="wrap-sugestoes-cargo" style="display:flex; gap:5px; flex-wrap:wrap; align-items:center;">
+                <span style="font-size:11px; color:var(--muted); font-weight:700;">Sugestões de cargo:</span>
+                <button type="button" class="btn btn-cinza btn-sm" style="padding:3px 7px; font-size:11px;" onclick="definirCargoSugerido('Comissário(a) de Polícia')">Comissário(a)</button>
+                <button type="button" class="btn btn-cinza btn-sm" style="padding:3px 7px; font-size:11px;" onclick="definirCargoSugerido('Escrivão(ã) de Polícia')">Escrivão(ã)</button>
+                <button type="button" class="btn btn-cinza btn-sm" style="padding:3px 7px; font-size:11px;" onclick="definirCargoSugerido('Inspetor(a) de Polícia')">Inspetor(a)</button>
+                <button type="button" class="btn btn-cinza btn-sm" style="padding:3px 7px; font-size:11px;" onclick="definirCargoSugerido('Delegado(a) de Polícia')">Delegado(a)</button>
+              </div>
+              <div class="full" id="wrap-sugestoes-condicao" style="display:none; gap:6px; flex-wrap:wrap; align-items:center;">
+                <label style="margin:0; font-size:11px; color:var(--muted); font-weight:700;">Selecionar condição (preenche o campo editável acima):</label>
+                <select id="sel-condicao-parte" onchange="if(this.value){ definirCargoSugerido(this.value); }" style="flex:1; min-width:170px;">
+                  <option value="">-- Escolher condição do participante --</option>
+                  <option value="Vítima">Vítima</option>
+                  <option value="Suspeito(a)">Suspeito(a)</option>
+                  <option value="Investigado(a)">Investigado(a)</option>
+                  <option value="Indiciado(a)">Indiciado(a)</option>
+                  <option value="Testemunha">Testemunha</option>
+                  <option value="Declarante">Declarante</option>
+                  <option value="Comunicante">Comunicante</option>
+                  <option value="Autor(a) do Fato">Autor(a) do Fato</option>
+                  <option value="Representante Legal">Representante Legal</option>
+                </select>
+              </div>
               <div><label id="lbl-pes-det2">Matrícula / OAB / CPF:</label><input type="text" id="pes-det2" placeholder="Ex: ID Func. 123456"></div>
               <div><label id="lbl-pes-det3">Unidade / Endereço:</label><input type="text" id="pes-det3" placeholder="Lotação ou endereço"></div>
               <div class="full" style="display:flex; gap:6px;">
@@ -699,24 +896,26 @@
         <!-- FASE 3 -->
         <div class="phase-pane" id="phase-3">
           <div class="sec-box">
-            <div class="sec-title">🔗 Automação: Puxar Dados de Outros Apps</div>
+            <div class="sec-title">🔗 Automação, Anexos &amp; Indexação</div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-azul btn-sm" onclick="abrirModalPainelImport()">📊 Puxar IP/Cautelar (:8085)</button>
-              <button type="button" class="btn btn-dourado btn-sm" onclick="abrirModalFavImport()">🔐 Puxar Lacre/FAV (:8083)</button>
-              <button type="button" class="btn btn-escuro btn-sm" onclick="abrirModalExtrairTexto()">⚡ Extrair de Texto</button>
+              <button type="button" class="btn btn-azul btn-sm" id="btn-f3-painel" onclick="abrirModalPainelImport()">📊 Puxar IP/Cautelar (:8085)</button>
+              <button type="button" class="btn btn-dourado btn-sm" id="btn-f3-fav" onclick="abrirModalFavImport()">🔐 Puxar Lacre/FAV (:${getPortasAtuais().custodia})</button>
+              <button type="button" class="btn btn-escuro btn-sm" onclick="abrirModalExtrairTexto()">📎 Anexar / Prints / Indexar</button>
             </div>
           </div>
 
           <div class="sec-box">
             <div class="sec-title">
-              <span>📝 Corpo &amp; Juntada de Imagens Posicionável</span>
+              <span>📝 Corpo, Textos IA &amp; Imagens em Moldura</span>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarBlocoTexto()">➕ Texto / Seção</button>
+              <button type="button" class="btn btn-verde btn-sm" onclick="abrirModalTextoIA()">🤖 Colar Texto Pronto (IA)</button>
+              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarBlocoTexto()">➕ Bloco de Texto</button>
               <label class="btn btn-dourado btn-sm" style="margin:0; cursor:pointer;">
                 🖼️ Juntar Imagem(ns)
                 <input type="file" accept="image/*" multiple style="display:none;" onchange="adicionarBlocosImagem(this)">
               </label>
+              <button type="button" class="btn btn-verde btn-sm" onclick="inserirBlocoAssinaturasNoCorpo(true)" title="Inserir ou localizar o bloco de assinaturas para mover com ⬆️ / ⬇️">✍️ Posicionar Assinaturas</button>
               <button type="button" class="btn btn-cinza btn-sm" onclick="limparEspacosBlocos()">✨ Formatar</button>
               <button type="button" class="btn btn-escuro btn-sm" id="btn-ditado" onclick="alternarDitado()">🎙️ Ditado</button>
             </div>
@@ -754,37 +953,60 @@
         <!-- FASE 4 -->
         <div class="phase-pane" id="phase-4">
           <div class="sec-box">
-            <div class="sec-title">✍️ Signatários &amp; Assinatura</div>
-            <div class="grid-2">
-              <div class="full">
-                <label>Policial Signatário / Remetente:</label>
-                <select id="sel-signatario" onchange="atualizarPreview()"></select>
-              </div>
-              <div class="full">
-                <label>2º Signatário (opcional):</label>
-                <select id="sel-signatario2" onchange="atualizarPreview()"></select>
-              </div>
-              <div class="full">
-                <label>Tipo de Assinatura:</label>
+            <div class="sec-title">
+              <span>✍️ Assinaturas (Editáveis, Excluíveis e Reposicionáveis)</span>
+              <label style="font-size:11px; font-weight:600; margin:0; display:flex; align-items:center; gap:4px;">
+                <input type="checkbox" id="doc-exibir-ass" style="width:auto;" checked onchange="atualizarPreview()"> Exibir no documento
+              </label>
+            </div>
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div>
+                <label>Modalidade de Assinatura:</label>
                 <select id="doc-tipo-ass" onchange="atualizarPreview()">
-                  <option value="govbr">Assinatura Digital gov.br (assinador.iti.br)</option>
-                  <option value="fisica">Assinatura Física (Linha Tradicional)</option>
+                  <option value="govbr">Assinatura Digital gov.br</option>
+                  <option value="fisica">Assinatura Física (Linha)</option>
+                  <option value="govbr_e_fisica">Selo gov.br + Linha Física</option>
                 </select>
               </div>
+              <div>
+                <label>Disposição na Página:</label>
+                <select id="doc-disp-ass" onchange="atualizarPreview()">
+                  <option value="lado_a_lado">Lado a Lado (Padrão)</option>
+                  <option value="coluna">Em Coluna (Centralizado)</option>
+                  <option value="direita">Alinhado à Direita</option>
+                </select>
+              </div>
+            </div>
+            <div id="lista-assinantes-doc"></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarAssinanteDoc()">➕ Adicionar Assinante (Policial / Parte)</button>
+              <button type="button" class="btn btn-dourado btn-sm" onclick="inserirBlocoAssinaturasNoCorpo()" title="Permite mover o bloco de assinaturas para cima ou para baixo entre textos e imagens na Fase 3">📍 Reposicionar no Corpo (Fase 3)</button>
+              <button type="button" class="btn btn-vermelho btn-sm" onclick="limparAssinantesDoc()">🧹 Excluir Todas</button>
             </div>
           </div>
 
           <div class="sec-box">
-            <div class="sec-title">🚀 Integração Automática com o Ecossistema ESCRIBA</div>
+            <div class="sec-title">
+              <span>🚀 Integração Automática com o Ecossistema ESCRIBA</span>
+              <button type="button" class="btn btn-cinza btn-sm" onclick="sincronizarPortasHub(true)">🔄 Sincronizar Portas do HUB</button>
+            </div>
             <div class="grid-2" style="margin-bottom:8px;">
               <div><label>Host Servidor:</label><input type="text" id="srv-host" oninput="salvarHostServidores()"></div>
-              <div><label>Portas (Ofícios / Painel / FAV):</label><input type="text" value="8086 / 8085 / 8083" disabled></div>
+              <div><label>Porta Portal HUB:</label><input type="number" id="srv-porta-hub" value="8080" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Livro de Ofícios:</label><input type="number" id="srv-porta-oficios" value="8086" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Painel Controle:</label><input type="number" id="srv-porta-painel" value="8085" oninput="salvarHostServidores()"></div>
+              <div class="full"><label>Porta Custódia / FAV:</label><input type="number" id="srv-porta-custodia" value="8083" oninput="salvarHostServidores()"></div>
+            </div>
+            <div style="margin-bottom:8px;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                <input type="checkbox" id="doc-auto-vincular" style="width:auto;" checked onchange="atualizarPreview()">
+                Gerar nº de ofício automático e vincular ao Livro/Painel ao imprimir PDF
+              </label>
             </div>
             <div style="display:flex; flex-direction:column; gap:7px;">
-              <button type="button" class="btn btn-azul" onclick="registrarNoLivroOficios(false)">📖 Registrar no Livro de Ofícios (:8086)</button>
-              <button type="button" class="btn btn-verde" onclick="registrarNoLivroOficios(true)">📖 Registrar no Livro &amp; Imprimir PDF</button>
-              <button type="button" class="btn btn-laranja" onclick="contabilizarNoPainel(false)">📊 Contabilizar nas Cautelares Solicitadas (:8085)</button>
-              <button type="button" class="btn btn-dourado" onclick="contabilizarNoPainel(true)">📊 Contabilizar Cautelar &amp; Imprimir PDF</button>
+              <button type="button" class="btn btn-verde" onclick="imprimirComVinculoAutomatico()">⚡ Gerar Nº Ofício, Vincular &amp; Imprimir PDF</button>
+              <button type="button" class="btn btn-azul" id="btn-f4-oficios" onclick="registrarNoLivroOficios(false)">📖 Registrar no Livro de Ofícios (:8086)</button>
+              <button type="button" class="btn btn-laranja" id="btn-f4-painel" onclick="contabilizarNoPainel(false)">📊 Contabilizar Cautelar (gera Ofício + Painel :8085)</button>
             </div>
             <div id="integ-status" style="margin-top:8px; font-size:11.5px; color:var(--muted);"></div>
           </div>
@@ -816,13 +1038,14 @@
       <div class="preview-toolbar">
         <div>
           <strong>Visualização A4 em Tempo Real</strong>
-          <span class="status-pill" id="pill-integrado" style="margin-left:6px;">Pronto</span>
+          <span class="status-pill" id="pill-paginas" style="margin-left:6px;">📄 1 pág.</span>
+          <span class="status-pill" id="pill-integrado" style="margin-left:4px;">Pronto</span>
         </div>
         <div style="display:flex; gap:6px; align-items:center;">
           <button type="button" class="btn btn-cinza btn-sm" onclick="ajustarZoom(-0.1)">🔍-</button>
           <span id="lbl-zoom" style="font-size:11.5px; font-weight:700;">100%</span>
           <button type="button" class="btn btn-cinza btn-sm" onclick="ajustarZoom(0.1)">🔍+</button>
-          <button type="button" class="btn btn-verde btn-sm" onclick="window.print()">🖨️ Imprimir / PDF</button>
+          <button type="button" class="btn btn-verde btn-sm" onclick="imprimirComVinculoAutomatico()">🖨️ Imprimir / PDF</button>
         </div>
       </div>
 
@@ -832,13 +1055,17 @@
             <img id="a4-wm-img" src="" alt="">
           </div>
           <div class="a4-content" id="a4-content"></div>
+          <div class="doc-sheet-footer" id="doc-sheet-footer">
+            <div class="doc-sheet-footer-info" id="doc-sheet-footer-info"></div>
+            <div class="doc-sheet-footer-page" id="doc-sheet-footer-page">Página 1 de 1</div>
+          </div>
         </article>
       </div>
     </main>
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.0.0</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.2.5</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -855,7 +1082,7 @@
   <!-- MODAL IMPORTAR PAINEL -->
   <div class="modal-bg" id="modal-painel">
     <div class="modal-box">
-      <h3 style="margin-top:0;">📊 Importar Procedimento do Painel de Controle (:8085)</h3>
+      <h3 style="margin-top:0;">📊 Importar Procedimento do Painel de Controle (:${getPortasAtuais().painel})</h3>
       <div id="lista-painel-import">Consultando servidor local...</div>
       <div style="text-align:right; margin-top:12px;">
         <button class="btn btn-cinza" onclick="fecharModal('modal-painel')">Fechar</button>
@@ -866,7 +1093,7 @@
   <!-- MODAL IMPORTAR FAV -->
   <div class="modal-bg" id="modal-fav">
     <div class="modal-box">
-      <h3 style="margin-top:0;">🔐 Importar Vestígio / Lacre da Custódia Digital FAV (:8083)</h3>
+      <h3 style="margin-top:0;">🔐 Importar Vestígio / Lacre da Custódia Digital FAV (:${getPortasAtuais().custodia})</h3>
       <div id="lista-fav-import">Consultando servidor local...</div>
       <div style="text-align:right; margin-top:12px;">
         <button class="btn btn-cinza" onclick="fecharModal('modal-fav')">Fechar</button>
@@ -874,15 +1101,58 @@
     </div>
   </div>
 
-  <!-- MODAL EXTRAIR TEXTO -->
+  <!-- MODAL ANEXAR DOCS / PRINTS / INDEXADOR -->
   <div class="modal-bg" id="modal-extrair">
-    <div class="modal-box">
-      <h3 style="margin-top:0;">⚡ Extrair Dados de Ocorrência / Decisão</h3>
-      <p style="font-size:12px; color:var(--muted);">Cole o texto abaixo para identificar automaticamente IP, BO, Processo Eproc, CPF e telefones:</p>
-      <textarea id="txt-bruto-extrair" rows="7" placeholder="Cole aqui o texto do BO, despacho ou relatório..."></textarea>
-      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px;">
-        <button class="btn btn-cinza" onclick="fecharModal('modal-extrair')">Cancelar</button>
-        <button class="btn btn-verde" onclick="executarExtracaoTexto()">⚡ Extrair e Preencher</button>
+    <div class="modal-box" style="max-width:740px;">
+      <h3 style="margin-top:0;">📎 Anexar Documentos, Prints (Ctrl+V) &amp; Indexador Automático</h3>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Anexe arquivos (<strong>.docx, .pdf, .txt, .html, imagens/prints</strong>), cole texto de BO/despacho ou pressione <strong>Ctrl+V</strong> aqui para colar um print da tela.
+      </p>
+      <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px; align-items:center;">
+        <label class="btn btn-azul btn-sm" style="margin:0; cursor:pointer;">
+          📂 Anexar Documento ou Print
+          <input type="file" id="inp-anexo-indexar" multiple accept=".txt,.md,.csv,.html,.json,.docx,.pdf,image/*" style="display:none;" onchange="processarAnexosIndexador(this)">
+        </label>
+        <button type="button" class="btn btn-dourado btn-sm" onclick="executarExtracaoTexto(false)">🔍 Indexar Informações</button>
+        <button type="button" class="btn btn-cinza btn-sm" onclick="limparIndexador()">🧹 Limpar</button>
+      </div>
+      <div id="drop-print-area" style="border:1.5px dashed var(--border); border-radius:6px; padding:8px; margin-bottom:8px; font-size:11.5px; color:var(--muted); text-align:center; background:var(--bg);">
+        📋 Clique nesta janela e pressione <strong>Ctrl+V</strong> para colar prints/imagens diretamente, ou cole textos abaixo.
+      </div>
+      <div id="lista-prints-anexados" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;"></div>
+      <textarea id="txt-bruto-extrair" rows="6" placeholder="Cole aqui o texto da ocorrência, decisão, relatório ou despacho para indexação automática..." oninput="previsualizarIndexacao()"></textarea>
+      <div id="box-indexados" style="margin-top:8px; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:8px; font-size:11.5px; display:none;"></div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px; flex-wrap:wrap;">
+        <button class="btn btn-cinza" onclick="fecharModal('modal-extrair')">Fechar</button>
+        <button class="btn btn-azul" onclick="executarExtracaoTexto(false)">⚡ Aplicar Campos Indexados</button>
+        <button class="btn btn-verde" onclick="executarExtracaoTexto(true)">⚡ Aplicar Campos + Inserir Texto no Corpo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL COLAR TEXTO FORMATADO PELA IA -->
+  <div class="modal-bg" id="modal-texto-ia">
+    <div class="modal-box" style="max-width:740px;">
+      <h3 style="margin-top:0;">🤖 Incluir Texto Pronto / Formatado pela IA</h3>
+      <p style="font-size:12px; color:var(--muted); margin-top:0;">
+        Cole abaixo o relatório, cautelar ou ofício já redigido. O sistema separa automaticamente as seções em blocos editáveis para você apenas posicionar as imagens onde desejar.
+      </p>
+      <textarea id="txt-ia-pronto" rows="10" placeholder="Cole aqui o texto completo gerado pela IA (ex.: I — DOS FATOS..., II — DAS DILIGÊNCIAS..., III — CONCLUSÃO...)"></textarea>
+      <div class="grid-2" style="margin-top:8px;">
+        <label style="font-weight:600;"><input type="checkbox" id="ia-dividir-secoes" style="width:auto;" checked> Dividir seções/títulos em blocos independentes</label>
+        <label style="font-weight:600;"><input type="checkbox" id="ia-limpar-md" style="width:auto;" checked> Limpar marcações extras (###, ---) mantendo negrito (**)</label>
+        <div class="full">
+          <label>Modo de inclusão no documento:</label>
+          <select id="ia-modo-inclusao">
+            <option value="substituir">Substituir blocos de texto atuais (mantendo imagens já anexadas se desejar)</option>
+            <option value="substituir_tudo">Substituir todo o corpo atual</option>
+            <option value="adicionar">Adicionar ao final do documento atual</option>
+          </select>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:12px;">
+        <button class="btn btn-cinza" onclick="fecharModal('modal-texto-ia')">Cancelar</button>
+        <button class="btn btn-verde" onclick="aplicarTextoIA()">✓ Estruturar Texto no Documento</button>
       </div>
     </div>
   </div>
@@ -933,8 +1203,9 @@
       const hoje = new Date().toISOString().slice(0, 10);
       return {
         unidade: {
-          orgao: "POLÍCIA CIVIL DO ESTADO DO RIO GRANDE DO SUL",
-          regiao: "7ª REGIÃO POLICIAL",
+          estado: "ESTADO DO RIO GRANDE DO SUL",
+          instituicao: "POLÍCIA CIVIL",
+          regiao: "7ª REGIÃO POLICIAL / DPI",
           delegacia: "DELEGACIA DE POLÍCIA DE SÃO JOSÉ DO NORTE",
           cidade: "São José do Norte/RS",
           contato: "",
@@ -952,6 +1223,7 @@
           imgProcessada: ""
         },
         srvHost: window.location.hostname || "127.0.0.1",
+        srvPortas: { hub: 8080, oficios: 8086, painel: 8085, custodia: 8083 },
         varas: JSON.parse(JSON.stringify(VARAS_INICIAIS)),
         pessoas: {
           policiais: [
@@ -967,14 +1239,19 @@
           tipo: "oficio",
           cautelarTipo: "Busca e Apreensão",
           numero: "",
+          registradoLivroNum: "",
+          registradoLivroAno: "",
+          cautelarContabilizada: false,
+          autoVincular: true,
           data: hoje,
           procTipo: "IP",
           procNum: "",
+          ocorrencia: "",
           eproc: "",
           assunto: "",
           destinatario: "Excelentíssimo(a) Senhor(a) Doutor(a) Juiz(a) de Direito da Vara Judicial da Comarca de São José do Norte/RS",
-          signatarioId: "p_1",
-          signatario2Id: "",
+          exibirAssinaturas: true,
+          assinantes: [],
           tipoAssinatura: "govbr",
           camposCustom: [],
           blocos: [
@@ -1000,6 +1277,7 @@
             unidade: { ...def.unidade, ...(parsed.unidade || {}) },
             marcaDagua: { ...def.marcaDagua, ...(parsed.marcaDagua || {}) },
             pessoas: { ...def.pessoas, ...(parsed.pessoas || {}) },
+            srvPortas: { ...def.srvPortas, ...(parsed.srvPortas || {}) },
             docAtual: { ...def.docAtual, ...(parsed.docAtual || {}) }
           };
         }
@@ -1149,7 +1427,8 @@
     }
 
     function salvarConfigUnidade() {
-      appState.unidade.orgao = document.getElementById("cfg-orgao").value;
+      appState.unidade.estado = document.getElementById("cfg-estado").value;
+      appState.unidade.instituicao = document.getElementById("cfg-instituicao").value;
       appState.unidade.regiao = document.getElementById("cfg-regiao").value;
       appState.unidade.delegacia = document.getElementById("cfg-delegacia").value;
       appState.unidade.cidade = document.getElementById("cfg-cidade").value;
@@ -1223,6 +1502,7 @@
       document.getElementById("vara-tratamento").value = v.tratamento || "";
       document.getElementById("vara-comarca").value = v.comarca || "";
       document.getElementById("vara-endereco").value = v.endereco || "";
+      aplicarVaraNoDoc();
     }
 
     function salvarVara() {
@@ -1296,6 +1576,18 @@
       document.getElementById("lbl-pes-det1").textContent = labels[0];
       document.getElementById("lbl-pes-det2").textContent = labels[1];
       document.getElementById("lbl-pes-det3").textContent = labels[2];
+      const wrapCargos = document.getElementById("wrap-sugestoes-cargo");
+      if (wrapCargos) wrapCargos.style.display = cat === "policiais" ? "flex" : "none";
+      const wrapCond = document.getElementById("wrap-sugestoes-condicao");
+      if (wrapCond) wrapCond.style.display = cat === "partes" ? "flex" : "none";
+      const selCond = document.getElementById("sel-condicao-parte");
+      if (selCond) selCond.value = "";
+      const det1El = document.getElementById("pes-det1");
+      if (det1El) {
+        if (cat === "policiais") det1El.setAttribute("list", "datalist-cargos-pcrs");
+        else if (cat === "partes") det1El.setAttribute("list", "datalist-condicoes-partes");
+        else det1El.removeAttribute("list");
+      }
       limparFormPessoa();
       renderPessoas();
     }
@@ -1347,13 +1639,45 @@
       renderSignatarios();
     }
 
+    function definirCargoSugerido(cargo) {
+      const inp = document.getElementById("pes-det1");
+      if (inp) {
+        inp.value = cargo;
+        inp.focus();
+      }
+    }
+
     function inserirPessoaNoDoc(id) {
       const item = (appState.pessoas[catPessoaAtual] || []).find(x => x.id === id);
       if (!item) return;
       if (catPessoaAtual === "policiais") {
-        document.getElementById("sel-signatario").value = item.id;
+        const lista = garantirAssinantesDoc();
+        const jaExiste = lista.some(s => s.policialId === item.id || (s.nome || "").trim().toLowerCase() === (item.nome || "").trim().toLowerCase());
+        if (!jaExiste) {
+          const ehPadrao = lista.length === 1 && !lista[0].matricula && (
+            !(lista[0].nome || "").trim() ||
+            lista[0].nome === "Delegado(a) de Polícia Titular" ||
+            lista[0].nome === "Autoridade Policial"
+          );
+          const novoSig = {
+            id: "sig_" + Date.now(),
+            policialId: item.id,
+            nome: item.nome || "",
+            cargo: item.det1 || "",
+            matricula: item.det2 || ""
+          };
+          if (ehPadrao) {
+            lista[0] = novoSig;
+          } else {
+            lista.push(novoSig);
+          }
+        }
+        const chkAss = document.getElementById("doc-exibir-ass");
+        if (chkAss) chkAss.checked = true;
+        appState.docAtual.exibirAssinaturas = true;
+        renderSignatarios();
         atualizarPreview();
-        toast("Signatário selecionado: " + item.nome);
+        toast("Policial incluído nas assinaturas: " + item.nome);
       } else if (catPessoaAtual === "juizes" || catPessoaAtual === "promotores") {
         const trat = catPessoaAtual === "juizes" ? "Excelentíssimo(a) Senhor(a) Doutor(a) Juiz(a) de Direito" : "Excelentíssimo(a) Senhor(a) Doutor(a) Promotor(a) de Justiça";
         document.getElementById("doc-destinatario").value = `${trat}\nDr(a). ${item.nome}\n${item.det1 || ""} ${item.det2 ? "— " + item.det2 : ""}`.trim();
@@ -1387,7 +1711,8 @@
             <span style="color:var(--muted);">${esc([p.det1, p.det2, p.det3].filter(Boolean).join(" • "))}</span>
           </div>
           <div class="list-item-actions">
-            <button type="button" class="btn btn-azul btn-sm" title="Usar no documento" onclick="inserirPessoaNoDoc('${p.id}')">📥</button>
+            <button type="button" class="btn btn-azul btn-sm" title="Usar no documento" onclick="inserirPessoaNoDoc('${p.id}')">📥 Usar</button>
+            ${(catPessoaAtual === "partes" || catPessoaAtual === "advogados") ? `<button type="button" class="btn btn-verde btn-sm" title="Incluir nas assinaturas lado a lado" onclick="adicionarPessoaComoAssinante('${catPessoaAtual}', '${p.id}')">✍️ Assinar</button>` : ""}
             <button type="button" class="btn btn-cinza btn-sm" title="Editar" onclick="editarPessoa('${p.id}')">✏️</button>
             <button type="button" class="btn btn-vermelho btn-sm" title="Excluir" onclick="excluirPessoa('${p.id}')">🗑️</button>
           </div>
@@ -1395,17 +1720,221 @@
       `).join("");
     }
 
+    function garantirAssinantesDoc() {
+      const d = appState.docAtual;
+      if (!Array.isArray(d.assinantes)) {
+        const pol = appState.pessoas.policiais || [];
+        const lista = [];
+        if (d.signatarioId) {
+          const p1 = pol.find(x => x.id === d.signatarioId);
+          if (p1) lista.push({ id: "sig_1", policialId: p1.id, nome: p1.nome, cargo: p1.det1 || "", matricula: p1.det2 || "" });
+        }
+        if (d.signatario2Id) {
+          const p2 = pol.find(x => x.id === d.signatario2Id);
+          if (p2) lista.push({ id: "sig_2", policialId: p2.id, nome: p2.nome, cargo: p2.det1 || "", matricula: p2.det2 || "" });
+        }
+        d.assinantes = lista;
+      }
+      return d.assinantes;
+    }
+
     function renderSignatarios() {
-      const pols = appState.pessoas.policiais || [];
-      const opts = pols.map(p => `<option value="${p.id}">${esc(p.nome)}${p.det1 ? " (" + esc(p.det1) + ")" : ""}</option>`).join("");
-      const s1 = document.getElementById("sel-signatario");
-      const s2 = document.getElementById("sel-signatario2");
-      const v1 = appState.docAtual.signatarioId || (pols[0] ? pols[0].id : "");
-      const v2 = appState.docAtual.signatario2Id || "";
-      s1.innerHTML = `<option value="">-- Nenhum --</option>` + opts;
-      s2.innerHTML = `<option value="">-- Nenhum --</option>` + opts;
-      s1.value = v1;
-      s2.value = v2;
+      const lista = garantirAssinantesDoc();
+      const pol = appState.pessoas.policiais || [];
+      const partes = appState.pessoas.partes || [];
+      const advs = appState.pessoas.advogados || [];
+      const wrap = document.getElementById("lista-assinantes-doc");
+      if (!wrap) return;
+      if (!lista.length) {
+        wrap.innerHTML = `<div style="font-size:11.5px; color:var(--muted); padding:8px; border:1px dashed var(--border); border-radius:6px;">Nenhum assinante no documento. Clique em <strong>➕ Adicionar Assinante</strong> abaixo ou use <strong>📥 Usar / ✍️ Assinar</strong> na Fase 2.</div>`;
+        return;
+      }
+      wrap.innerHTML = lista.map((sig, idx) => {
+        const mkOpts = (arr, prefixo, labelDet2) => arr.map(p => {
+          const val = prefixo ? `${prefixo}:${p.id}` : p.id;
+          const sel = (sig.policialId === val || sig.policialId === p.id) ? "selected" : "";
+          return `<option value="${esc(val)}" ${sel}>${esc(p.nome)}${p.det1 ? " — " + esc(p.det1) : ""}${p.det2 ? ` (${labelDet2} ${esc(p.det2)})` : ""}</option>`;
+        }).join("");
+        const opts = `<option value="">-- Puxar policial, parte ou advogado salvo --</option>` +
+          (pol.length ? `<optgroup label="👮 Policiais e Agentes">${mkOpts(pol, "policiais", "Mat.")}</optgroup>` : "") +
+          (partes.length ? `<optgroup label="🪪 Partes (Vítima / Suspeito / Testemunha)">${mkOpts(partes, "partes", "CPF/RG")}</optgroup>` : "") +
+          (advs.length ? `<optgroup label="💼 Advogados">${mkOpts(advs, "advogados", "OAB")}</optgroup>` : "");
+        return `
+          <div class="block-item" style="margin-bottom:8px;">
+            <div class="block-head">
+              <strong>✍️ Assinante ${idx + 1}</strong>
+              <div class="block-actions">
+                <button type="button" class="btn btn-verde btn-sm" title="Salvar/Atualizar no cadastro permanente de policiais" onclick="salvarAssinanteNoCadastro(${idx})">💾 Salvar</button>
+                <button type="button" class="btn btn-cinza btn-sm" title="Mover para esquerda/acima" onclick="moverAssinanteDoc(${idx}, -1)">⬅️</button>
+                <button type="button" class="btn btn-cinza btn-sm" title="Mover para direita/abaixo" onclick="moverAssinanteDoc(${idx}, 1)">➡️</button>
+                <button type="button" class="btn btn-vermelho btn-sm" title="Excluir este assinante do documento" onclick="removerAssinanteDoc(${idx})">🗑️ Excluir</button>
+              </div>
+            </div>
+            <div class="grid-2">
+              <div class="full">
+                <label>Selecionar Policial / Agente Cadastrado:</label>
+                <select onchange="selecionarPolicialParaAssinante(${idx}, this.value)">${opts}</select>
+              </div>
+              <div class="full">
+                <label>Texto acima da assinatura (opcional):</label>
+                <input type="text" value="${esc(sig.textoTopo || '')}" placeholder="Ex: Respeitosamente, / Pela Autoridade Policial," oninput="atualizarCampoAssinante(${idx}, 'textoTopo', this.value)">
+              </div>
+              <div class="full">
+                <label>Nome Completo (editável):</label>
+                <input type="text" value="${esc(sig.nome)}" placeholder="Nome do Delegado / Escrivão / Inspetor" oninput="atualizarCampoAssinante(${idx}, 'nome', this.value)">
+              </div>
+              <div>
+                <label>Cargo (editável):</label>
+                <input type="text" list="datalist-cargos-pcrs" value="${esc(sig.cargo)}" placeholder="Ex: Escrivão(ã) de Polícia" oninput="atualizarCampoAssinante(${idx}, 'cargo', this.value)">
+              </div>
+              <div>
+                <label>Matrícula / ID Funcional:</label>
+                <input type="text" value="${esc(sig.matricula)}" placeholder="Ex: 1234567" oninput="atualizarCampoAssinante(${idx}, 'matricula', this.value)">
+              </div>
+            </div>
+          </div>`;
+      }).join("");
+    }
+
+    function adicionarAssinanteDoc() {
+      const lista = garantirAssinantesDoc();
+      lista.push({ id: "sig_" + Date.now(), policialId: "", textoTopo: "", nome: "", cargo: "", matricula: "" });
+      const chkAss = document.getElementById("doc-exibir-ass");
+      if (chkAss) chkAss.checked = true;
+      appState.docAtual.exibirAssinaturas = true;
+      renderSignatarios();
+      atualizarPreview();
+    }
+
+    function removerAssinanteDoc(idx) {
+      const lista = garantirAssinantesDoc();
+      lista.splice(idx, 1);
+      if (idx === 0) appState.docAtual.signatarioId = "";
+      if (idx === 1) appState.docAtual.signatario2Id = "";
+      renderSignatarios();
+      atualizarPreview();
+      toast("Assinatura removida do documento.");
+    }
+
+    function limparAssinantesDoc() {
+      appState.docAtual.assinantes = [];
+      appState.docAtual.signatarioId = "";
+      appState.docAtual.signatario2Id = "";
+      appState.docAtual.blocos = (appState.docAtual.blocos || []).filter(b => b.tipo !== "assinaturas");
+      renderSignatarios();
+      renderBlocos();
+      atualizarPreview();
+      toast("Todas as assinaturas foram removidas do documento.");
+    }
+
+    function inserirBlocoAssinaturasNoCorpo(irParaFase3) {
+      const blocos = appState.docAtual.blocos || [];
+      const jaTem = blocos.some(b => b.tipo === "assinaturas");
+      if (!jaTem) {
+        blocos.push({ id: "sigblk_" + Date.now(), tipo: "assinaturas" });
+        appState.docAtual.blocos = blocos;
+      }
+      if (irParaFase3 !== true) irFase(3);
+      renderBlocos();
+      atualizarPreview();
+      toast(jaTem ? "Bloco de assinaturas já está no corpo — use ⬆️ e ⬇️ para reposicionar." : "Bloco de assinaturas inserido no corpo! Use ⬆️ e ⬇️ para posicionar onde desejar.");
+    }
+
+    function moverAssinanteDoc(idx, delta) {
+      const lista = garantirAssinantesDoc();
+      const alvo = idx + delta;
+      if (alvo < 0 || alvo >= lista.length) return;
+      const tmp = lista[idx];
+      lista[idx] = lista[alvo];
+      lista[alvo] = tmp;
+      renderSignatarios();
+      atualizarPreview();
+    }
+
+    function selecionarPolicialParaAssinante(idx, refId) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig) return;
+      sig.policialId = refId;
+      let cat = "policiais";
+      let idReal = refId;
+      if (refId && refId.includes(":")) {
+        const parts = refId.split(":");
+        cat = parts[0];
+        idReal = parts.slice(1).join(":");
+      }
+      const p = (appState.pessoas[cat] || []).find(x => x.id === idReal)
+        || (appState.pessoas.policiais || []).find(x => x.id === refId);
+      if (p) {
+        sig.nome = p.nome || "";
+        sig.cargo = p.det1 || "";
+        sig.matricula = cat === "policiais" ? (p.det2 || "") : (p.det2 ? (cat === "advogados" ? "OAB " + p.det2 : "CPF/RG " + p.det2) : "");
+      }
+      renderSignatarios();
+      atualizarPreview();
+    }
+
+    function adicionarPessoaComoAssinante(cat, id) {
+      const item = (appState.pessoas[cat] || []).find(x => x.id === id);
+      if (!item) return;
+      const lista = garantirAssinantesDoc();
+      const refVal = `${cat}:${item.id}`;
+      const jaExiste = lista.some(s => s.policialId === refVal || (s.nome || "").trim().toLowerCase() === (item.nome || "").trim().toLowerCase());
+      if (!jaExiste) {
+        lista.push({
+          id: "sig_" + Date.now(),
+          policialId: refVal,
+          nome: item.nome || "",
+          cargo: item.det1 || "",
+          matricula: item.det2 ? (cat === "advogados" ? "OAB " + item.det2 : (cat === "partes" ? "CPF/RG " + item.det2 : item.det2)) : ""
+        });
+      }
+      const chkAss = document.getElementById("doc-exibir-ass");
+      if (chkAss) chkAss.checked = true;
+      appState.docAtual.exibirAssinaturas = true;
+      renderSignatarios();
+      atualizarPreview();
+      toast("Incluído nas assinaturas lado a lado: " + item.nome);
+    }
+
+    function atualizarCampoAssinante(idx, campo, valor) {
+      const lista = garantirAssinantesDoc();
+      if (!lista[idx]) return;
+      lista[idx][campo] = valor;
+      atualizarPreview();
+    }
+
+    function salvarAssinanteNoCadastro(idx) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig || !sig.nome.trim()) {
+        toast("Preencha o nome do policial antes de salvar no cadastro.");
+        return;
+      }
+      const policiais = appState.pessoas.policiais || [];
+      let item = policiais.find(p => (sig.policialId && p.id === sig.policialId) || p.nome.trim().toLowerCase() === sig.nome.trim().toLowerCase());
+      if (item) {
+        item.nome = sig.nome.trim();
+        item.det1 = sig.cargo.trim();
+        item.det2 = sig.matricula.trim();
+        sig.policialId = item.id;
+      } else {
+        const novoId = "p_" + Date.now();
+        item = {
+          id: novoId,
+          nome: sig.nome.trim(),
+          det1: sig.cargo.trim(),
+          det2: sig.matricula.trim(),
+          det3: appState.unidade.delegacia || "PCRS"
+        };
+        policiais.push(item);
+        sig.policialId = novoId;
+      }
+      appState.pessoas.policiais = policiais;
+      salvarEstado();
+      renderPessoas();
+      renderSignatarios();
+      toast(`"${item.nome}" salvo permanentemente no cadastro de policiais!`);
     }
 
     // CAMPOS CUSTOMIZADOS
@@ -1452,11 +1981,14 @@
       files.forEach((f, idx) => {
         const reader = new FileReader();
         reader.onload = (ev) => {
+          const nomeLimpo = f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ").trim();
           appState.docAtual.blocos.push({
             id: "img_" + Date.now() + "_" + idx,
             tipo: "imagem",
             src: ev.target.result,
-            legenda: f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " "),
+            titulo: nomeLimpo ? `Anexo — ${nomeLimpo}` : "Anexo Fotográfico",
+            legenda: nomeLimpo,
+            moldura: "padrao",
             largura: "75%",
             alinhamento: "center"
           });
@@ -1466,7 +1998,7 @@
         reader.readAsDataURL(f);
       });
       input.value = "";
-      toast("Imagem(ns) adicionada(s)! Use ⬆️ e ⬇️ para posicionar exatamente onde deseja.");
+      toast("Imagem(ns) em moldura adicionada(s)! Use ⬆️ e ⬇️ para posicionar.");
     }
 
     function moverBloco(idx, delta) {
@@ -1506,17 +2038,32 @@
             <button type="button" class="btn btn-cinza btn-sm" onclick="moverBloco(${idx}, 1)" title="Mover para baixo">⬇️</button>
             <button type="button" class="btn btn-vermelho btn-sm" onclick="removerBloco(${idx})" title="Remover">🗑️</button>
           </div>`;
+        if (b.tipo === "assinaturas") {
+          const qtdSig = (appState.docAtual.assinantes || []).length;
+          return `
+            <div class="block-card is-sig">
+              <div class="block-head">
+                <span>✍️ Bloco de Assinaturas Posicionado (#${idx + 1})</span>
+                ${btnsOrdem}
+              </div>
+              <div style="font-size:11.5px; color:var(--muted);">
+                Exibe neste ponto exato do documento ${qtdSig === 0 ? "as assinaturas (nenhuma adicionada ainda)" : `<strong>${qtdSig} assinatura(s)</strong> configurada(s) na Fase 4`}. Use ⬆️ e ⬇️ para mover antes ou depois de textos e imagens.
+              </div>
+            </div>`;
+        }
         if (b.tipo === "imagem") {
+          const mold = b.moldura || "padrao";
           return `
             <div class="block-card is-image">
               <div class="block-head">
-                <span>🖼️ Imagem Posicionada (#${idx + 1})</span>
+                <span>🖼️ Imagem em Moldura (#${idx + 1})</span>
                 ${btnsOrdem}
               </div>
-              <div style="display:flex; gap:8px; align-items:center; margin-bottom:6px;">
-                <img src="${b.src}" style="width:52px; height:52px; object-fit:cover; border-radius:4px; border:1px solid var(--border);">
+              <div style="display:flex; gap:8px; align-items:flex-start; margin-bottom:4px;">
+                <img src="${b.src}" style="width:54px; height:54px; object-fit:cover; border-radius:4px; border:1px solid var(--border);">
                 <div style="flex:1;" class="grid-2">
-                  <div class="full"><input type="text" value="${esc(b.legenda || "")}" placeholder="Legenda da imagem no relatório" oninput="appState.docAtual.blocos[${idx}].legenda=this.value; atualizarPreview()"></div>
+                  <div class="full"><input type="text" value="${esc(b.titulo || "")}" placeholder="Título da Moldura (ex: Print de Conversa / Local do Fato)" style="font-weight:700;" oninput="appState.docAtual.blocos[${idx}].titulo=this.value; atualizarPreview()"></div>
+                  <div class="full"><input type="text" value="${esc(b.legenda || "")}" placeholder="Legenda / descrição abaixo da imagem" oninput="appState.docAtual.blocos[${idx}].legenda=this.value; atualizarPreview()"></div>
                   <select onchange="appState.docAtual.blocos[${idx}].largura=this.value; atualizarPreview()">
                     <option value="45%" ${b.largura === "45%" ? "selected" : ""}>Largura: 45%</option>
                     <option value="65%" ${b.largura === "65%" ? "selected" : ""}>Largura: 65%</option>
@@ -1528,6 +2075,13 @@
                     <option value="left" ${b.alinhamento === "left" ? "selected" : ""}>À Esquerda</option>
                     <option value="right" ${b.alinhamento === "right" ? "selected" : ""}>À Direita</option>
                   </select>
+                  <div class="full">
+                    <select onchange="appState.docAtual.blocos[${idx}].moldura=this.value; atualizarPreview()">
+                      <option value="padrao" ${mold === "padrao" ? "selected" : ""}>Moldura: Padrão (Borda Firme + Título)</option>
+                      <option value="destaque" ${mold === "destaque" ? "selected" : ""}>Moldura: Destaque Azul PCRS</option>
+                      <option value="simples" ${mold === "simples" ? "selected" : ""}>Moldura: Borda Fina Discreta</option>
+                    </select>
+                  </div>
                 </div>
               </div>
             </div>`;
@@ -1588,12 +2142,16 @@
       d.data = document.getElementById("doc-data").value;
       d.procTipo = document.getElementById("doc-proc-tipo").value;
       d.procNum = document.getElementById("doc-proc-num").value;
+      d.ocorrencia = document.getElementById("doc-ocorrencia").value;
       d.eproc = document.getElementById("doc-eproc").value;
       d.assunto = document.getElementById("doc-assunto").value;
       d.destinatario = document.getElementById("doc-destinatario").value;
-      d.signatarioId = document.getElementById("sel-signatario").value;
-      d.signatario2Id = document.getElementById("sel-signatario2").value;
       d.tipoAssinatura = document.getElementById("doc-tipo-ass").value;
+      const selDispAss = document.getElementById("doc-disp-ass");
+      d.disposicaoAssinatura = selDispAss ? selDispAss.value : (d.disposicaoAssinatura || "lado_a_lado");
+      const chkAssEl = document.getElementById("doc-exibir-ass");
+      d.exibirAssinaturas = chkAssEl ? chkAssEl.checked : true;
+      const assinantes = garantirAssinantesDoc();
       salvarEstado();
 
       // Marca d'agua
@@ -1614,74 +2172,166 @@
         <div class="doc-header">
           ${u.mostrarBrasao ? `<img src="${u.imgImpressao || LOGO_PADRAO}" class="doc-header-logo" alt="Brasão">` : ""}
           <div class="doc-header-text">
-            <div class="org">${esc(u.orgao)}</div>
+            ${u.estado ? `<div class="est">${esc(u.estado)}</div>` : ""}
+            ${u.instituicao ? `<div class="org">${esc(u.instituicao)}</div>` : ""}
             ${u.regiao ? `<div class="reg">${esc(u.regiao)}</div>` : ""}
-            <div class="del">${esc(u.delegacia)}</div>
-            ${(u.endereco || u.contato) ? `<div class="end">${esc([u.endereco, u.contato].filter(Boolean).join(" • "))}</div>` : ""}
+            ${u.delegacia ? `<div class="del">${esc(u.delegacia)}</div>` : ""}
           </div>
-          ${u.mostrarBrasao ? `<div style="width:58px; flex-shrink:0;"></div>` : ""}
         </div>`;
 
       const ano = (d.data || "").slice(0, 4) || new Date().getFullYear();
+      const chkAutoVinc = document.getElementById("doc-auto-vincular");
+      if (chkAutoVinc) d.autoVincular = chkAutoVinc.checked;
+
       const titulos = {
         oficio: `OFÍCIO Nº ${d.numero || "___"}/${ano}`,
-        cautelar: `REPRESENTAÇÃO POR MEDIDA CAUTELAR (${d.cautelarTipo.toUpperCase()})${d.numero ? " — Nº " + d.numero + "/" + ano : ""}`,
+        cautelar: `OFÍCIO REPRESENTAÇÃO POR MEDIDA CAUTELAR (${d.cautelarTipo.toUpperCase()}) Nº ${d.numero || "___"}/${ano}`,
         relatorio: `RELATÓRIO POLICIAL${d.numero ? " Nº " + d.numero + "/" + ano : ""}`,
         portaria: `PORTARIA Nº ${d.numero || "___"}/${ano}`,
         despacho: `DESPACHO / INFORMAÇÃO POLICIAL`,
         livre: d.assunto ? d.assunto.toUpperCase() : "EXPEDIENTE POLICIAL"
       };
 
-      const metaCampos = [
-        d.procNum ? `<strong>Procedimento:</strong> ${esc(d.procTipo)} nº ${esc(d.procNum)}` : "",
-        d.eproc ? `<strong>Processo Judicial / Eproc:</strong> ${esc(d.eproc)}` : "",
-        d.assunto ? `<strong>Assunto:</strong> ${esc(d.assunto)}` : "",
-        ...(d.camposCustom || []).filter(c => c.local === "meta" && (c.rotulo || c.valor)).map(c => `<strong>${esc(c.rotulo)}:</strong> ${esc(c.valor)}`)
-      ].filter(Boolean);
+      const caixasInfo = [];
+      if (d.numero || d.tipo === "oficio" || d.tipo === "cautelar" || d.tipo === "portaria") {
+        caixasInfo.push({ lbl: d.tipo === "portaria" ? "Nº Portaria" : "Nº Ofício / Doc.", val: `${d.numero || "___"}/${ano}`, full: false });
+      }
+      if (d.procNum) {
+        caixasInfo.push({ lbl: d.procTipo || "IP / Procedimento", val: d.procNum, full: false });
+      }
+      if (d.ocorrencia) {
+        caixasInfo.push({ lbl: "Ocorrência Policial (BO)", val: d.ocorrencia, full: false });
+      }
+      if (d.eproc) {
+        caixasInfo.push({ lbl: "Processo Judicial / Eproc", val: d.eproc, full: false });
+      }
+      if (d.assunto) {
+        caixasInfo.push({ lbl: "Assunto / Referência", val: d.assunto, full: true });
+      }
+      for (const c of (d.camposCustom || []).filter(x => x.local === "meta" && (x.rotulo || x.valor))) {
+        caixasInfo.push({ lbl: c.rotulo || "Campo", val: c.valor || "", full: false });
+      }
 
-      const metaHtml = metaCampos.length ? `<div class="doc-meta-box">${metaCampos.join("<br>")}</div>` : "";
+      const metaHtml = caixasInfo.length
+        ? `<div class="doc-meta-grid">${caixasInfo.map(cx => `
+            <div class="doc-info-box ${cx.full ? "doc-info-box-full" : ""}">
+              <div class="doc-info-lbl">${esc(cx.lbl)}</div>
+              <div class="doc-info-val">${esc(cx.val)}</div>
+            </div>`).join("")}</div>`
+        : "";
       const destHtml = d.destinatario.trim() ? `<div class="doc-destinatario">${esc(d.destinatario).replace(/\n/g, "<br>")}</div>` : "";
+
+      function formatarInlineTexto(txt) {
+        return esc(txt).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      }
 
       let imgCounter = 0;
       const blocosHtml = (d.blocos || []).map(b => {
         if (b.tipo === "imagem") {
           imgCounter++;
           const numStr = String(imgCounter).padStart(2, "0");
-          const alignCss = b.alinhamento === "left" ? "margin-right:auto;" : (b.alinhamento === "right" ? "margin-left:auto;" : "margin-left:auto; margin-right:auto;");
           const textAl = b.alinhamento === "left" ? "left" : (b.alinhamento === "right" ? "right" : "center");
+          const moldCls = b.moldura === "destaque" ? "moldura-destaque" : (b.moldura === "simples" ? "moldura-simples" : "");
           return `
             <div class="doc-figure" style="text-align:${textAl};">
-              <img src="${b.src}" style="width:${b.largura || "75%"}; ${alignCss}">
-              <div class="doc-figure-cap">Imagem ${numStr}${b.legenda ? " — " + esc(b.legenda) : ""}</div>
+              <div class="doc-figure-frame ${moldCls}" style="width:${b.largura || "75%"};">
+                ${b.titulo ? `<div class="doc-figure-title">${esc(b.titulo)}</div>` : ""}
+                <img src="${b.src}">
+                <div class="doc-figure-cap">Imagem ${numStr}${b.legenda ? " — " + esc(b.legenda) : ""}</div>
+              </div>
             </div>`;
         }
         return `
           ${b.titulo ? `<div class="doc-sec-title">${esc(b.titulo)}</div>` : ""}
-          ${b.conteudo ? `<p class="doc-para">${esc(b.conteudo)}</p>` : ""}
+          ${b.conteudo ? `<p class="doc-para">${formatarInlineTexto(b.conteudo)}</p>` : ""}
         `;
       }).join("");
 
       const corpoCustom = (d.camposCustom || []).filter(c => c.local === "corpo" && (c.rotulo || c.valor))
         .map(c => `<p class="doc-para"><strong>${esc(c.rotulo)}:</strong> ${esc(c.valor)}</p>`).join("");
 
-      const sig1 = (appState.pessoas.policiais || []).find(p => p.id === d.signatarioId);
-      const sig2 = (appState.pessoas.policiais || []).find(p => p.id === d.signatario2Id);
-      const renderSig = (p) => {
-        if (!p) return "";
+      const validosSig = assinantes.filter(s => (s.nome || "").trim() || (s.cargo || "").trim() || (s.matricula || "").trim());
+      const renderSig = (s) => {
+        const topoTxt = s.textoTopo ? `<div class="doc-ass-topo">${esc(s.textoTopo)}</div>` : "";
+        const nomeTxt = esc(s.nome || "Assinatura");
+        const cargoTxt = s.cargo ? `<div>${esc(s.cargo)}</div>` : "";
+        const matRaw = (s.matricula || "").trim();
+        const matTxt = matRaw ? `<div style="font-size:9pt;">${/^(CPF|RG|OAB|Matr)/i.test(matRaw) ? esc(matRaw) : "Matr./ID Funcional: " + esc(matRaw)}</div>` : "";
         if (d.tipoAssinatura === "govbr") {
           return `
             <div class="doc-assinatura">
-              <div class="doc-ass-govbr">Documento assinado eletronicamente via <strong>gov.br</strong> (assinador.iti.br)<br><strong>${esc(p.nome)}</strong>${p.det1 ? " — " + esc(p.det1) : ""}${p.det2 ? " • Matr./ID: " + esc(p.det2) : ""}</div>
+              ${topoTxt}
+              <div class="doc-ass-govbr">
+                Assinado eletronicamente via <strong>gov.br</strong> (assinador.iti.br)<br>
+                <strong>${nomeTxt}</strong>
+                ${cargoTxt}
+                ${matTxt}
+              </div>
+            </div>`;
+        }
+        if (d.tipoAssinatura === "govbr_e_fisica") {
+          return `
+            <div class="doc-assinatura">
+              ${topoTxt}
+              <div class="doc-ass-govbr" style="margin-bottom:4px; padding:4px 8px; font-size:8pt;">Assinatura Digital <strong>gov.br</strong></div>
+              <div class="doc-ass-linha" style="margin-top:16px;"></div>
+              <div><strong>${nomeTxt}</strong></div>
+              ${cargoTxt}
+              ${matTxt}
             </div>`;
         }
         return `
           <div class="doc-assinatura">
+            ${topoTxt}
             <div class="doc-ass-linha"></div>
-            <div><strong>${esc(p.nome)}</strong></div>
-            ${p.det1 ? `<div>${esc(p.det1)}</div>` : ""}
-            ${p.det2 ? `<div style="font-size:10pt;">Matr./ID Funcional: ${esc(p.det2)}</div>` : ""}
+            <div><strong>${nomeTxt}</strong></div>
+            ${cargoTxt}
+            ${matTxt}
           </div>`;
       };
+      const nSig = validosSig.length;
+      const dispCls = d.disposicaoAssinatura === "coluna"
+        ? "coluna"
+        : (d.disposicaoAssinatura === "direita" ? "direita" : (nSig === 1 ? "cols-1" : (nSig === 2 ? "cols-2" : "cols-3")));
+      const assinaturasHtml = (d.exibirAssinaturas !== false && validosSig.length)
+        ? `<div class="doc-assinaturas-row ${dispCls}">${validosSig.map(renderSig).join("")}</div>`
+        : "";
+      const temBlocoSigNoCorpo = (d.blocos || []).some(b => b.tipo === "assinaturas");
+
+      const blocosHtmlFinal = (d.blocos || []).map(b => {
+        if (b.tipo === "assinaturas") {
+          return assinaturasHtml;
+        }
+        if (b.tipo === "imagem") {
+          return ""; // já processado abaixo com contador
+        }
+        return "";
+      });
+      // Reconstruir blocosHtml com suporte a bloco 'assinaturas' preservando contador de imagens
+      let imgIdx2 = 0;
+      const blocosComSigHtml = (d.blocos || []).map(b => {
+        if (b.tipo === "assinaturas") {
+          return assinaturasHtml;
+        }
+        if (b.tipo === "imagem") {
+          imgIdx2++;
+          const numStr = String(imgIdx2).padStart(2, "0");
+          const textAl = b.alinhamento === "left" ? "left" : (b.alinhamento === "right" ? "right" : "center");
+          const moldCls = b.moldura === "destaque" ? "mold-destaque" : (b.moldura === "simples" ? "mold-simples" : "");
+          return `
+            <div class="doc-figure" style="text-align:${textAl};">
+              <div class="doc-figure-frame ${moldCls}" style="width:${b.largura || "75%"};">
+                ${b.titulo ? `<div class="doc-figure-title">${esc(b.titulo)}</div>` : ""}
+                <img src="${b.src}">
+                <div class="doc-figure-cap">Imagem ${numStr}${b.legenda ? " — " + esc(b.legenda) : ""}</div>
+              </div>
+            </div>`;
+        }
+        return `
+          ${b.titulo ? `<div class="doc-sec-title">${esc(b.titulo)}</div>` : ""}
+          ${b.conteudo ? `<p class="doc-para">${formatarInlineTexto(b.conteudo)}</p>` : ""}
+        `;
+      }).join("");
 
       document.getElementById("a4-content").innerHTML = `
         ${cabHtml}
@@ -1689,11 +2339,30 @@
         <div class="doc-epigrafe">${esc(titulos[d.tipo] || "DOCUMENTO")}</div>
         ${metaHtml}
         ${destHtml}
-        ${blocosHtml}
+        ${blocosComSigHtml}
         ${corpoCustom}
-        ${renderSig(sig1)}
-        ${renderSig(sig2)}
+        ${temBlocoSigNoCorpo ? "" : assinaturasHtml}
       `;
+
+      const footerInfoEl = document.getElementById("doc-sheet-footer-info");
+      if (footerInfoEl) {
+        const linhaEnd = [u.endereco, u.contato].filter(Boolean).join(" • ");
+        footerInfoEl.innerHTML = linhaEnd
+          ? `<strong>${esc(u.delegacia || "Polícia Civil RS")}</strong><br>${esc(linhaEnd)}`
+          : `<strong>${esc(u.delegacia || "Polícia Civil RS")}</strong>`;
+      }
+      setTimeout(atualizarContadorPaginas, 40);
+    }
+
+    function atualizarContadorPaginas() {
+      const sheet = document.getElementById("a4-sheet");
+      if (!sheet) return;
+      // Altura util aproximada de 1 pagina A4 em 96dpi (~1000px)
+      const totalPags = Math.max(1, Math.ceil((sheet.scrollHeight - 30) / 1020));
+      const pill = document.getElementById("pill-paginas");
+      const fPage = document.getElementById("doc-sheet-footer-page");
+      if (pill) pill.textContent = `📄 ${totalPags} ${totalPags === 1 ? "pág." : "págs."}`;
+      if (fPage) fPage.textContent = totalPags === 1 ? "Página 1 de 1" : `Páginas 1 a ${totalPags} (estimado)`;
     }
 
     function ajustarZoom(delta) {
@@ -1702,9 +2371,38 @@
       document.getElementById("lbl-zoom").textContent = Math.round(zoomAtual * 100) + "%";
     }
 
-    // INTEGRACOES COM SERVIDORES ESCRIBA (:8086, :8085, :8083)
+    // INTEGRACOES COM SERVIDORES ESCRIBA (sincronizado com HUB + editavel)
+    function getPortasAtuais() {
+      const p = appState.srvPortas || {};
+      return {
+        hub: Number(p.hub) || 8080,
+        oficios: Number(p.oficios) || 8086,
+        painel: Number(p.painel) || 8085,
+        custodia: Number(p.custodia) || 8083
+      };
+    }
+
+    function atualizarRotulosPortas() {
+      const p = getPortasAtuais();
+      const bF3P = document.getElementById("btn-f3-painel");
+      const bF3F = document.getElementById("btn-f3-fav");
+      const bF4O = document.getElementById("btn-f4-oficios");
+      const bF4P = document.getElementById("btn-f4-painel");
+      if (bF3P) bF3P.textContent = `📊 Puxar IP/Cautelar (:${p.painel})`;
+      if (bF3F) bF3F.textContent = `🔐 Puxar Lacre/FAV (:${p.custodia})`;
+      if (bF4O) bF4O.textContent = `📖 Registrar no Livro de Ofícios (:${p.oficios})`;
+      if (bF4P) bF4P.textContent = `📊 Contabilizar Cautelar (gera Ofício + Painel :${p.painel})`;
+    }
+
     function salvarHostServidores() {
-      appState.srvHost = document.getElementById("srv-host").value.trim() || "127.0.0.1";
+      appState.srvHost = (document.getElementById("srv-host").value || "").trim() || "127.0.0.1";
+      appState.srvPortas = {
+        hub: Number(document.getElementById("srv-porta-hub").value) || 8080,
+        oficios: Number(document.getElementById("srv-porta-oficios").value) || 8086,
+        painel: Number(document.getElementById("srv-porta-painel").value) || 8085,
+        custodia: Number(document.getElementById("srv-porta-custodia").value) || 8083
+      };
+      atualizarRotulosPortas();
       salvarEstado();
     }
 
@@ -1713,20 +2411,107 @@
       return `http://${host}:${porta}`;
     }
 
-    async function registrarNoLivroOficios(imprimirDepois) {
+    async function sincronizarPortasHub(mostrarAviso) {
+      const host = appState.srvHost || window.location.hostname || "127.0.0.1";
+      const qs = new URLSearchParams(window.location.search || "");
+      const qHub = Number(qs.get("hub_port"));
+      const pAtual = getPortasAtuais();
+      const candidatas = Array.from(new Set([qHub, pAtual.hub, 8080, 8081, 8082].filter(n => n > 0)));
+      for (const ph of candidatas) {
+        try {
+          const ctrl = new AbortController();
+          const tmr = setTimeout(() => ctrl.abort(), 1400);
+          const res = await fetch(`http://${host}:${ph}/api/hub/apps-portas`, { signal: ctrl.signal });
+          clearTimeout(tmr);
+          if (!res.ok) continue;
+          const dados = await res.json();
+          if (dados && dados.ok && dados.apps) {
+            appState.srvPortas = {
+              hub: Number(dados.porta_hub) || ph,
+              oficios: Number(dados.apps.livro_oficios) || pAtual.oficios,
+              painel: Number(dados.apps.painel_mandados) || pAtual.painel,
+              custodia: Number(dados.apps.custodia_fav) || pAtual.custodia
+            };
+            const elH = document.getElementById("srv-porta-hub");
+            const elO = document.getElementById("srv-porta-oficios");
+            const elP = document.getElementById("srv-porta-painel");
+            const elC = document.getElementById("srv-porta-custodia");
+            if (elH) elH.value = appState.srvPortas.hub;
+            if (elO) elO.value = appState.srvPortas.oficios;
+            if (elP) elP.value = appState.srvPortas.painel;
+            if (elC) elC.value = appState.srvPortas.custodia;
+            atualizarRotulosPortas();
+            salvarEstado();
+            if (mostrarAviso) toast(`Portas sincronizadas com o HUB: Ofícios :${appState.srvPortas.oficios} | Painel :${appState.srvPortas.painel} | FAV :${appState.srvPortas.custodia}`);
+            return true;
+          }
+        } catch (e) {}
+      }
+      if (mostrarAviso) toast("Não foi possível consultar o HUB automaticamente. Ajuste as portas manualmente se necessário.");
+      return false;
+    }
+
+    function ehTipoOficio(tipo) {
+      return tipo === "oficio" || tipo === "cautelar";
+    }
+
+    function atualizarStatusIntegracaoUI() {
       const d = appState.docAtual;
-      const sig = (appState.pessoas.policiais || []).find(p => p.id === d.signatarioId);
-      const remetente = sig ? `${sig.nome}${sig.det1 ? " (" + sig.det1 + ")" : ""}` : "Autoridade Policial";
+      const partes = [];
+      if (d.registradoLivroNum) {
+        partes.push(`<span class="status-pill status-ok">✓ Livro de Ofícios: Nº ${esc(d.registradoLivroNum)}/${esc(d.registradoLivroAno || new Date().getFullYear())}</span>`);
+      }
+      if (d.cautelarContabilizada) {
+        partes.push(`<span class="status-pill status-ok">✓ Painel Cautelares: Contabilizada</span>`);
+      }
+      const integEl = document.getElementById("integ-status");
+      if (integEl) integEl.innerHTML = partes.join(" ");
+      const pillEl = document.getElementById("pill-integrado");
+      if (pillEl) {
+        if (d.registradoLivroNum && d.cautelarContabilizada) {
+          pillEl.textContent = `Ofício nº ${d.registradoLivroNum} + Cautelar ✓`;
+          pillEl.classList.add("status-ok");
+        } else if (d.registradoLivroNum) {
+          pillEl.textContent = `Ofício nº ${d.registradoLivroNum}/${d.registradoLivroAno || new Date().getFullYear()}`;
+          pillEl.classList.add("status-ok");
+        } else if (d.cautelarContabilizada) {
+          pillEl.textContent = "Cautelar Contabilizada";
+          pillEl.classList.add("status-ok");
+        } else {
+          pillEl.textContent = "Pronto";
+          pillEl.classList.remove("status-ok");
+        }
+      }
+    }
+
+    async function registrarNoLivroOficios(imprimirDepois, opts = {}) {
+      const d = appState.docAtual;
+      const numAtual = (document.getElementById("doc-numero").value || "").trim();
+      if (d.registradoLivroNum && numAtual === String(d.registradoLivroNum) && !opts.forcarNovo) {
+        atualizarStatusIntegracaoUI();
+        if (imprimirDepois) setTimeout(() => window.print(), 200);
+        return { ok: true, numero: d.registradoLivroNum, ano: d.registradoLivroAno, jaExistia: true };
+      }
+      const sigs = (garantirAssinantesDoc() || []).filter(s => (s.nome || "").trim());
+      const remetente = sigs.length
+        ? sigs.map(s => `${s.nome.trim()}${s.cargo ? " (" + s.cargo.trim() + ")" : ""}`).join(" / ")
+        : "Autoridade Policial";
+      const assuntoPadrao = d.tipo === "cautelar"
+        ? `Ofício Representação por Medida Cautelar (${d.cautelarTipo || "Cautelar"})`
+        : "Expediente Policial";
+      const assuntoFinal = (d.assunto || "").trim()
+        ? (d.tipo === "cautelar" && !/cautelar|representa/i.test(d.assunto) ? `Ofício Representação (${d.cautelarTipo}): ${d.assunto.trim()}` : d.assunto.trim())
+        : assuntoPadrao;
       const payload = {
         data_oficio: d.data || new Date().toISOString().slice(0, 10),
         destinatario: (d.destinatario || "").split("\n")[0] || "Destinatário não informado",
         remetente,
-        assunto: d.assunto || (d.tipo === "cautelar" ? `Representação: ${d.cautelarTipo}` : "Expediente Policial"),
+        assunto: assuntoFinal,
         tipo_proc: d.procTipo || "IP",
-        num_proc: d.procNum || "-"
+        num_proc: [d.procNum, d.ocorrencia ? "BO " + d.ocorrencia : ""].filter(Boolean).join(" • ") || "-"
       };
       try {
-        const res = await fetch(baseUrl(8086) + "/api/novo", {
+        const res = await fetch(baseUrl(getPortasAtuais().oficios) + "/api/novo", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
@@ -1734,22 +2519,37 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const r = await res.json();
         if (r && r.numero) {
-          document.getElementById("doc-numero").value = String(r.numero);
+          d.registradoLivroNum = String(r.numero);
+          d.registradoLivroAno = String(r.ano || new Date().getFullYear());
+          document.getElementById("doc-numero").value = d.registradoLivroNum;
           atualizarPreview();
-          document.getElementById("integ-status").innerHTML = `<span class="status-pill status-ok">✓ Registrado no Livro de Ofícios: Nº ${r.numero}/${r.ano}</span>`;
-          document.getElementById("pill-integrado").textContent = `Ofício nº ${r.numero}/${r.ano}`;
-          document.getElementById("pill-integrado").classList.add("status-ok");
-          toast(`Ofício nº ${r.numero}/${r.ano} registrado no Livro Digital!`);
+          atualizarStatusIntegracaoUI();
+          toast(`Ofício nº ${r.numero}/${r.ano} gerado e vinculado ao Livro Digital!`);
           if (imprimirDepois) setTimeout(() => window.print(), 250);
+          return { ok: true, numero: r.numero, ano: r.ano };
         }
+        return { ok: false };
       } catch (e) {
-        alert(`Não foi possível conectar ao Livro Digital de Ofícios (${baseUrl(8086)}).\n\nVerifique se o servidor do Livro de Ofícios está Online no ESCRIBA HUB (v1.0.1+).\nDetalhe: ${e.message}`);
+        if (!opts.silencioso) {
+          alert(`Não foi possível conectar ao Livro Digital de Ofícios (${baseUrl(getPortasAtuais().oficios)}).\n\nVerifique se o servidor do Livro de Ofícios está Online no ESCRIBA HUB (v1.0.1+).\nDetalhe: ${e.message}`);
+        }
+        return { ok: false, erro: e.message };
       }
     }
 
-    async function contabilizarNoPainel(imprimirDepois) {
+    async function contabilizarNoPainel(imprimirDepois, opts = {}) {
       const d = appState.docAtual;
+      if (ehTipoOficio(d.tipo) && !(document.getElementById("doc-numero").value || "").trim()) {
+        await registrarNoLivroOficios(false, { silencioso: true });
+      }
+      if (d.cautelarContabilizada && !opts.forcarNovo) {
+        atualizarStatusIntegracaoUI();
+        if (imprimirDepois) setTimeout(() => window.print(), 200);
+        return { ok: true, jaExistia: true };
+      }
       const hoje = new Date().toISOString().slice(0, 10);
+      const ano = (d.data || "").slice(0, 4) || new Date().getFullYear();
+      const numOfRef = (document.getElementById("doc-numero").value || "").trim();
       const payload = {
         data_registro: hoje,
         data_peticao: d.data || hoje,
@@ -1757,31 +2557,57 @@
         numero_processo: d.eproc || "",
         tipo: d.cautelarTipo || "Busca e Apreensão",
         status: "Aguardando Decisão",
-        observacao: `[Formatador ESCRIBA] ${d.assunto || "Cautelar gerada"}`
+        observacao: `[Formatador ESCRIBA${numOfRef ? " • Ofício nº " + numOfRef + "/" + ano : ""}] ${d.assunto || "Ofício Representação por Medida Cautelar"}`
       };
       try {
-        const res = await fetch(baseUrl(8085) + "/api/cautelar/salvar", {
+        const res = await fetch(baseUrl(getPortasAtuais().painel) + "/api/cautelar/salvar", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify(payload)
         });
         if (!res.ok) throw new Error("HTTP " + res.status);
-        document.getElementById("integ-status").innerHTML = `<span class="status-pill status-ok">✓ Contabilizada nas Cautelares Solicitadas do Painel (${payload.tipo})</span>`;
-        document.getElementById("pill-integrado").textContent = "Cautelar Contabilizada";
-        document.getElementById("pill-integrado").classList.add("status-ok");
-        toast("Cautelar contabilizada no Painel de Controle!");
+        d.cautelarContabilizada = true;
+        salvarEstado();
+        atualizarStatusIntegracaoUI();
+        toast("Cautelar contabilizada nas Cautelares Solicitadas do Painel!");
         if (imprimirDepois) setTimeout(() => window.print(), 250);
+        return { ok: true };
       } catch (e) {
-        alert(`Não foi possível conectar ao Painel de Controle (${baseUrl(8085)}).\n\nVerifique se o Painel de Controle está Online no ESCRIBA HUB (v1.0.1+).\nDetalhe: ${e.message}`);
+        if (!opts.silencioso) {
+          alert(`Não foi possível conectar ao Painel de Controle (${baseUrl(getPortasAtuais().painel)}).\n\nVerifique se o Painel de Controle está Online no ESCRIBA HUB (v1.0.1+).\nDetalhe: ${e.message}`);
+        }
+        return { ok: false, erro: e.message };
       }
+    }
+
+    async function imprimirComVinculoAutomatico() {
+      const d = appState.docAtual;
+      const chk = document.getElementById("doc-auto-vincular");
+      const auto = chk ? chk.checked : (d.autoVincular !== false);
+      if (auto && ehTipoOficio(d.tipo)) {
+        const avisos = [];
+        const numAtual = (document.getElementById("doc-numero").value || "").trim();
+        if (!numAtual || !d.registradoLivroNum) {
+          const rLiv = await registrarNoLivroOficios(false, { silencioso: true });
+          if (!rLiv.ok) avisos.push("Livro de Ofícios (:8086) offline");
+        }
+        if (d.tipo === "cautelar" && !d.cautelarContabilizada) {
+          const rPainel = await contabilizarNoPainel(false, { silencioso: true });
+          if (!rPainel.ok) avisos.push("Painel de Controle (:${getPortasAtuais().painel}) offline");
+        }
+        if (avisos.length) {
+          toast("⚠️ Imprimindo sem vínculo automático (" + avisos.join(" / ") + ").");
+        }
+      }
+      setTimeout(() => window.print(), 180);
     }
 
     async function abrirModalPainelImport() {
       document.getElementById("modal-painel").style.display = "flex";
       const div = document.getElementById("lista-painel-import");
-      div.innerHTML = "Consultando Painel de Controle (:8085)...";
+      div.innerHTML = "Consultando Painel de Controle (:${getPortasAtuais().painel})...";
       try {
-        const res = await fetch(baseUrl(8085) + "/api/tudo");
+        const res = await fetch(baseUrl(getPortasAtuais().painel) + "/api/tudo");
         const dados = await res.json();
         const ips = dados.inqueritos || [];
         const cauts = dados.cautelares || [];
@@ -1799,7 +2625,7 @@
           </div>`).join("");
         div.innerHTML = html || "Nenhum registro encontrado no Painel.";
       } catch (e) {
-        div.innerHTML = `<p style="color:var(--red);">Não foi possível conectar em ${baseUrl(8085)} (${esc(e.message)}).</p>`;
+        div.innerHTML = `<p style="color:var(--red);">Não foi possível conectar em ${baseUrl(getPortasAtuais().painel)} (${esc(e.message)}).</p>`;
       }
     }
 
@@ -1827,9 +2653,9 @@
     async function abrirModalFavImport() {
       document.getElementById("modal-fav").style.display = "flex";
       const div = document.getElementById("lista-fav-import");
-      div.innerHTML = "Consultando Controle de Custódia Digital FAV (:8083)...";
+      div.innerHTML = "Consultando Controle de Custódia Digital FAV (:${getPortasAtuais().custodia})...";
       try {
-        const res = await fetch(baseUrl(8083) + "/api/tudo");
+        const res = await fetch(baseUrl(getPortasAtuais().custodia) + "/api/tudo");
         const dados = await res.json();
         const vestigios = dados.vestigios || dados.itens || [];
         if (!vestigios.length) { div.innerHTML = "Nenhum vestígio cadastrado na FAV."; return; }
@@ -1842,7 +2668,7 @@
             <button class="btn btn-dourado btn-sm" onclick="inserirFavNoTexto(${esc(JSON.stringify(JSON.stringify(v)))})">📥 Inserir no Texto</button>
           </div>`).join("");
       } catch (e) {
-        div.innerHTML = `<p style="color:var(--red);">Não foi possível conectar em ${baseUrl(8083)} (${esc(e.message)}).</p>`;
+        div.innerHTML = `<p style="color:var(--red);">Não foi possível conectar em ${baseUrl(getPortasAtuais().custodia)} (${esc(e.message)}).</p>`;
       }
     }
 
@@ -1856,27 +2682,276 @@
       toast("Dados da FAV inseridos no documento!");
     }
 
-    // EXTRATOR RAPIDO DE TEXTO
-    function abrirModalExtrairTexto() {
-      document.getElementById("txt-bruto-extrair").value = "";
-      document.getElementById("modal-extrair").style.display = "flex";
+    // TEXTO PRONTO DA IA (SEPARACAO AUTOMATICA DE SECOES E MANUTENCAO DE IMAGENS)
+    function abrirModalTextoIA() {
+      document.getElementById("txt-ia-pronto").value = "";
+      document.getElementById("modal-texto-ia").style.display = "flex";
     }
 
-    function executarExtracaoTexto() {
-      const t = document.getElementById("txt-bruto-extrair").value || "";
+    function aplicarTextoIA() {
+      let bruto = (document.getElementById("txt-ia-pronto").value || "").trim();
+      if (!bruto) { toast("Cole o texto formatado pela IA primeiro."); return; }
+      const dividir = document.getElementById("ia-dividir-secoes").checked;
+      const limparMd = document.getElementById("ia-limpar-md").checked;
+      const modo = document.getElementById("ia-modo-inclusao").value;
+
+      if (limparMd) {
+        bruto = bruto
+          .replace(/^#{1,6}\s*/gm, "")
+          .replace(/^[-*_]{3,}\s*$/gm, "")
+          .replace(/\r\n/g, "\n")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      }
+
+      const novosBlocos = [];
+      if (dividir) {
+        const linhas = bruto.split(/\n/);
+        let titAtual = "";
+        let buf = [];
+        const reSecao = /^(?:(?:[IVXLCDM]+|\d+)\s*[—–\-\.]\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\s\(\)\/\-]{3,}|(?:DOS FATOS|DA MATERIALIDADE|DA AUTORIA|DAS DILIG[ÊE]NCIAS|DO DIREITO|DOS PEDIDOS|DA CONCLUS[ÃA]O|CONCLUS[ÃA]O|EXPOSI[ÇC][ÃA]O|OBJETO)[:\s]*)$/i;
+        for (const ln of linhas) {
+          const lTrim = ln.trim();
+          const lSemAsterisco = lTrim.replace(/\*\*/g, "");
+          if (lSemAsterisco.length <= 110 && reSecao.test(lSemAsterisco)) {
+            if (buf.join("\n").trim() || titAtual) {
+              novosBlocos.push({ id: "b_" + Date.now() + "_" + novosBlocos.length, tipo: "texto", titulo: titAtual, conteudo: buf.join("\n").trim() });
+            }
+            titAtual = lSemAsterisco.replace(/:$/, "");
+            buf = [];
+          } else {
+            buf.push(ln);
+          }
+        }
+        if (buf.join("\n").trim() || titAtual) {
+          novosBlocos.push({ id: "b_" + Date.now() + "_" + novosBlocos.length, tipo: "texto", titulo: titAtual, conteudo: buf.join("\n").trim() });
+        }
+      }
+      if (!novosBlocos.length) {
+        novosBlocos.push({ id: "b_" + Date.now(), tipo: "texto", titulo: "", conteudo: bruto });
+      }
+
+      if (modo === "substituir") {
+        const imgs = (appState.docAtual.blocos || []).filter(b => b.tipo === "imagem");
+        appState.docAtual.blocos = [...novosBlocos, ...imgs];
+      } else if (modo === "substituir_tudo") {
+        appState.docAtual.blocos = novosBlocos;
+      } else {
+        appState.docAtual.blocos = [...(appState.docAtual.blocos || []), ...novosBlocos];
+      }
+
+      renderBlocos();
+      atualizarPreview();
+      fecharModal("modal-texto-ia");
+      toast(`Texto estruturado em ${novosBlocos.length} bloco(s)! Posicione suas imagens com ⬆️ e ⬇️.`);
+    }
+
+    // ANEXOS (DOCX/PDF/TXT/PRINTS CTRL+V) & INDEXADOR AUTOMATICO
+    let printsTemporarios = [];
+
+    function abrirModalExtrairTexto() {
+      document.getElementById("modal-extrair").style.display = "flex";
+      previsualizarIndexacao();
+    }
+
+    function limparIndexador() {
+      document.getElementById("txt-bruto-extrair").value = "";
+      printsTemporarios = [];
+      renderPrintsTemporarios();
+      previsualizarIndexacao();
+    }
+
+    function renderPrintsTemporarios() {
+      const div = document.getElementById("lista-prints-anexados");
+      if (!div) return;
+      div.innerHTML = printsTemporarios.map((p, i) => `
+        <div style="border:1px solid var(--border); border-radius:6px; padding:5px; background:var(--surface); display:flex; flex-direction:column; gap:4px; width:135px;">
+          <img src="${p.src}" style="width:100%; height:72px; object-fit:cover; border-radius:4px;">
+          <input type="text" value="${esc(p.titulo)}" style="font-size:10.5px; padding:3px;" onchange="printsTemporarios[${i}].titulo=this.value">
+          <div style="display:flex; gap:4px;">
+            <button type="button" class="btn btn-verde btn-sm" style="flex:1; padding:3px;" onclick="inserirPrintNoDoc(${i})">➕ No Doc</button>
+            <button type="button" class="btn btn-vermelho btn-sm" style="padding:3px 6px;" onclick="printsTemporarios.splice(${i},1); renderPrintsTemporarios()">🗑️</button>
+          </div>
+        </div>`).join("");
+    }
+
+    function inserirPrintNoDoc(idx) {
+      const p = printsTemporarios[idx];
+      if (!p) return;
+      appState.docAtual.blocos.push({
+        id: "img_" + Date.now() + "_" + idx,
+        tipo: "imagem",
+        src: p.src,
+        titulo: p.titulo || "Print Anexado",
+        legenda: p.titulo || "Print de tela anexado",
+        moldura: "padrao",
+        largura: "75%",
+        alinhamento: "center"
+      });
+      renderBlocos();
+      atualizarPreview();
+      toast("Print inserido em moldura no documento!");
+    }
+
+    document.addEventListener("paste", (ev) => {
+      const modal = document.getElementById("modal-extrair");
+      if (!modal || modal.style.display !== "flex") return;
+      const items = (ev.clipboardData && ev.clipboardData.items) || [];
+      for (const it of items) {
+        if (it.type && it.type.indexOf("image") !== -1) {
+          const file = it.getAsFile();
+          if (!file) continue;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            printsTemporarios.push({
+              src: e.target.result,
+              titulo: "Print Colado " + (printsTemporarios.length + 1)
+            });
+            renderPrintsTemporarios();
+            toast("Print colado! Clique em '➕ No Doc' para colocá-lo em moldura.");
+          };
+          reader.readAsDataURL(file);
+        }
+      }
+    });
+
+    async function extrairTextoDocx(buf) {
+      try {
+        const u8 = new Uint8Array(buf);
+        const dv = new DataView(buf);
+        let pos = 0;
+        while (pos + 30 < u8.length) {
+          if (dv.getUint32(pos, true) !== 0x04034b50) break;
+          const compMethod = dv.getUint16(pos + 8, true);
+          const compSize = dv.getUint32(pos + 18, true);
+          const fnLen = dv.getUint16(pos + 26, true);
+          const exLen = dv.getUint16(pos + 28, true);
+          const nome = new TextDecoder().decode(u8.slice(pos + 30, pos + 30 + fnLen));
+          const dataStart = pos + 30 + fnLen + exLen;
+          const compData = u8.slice(dataStart, dataStart + compSize);
+          pos = dataStart + compSize;
+          if (nome === "word/document.xml") {
+            let xmlTxt = "";
+            if (compMethod === 0) {
+              xmlTxt = new TextDecoder().decode(compData);
+            } else if (compMethod === 8 && typeof DecompressionStream !== "undefined") {
+              const ds = new DecompressionStream("deflate-raw");
+              const stream = new Blob([compData]).stream().pipeThrough(ds);
+              xmlTxt = await new Response(stream).text();
+            }
+            if (xmlTxt) {
+              return xmlTxt
+                .replace(/<\/w:p>/g, "\n")
+                .replace(/<w:tab\/>/g, " ")
+                .replace(/<[^>]+>/g, "")
+                .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+                .replace(/\n{3,}/g, "\n\n").trim();
+            }
+          }
+        }
+      } catch (e) {}
+      return "";
+    }
+
+    async function processarAnexosIndexador(input) {
+      const files = Array.from(input.files || []);
+      if (!files.length) return;
+      const areaTxt = document.getElementById("txt-bruto-extrair");
+      for (const f of files) {
+        if (f.type && f.type.startsWith("image/")) {
+          const rd = new FileReader();
+          rd.onload = (ev) => {
+            printsTemporarios.push({
+              src: ev.target.result,
+              titulo: f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " ")
+            });
+            renderPrintsTemporarios();
+          };
+          rd.readAsDataURL(f);
+        } else if (/\.docx$/i.test(f.name)) {
+          const buf = await f.arrayBuffer();
+          const txt = await extrairTextoDocx(buf);
+          if (txt) {
+            areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + txt;
+          } else {
+            toast(`Não foi possível ler o .docx (${f.name}). Copie e cole o texto dele.`);
+          }
+        } else if (/\.pdf$/i.test(f.name)) {
+          const buf = await f.arrayBuffer();
+          const raw = new TextDecoder("latin1").decode(buf);
+          const trechos = (raw.match(/\(([A-Za-z0-9À-ÿ\s.,;:\-\/º°]{4,})\)/g) || [])
+            .map(s => s.slice(1, -1)).join(" ").replace(/\s+/g, " ").trim();
+          if (trechos.length > 30) {
+            areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + trechos;
+          } else {
+            toast(`PDF (${f.name}) pode ser escaneado/compactado — se faltar texto, cole manualmente.`);
+          }
+        } else {
+          const txt = await f.text();
+          const limpo = /\.html?$/i.test(f.name) ? txt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") : txt;
+          areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + limpo.trim();
+        }
+      }
+      input.value = "";
+      previsualizarIndexacao();
+      toast("Anexo(s) processado(s) para indexação!");
+    }
+
+    function analisarTextoIndexacao(t) {
       const mEproc = t.match(/\b\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}\b/);
       const mIp = t.match(/(?:IP|Inquérito(?:\s+Policial)?)\s*(?:n[º°]?\.?)?\s*(\d{1,6}\/\d{4})/i);
-      const mBo = t.match(/(?:BO|RO|Ocorrência)\s*(?:n[º°]?\.?)?\s*(\d{1,8}\/\d{4})/i);
-      if (mEproc) document.getElementById("doc-eproc").value = mEproc[0];
-      if (mIp) { document.getElementById("doc-proc-tipo").value = "IP"; document.getElementById("doc-proc-num").value = mIp[1]; }
-      else if (mBo) { document.getElementById("doc-proc-tipo").value = "BO"; document.getElementById("doc-proc-num").value = mBo[1]; }
-      if (t.trim()) {
-        appState.docAtual.blocos.push({ id: "b_" + Date.now(), tipo: "texto", titulo: "DADOS EXTRAÍDOS", conteudo: t.trim() });
+      const mBo = t.match(/(?:BO|RO|Ocorrência(?:\s+Policial)?)\s*(?:n[º°]?\.?)?\s*(\d{1,8}\/\d{4})/i);
+      const mOf = t.match(/(?:Ofício)\s*(?:n[º°]?\.?)?\s*(\d{1,6})(?:\/\d{4})?/i);
+      const cpfs = Array.from(new Set(t.match(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g) || []));
+      const fones = Array.from(new Set(t.match(/(?:\(?\d{2}\)?\s*)?9?\d{4}-\d{4}\b/g) || []));
+      const emails = Array.from(new Set(t.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || []));
+      return {
+        eproc: mEproc ? mEproc[0] : "",
+        ip: mIp ? mIp[1] : "",
+        bo: mBo ? mBo[1] : "",
+        oficio: mOf ? mOf[1] : "",
+        cpfs,
+        fones,
+        emails
+      };
+    }
+
+    function previsualizarIndexacao() {
+      const t = document.getElementById("txt-bruto-extrair").value || "";
+      const box = document.getElementById("box-indexados");
+      if (!box) return;
+      if (!t.trim()) { box.style.display = "none"; return; }
+      const ix = analisarTextoIndexacao(t);
+      const itens = [];
+      if (ix.ip) itens.push(`<strong>IP:</strong> ${esc(ix.ip)}`);
+      if (ix.bo) itens.push(`<strong>Ocorrência (BO):</strong> ${esc(ix.bo)}`);
+      if (ix.oficio) itens.push(`<strong>Ofício:</strong> ${esc(ix.oficio)}`);
+      if (ix.eproc) itens.push(`<strong>Eproc:</strong> ${esc(ix.eproc)}`);
+      if (ix.cpfs.length) itens.push(`<strong>CPFs:</strong> ${esc(ix.cpfs.join(", "))}`);
+      if (ix.fones.length) itens.push(`<strong>Telefones:</strong> ${esc(ix.fones.join(", "))}`);
+      if (ix.emails.length) itens.push(`<strong>E-mails:</strong> ${esc(ix.emails.join(", "))}`);
+      box.innerHTML = itens.length
+        ? `<strong>📌 Campos detectados automaticamente:</strong><br>${itens.join(" &nbsp;•&nbsp; ")}`
+        : "Nenhum padrão numérico (IP, BO, Eproc, CPF) detectado ainda — você ainda pode inserir o texto no corpo.";
+      box.style.display = "block";
+    }
+
+    function executarExtracaoTexto(inserirNoCorpo) {
+      const t = document.getElementById("txt-bruto-extrair").value || "";
+      const ix = analisarTextoIndexacao(t);
+      if (ix.eproc) document.getElementById("doc-eproc").value = ix.eproc;
+      if (ix.ip) { document.getElementById("doc-proc-tipo").value = "IP"; document.getElementById("doc-proc-num").value = ix.ip; }
+      if (ix.bo) { document.getElementById("doc-ocorrencia").value = ix.bo; }
+      if (ix.oficio && !document.getElementById("doc-numero").value) {
+        document.getElementById("doc-numero").value = ix.oficio;
+      }
+      if (inserirNoCorpo && t.trim()) {
+        appState.docAtual.blocos.push({ id: "b_" + Date.now(), tipo: "texto", titulo: "DADOS EXTRAÍDOS / ANEXO", conteudo: t.trim() });
         renderBlocos();
       }
       fecharModal("modal-extrair");
       atualizarPreview();
-      toast("Dados extraídos e aplicados ao documento!");
+      toast("Dados indexados e aplicados ao documento!");
     }
 
     // RASCUNHOS E BACKUP
@@ -1950,7 +3025,8 @@
 
     function aplicarEstadoNosCampos() {
       const u = appState.unidade;
-      document.getElementById("cfg-orgao").value = u.orgao || "";
+      document.getElementById("cfg-estado").value = u.estado || "ESTADO DO RIO GRANDE DO SUL";
+      document.getElementById("cfg-instituicao").value = u.instituicao || u.orgao || "POLÍCIA CIVIL";
       document.getElementById("cfg-regiao").value = u.regiao || "";
       document.getElementById("cfg-delegacia").value = u.delegacia || "";
       document.getElementById("cfg-cidade").value = u.cidade || "";
@@ -1969,6 +3045,12 @@
       document.getElementById("lbl-wm-tam").textContent = (wm.tamanho || 62) + "%";
 
       document.getElementById("srv-host").value = appState.srvHost || window.location.hostname || "127.0.0.1";
+      const pInit = getPortasAtuais();
+      if (document.getElementById("srv-porta-hub")) document.getElementById("srv-porta-hub").value = pInit.hub;
+      if (document.getElementById("srv-porta-oficios")) document.getElementById("srv-porta-oficios").value = pInit.oficios;
+      if (document.getElementById("srv-porta-painel")) document.getElementById("srv-porta-painel").value = pInit.painel;
+      if (document.getElementById("srv-porta-custodia")) document.getElementById("srv-porta-custodia").value = pInit.custodia;
+      atualizarRotulosPortas();
 
       const d = appState.docAtual;
       document.getElementById("doc-tipo").value = d.tipo || "oficio";
@@ -1978,10 +3060,18 @@
       document.getElementById("doc-data").value = d.data || new Date().toISOString().slice(0,10);
       document.getElementById("doc-proc-tipo").value = d.procTipo || "IP";
       document.getElementById("doc-proc-num").value = d.procNum || "";
+      document.getElementById("doc-ocorrencia").value = d.ocorrencia || "";
       document.getElementById("doc-eproc").value = d.eproc || "";
       document.getElementById("doc-assunto").value = d.assunto || "";
       document.getElementById("doc-destinatario").value = d.destinatario || "";
       document.getElementById("doc-tipo-ass").value = d.tipoAssinatura || "govbr";
+      const chkAutoV = document.getElementById("doc-auto-vincular");
+      if (chkAutoV) chkAutoV.checked = d.autoVincular !== false;
+      atualizarStatusIntegracaoUI();
+      const selDisp = document.getElementById("doc-disp-ass");
+      if (selDisp) selDisp.value = d.disposicaoAssinatura || "lado_a_lado";
+      const chkAssInit = document.getElementById("doc-exibir-ass");
+      if (chkAssInit) chkAssInit.checked = d.exibirAssinaturas !== false;
 
       renderVarasSelect();
       renderPessoas();
@@ -1999,6 +3089,7 @@
     if (!appState.marcaDagua.imgProcessada) {
       reprocessarMarcaDagua();
     }
+    sincronizarPortasHub(false);
   </script>
 </body>
 </html>

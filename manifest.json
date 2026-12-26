@@ -1,13 +1,13 @@
 {
-  "name": "ESCRIBA — Formatador de Documentos Policiais",
+  "name": "ESCRIBA — Formatador de Documentos Policiais (v1.2.5)",
   "short_name": "ESCRIBA Docs",
-  "description": "Formatador guiado de Ofícios, Representações Cautelares, Relatórios e Peças Policiais com marca d'água, juntada de imagens e integração direta ao Livro de Ofícios, Painel de Controle e FAV.",
+  "version": "1.2.4",
+  "description": "Formatador guiado de Oficios, Oficios de Representacao Cautelar e Relatorios Policiais PCRS.",
   "start_url": "./index.html",
   "display": "standalone",
-  "background_color": "#0f172a",
+  "background_color": "#000000",
   "theme_color": "#000000",
   "lang": "pt-BR",
-  "version": "1.0.0",
   "icons": [
     {
       "src": "icon-192.png",
