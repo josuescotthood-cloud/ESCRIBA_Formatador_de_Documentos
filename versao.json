@@ -1,0 +1,13 @@
+{
+  "versao": "1.0.0",
+  "html": "formatador_documentos_v1.html",
+  "arquivos": [
+    "index.html",
+    "formatador_documentos_v1.html",
+    "manifest.json",
+    "sw.js",
+    "icon-192.png",
+    "icon-512.png"
+  ],
+  "notas": "v1.0.0 - Formatador de Documentos Policiais (Oficios, Cautelares, Relatorios, Portarias) com painel em 4 fases, cadastros permanentes, busca web de varas/foros, juntada de imagens posicionavel, marca d'agua em escala de cinza transparente e integracao automatica com Livro de Oficios (:8086), Painel de Controle (:8085) e Custodia FAV (:8083)."
+}
