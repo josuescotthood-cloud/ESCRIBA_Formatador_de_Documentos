@@ -128,27 +128,57 @@
     .phases-bar {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--border);
+      gap: 3px;
+      padding: 5px 5px 0 5px;
+      background: #e2e8f0;
+      border-bottom: 3px solid #1e3a8a;
+    }
+    body.dark-mode .phases-bar {
+      background: #0b1324;
+      border-bottom-color: #facc15;
     }
     .phase-btn {
-      border: none;
-      background: transparent;
-      color: var(--muted);
-      padding: 9px 4px;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 7px 7px 0 0;
+      background: rgba(255, 255, 255, 0.55);
+      color: #475569;
+      padding: 9px 4px 8px;
       font-size: 11px;
       font-weight: 700;
       cursor: pointer;
-      border-bottom: 3px solid transparent;
       text-align: center;
       line-height: 1.25;
+      opacity: 0.82;
+      transition: all .15s ease;
+    }
+    body.dark-mode .phase-btn {
+      background: rgba(30, 41, 59, 0.55);
+      color: #94a3b8;
+    }
+    .phase-btn:hover:not(.active) {
+      opacity: 1;
+      background: rgba(255, 255, 255, 0.9);
+      color: #0f172a;
+    }
+    body.dark-mode .phase-btn:hover:not(.active) {
+      background: rgba(30, 41, 59, 0.95);
+      color: #f8fafc;
     }
     .phase-btn.active {
-      color: var(--blue);
-      border-bottom-color: var(--gold);
-      background: var(--surface);
+      opacity: 1;
+      background: #1e3a8a;
+      color: #ffffff;
+      border-color: #1e3a8a;
+      box-shadow: inset 0 -4px 0 #facc15, 0 -2px 6px rgba(30, 58, 138, 0.25);
+      transform: translateY(-1px);
     }
-    body.dark-mode .phase-btn.active { color: #facc15; }
+    body.dark-mode .phase-btn.active {
+      background: #1d4ed8;
+      color: #ffffff;
+      border-color: #facc15;
+      box-shadow: inset 0 -4px 0 #facc15, 0 -2px 8px rgba(250, 204, 21, 0.22);
+    }
 
     .sidebar-body {
       padding: 12px 14px;
@@ -350,7 +380,7 @@
       font-weight: 700;
       font-size: 12pt;
       text-align: center;
-      margin: 4px 0 14px 0;
+      margin: 28pt 0 28pt 0;
       text-transform: uppercase;
     }
     .doc-data-local {
@@ -1016,8 +1046,14 @@
                 <input type="file" accept="image/*" multiple style="display:none;" onchange="adicionarBlocosImagem(this)">
               </label>
               <button type="button" class="btn btn-verde btn-sm" onclick="inserirBlocoAssinaturasNoCorpo(true)" title="Inserir ou localizar o bloco de assinaturas para mover com ⬆️ / ⬇️">✍️ Posicionar Assinaturas</button>
-              <button type="button" class="btn btn-cinza btn-sm" onclick="limparEspacosBlocos()">✨ Formatar</button>
+              <button type="button" class="btn btn-cinza btn-sm" onclick="limparEspacosBlocos()" title="Ajusta espaços e substitui caracteres especiais suprimidos de ênfase">✨ Formatar / Símbolos</button>
               <button type="button" class="btn btn-escuro btn-sm" id="btn-ditado" onclick="alternarDitado()">🎙️ Ditado</button>
+            </div>
+            <div style="margin-bottom:8px; font-size:11.5px; color:var(--muted);">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
+                <input type="checkbox" id="chk-preservar-negrito-colar" style="width:auto;" checked>
+                Preservar negritos (subtítulos/ênfase) e corrigir símbolos ao colar do Word/IA
+              </label>
             </div>
             <div id="lista-blocos"></div>
           </div>
@@ -1188,7 +1224,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.3.0</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.3.1</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -2324,12 +2360,12 @@
     function limparEspacosBlocos() {
       appState.docAtual.blocos.forEach(b => {
         if (b.tipo === "texto" && b.conteudo) {
-          b.conteudo = b.conteudo.replace(/[ \t]+/g, " ").replace(/\n{3,}/g, "\n\n").trim();
+          b.conteudo = normalizarTextoWord(b.conteudo).replace(/[ \t]+/g, " ");
         }
       });
       renderBlocos();
       atualizarPreview();
-      toast("Espaços e quebras de linha ajustados!");
+      toast("Espaços e símbolos especiais ajustados!");
     }
 
     function renderBlocos() {
@@ -2412,6 +2448,9 @@
             <input type="text" value="${esc(b.titulo || "")}" placeholder="Subtítulo da seção (opcional)" style="margin-bottom:5px; font-weight:700;" oninput="appState.docAtual.blocos[${idx}].titulo=this.value; atualizarPreview()">
             <textarea id="ta-bloco-${idx}" rows="4" placeholder="Redija o parágrafo ou seção..." oninput="appState.docAtual.blocos[${idx}].conteudo=this.value; atualizarPreview()">${esc(b.conteudo || "")}</textarea>
             <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">
+              <button type="button" class="btn btn-escuro btn-sm" onclick="aplicarFormatoSelecao(${idx}, '**')" title="Deixa o texto selecionado (ou a linha do cursor) em NEGRITO"><strong>B</strong> Negrito</button>
+              <button type="button" class="btn btn-escuro btn-sm" onclick="aplicarFormatoSelecao(${idx}, '__')" title="Deixa o texto selecionado SUBLINHADO"><u>S</u> Sublinhar</button>
+              <button type="button" class="btn btn-cinza btn-sm" onclick="substituirSimbolosBloco(${idx})" title="Substitui caracteres especiais suprimidos/estranhos que dão ênfase">🔄 Símbolos</button>
               <button type="button" class="btn btn-cinza btn-sm" onclick="dividirBlocoNoCursor(${idx})" title="Divide este bloco exatamente onde o cursor está para você encaixar uma foto no meio">✂️ Dividir no Cursor</button>
               <label class="btn btn-dourado btn-sm" style="margin:0; cursor:pointer;" title="Insere uma imagem exatamente na linha/cursor atual deste texto">
                 🖼️ Inserir Foto Aqui (no Cursor)
@@ -2657,8 +2696,10 @@
       function formatarInlineTexto(txt) {
         const limpo = limparCaracteresInvisiveis(txt);
         return esc(limpo)
-          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-          .replace(/([\u2190-\u21FF\u2794-\u27BE\u25BA\u25B8\u25AA\u25AB\u2713\u2714\u2717\u2718\u2022])/g, "<span class=\"sym-font\">$1</span>");
+          .replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/__([^_\n]+)__/g, "<u>$1</u>")
+          .replace(/(^|[^\*])\*([^\s*][^*\n]*?)\*(?!\*)/g, "$1<em>$2</em>")
+          .replace(/([\u2190-\u21FF\u2794-\u27BE\u25BA\u25B8\u25AA\u25AB\u2713\u2714\u2717\u2718\u2022\u25C6\u25C7\u25B6\u2605\u2756])/g, "<span class=\"sym-font\">$1</span>");
       }
 
       let imgCounter = 0;
@@ -3210,15 +3251,17 @@
     function limparCaracteresInvisiveis(txt) {
       if (!txt) return "";
       return String(txt)
-        .replace(/[\u00A0\u2007\u202F]/g, " ")
-        .replace(/[\u200B-\u200D\uFEFF\u00AD\uFFFD]/g, "")
-        .replace(/[\uF0E0\uF0AE\uF0DE\uF0FE\uF0E8]/g, "→")
-        .replace(/\uF0DF/g, "←")
-        .replace(/[\uF0E1\uF0D9]/g, "↑")
-        .replace(/[\uF0E2\uF0DA]/g, "↓")
-        .replace(/[\uF0B7\uF0A7\uF076\uF06E\uF0A8]/g, "•")
-        .replace(/[\uF0FC\uF052]/g, "✓")
-        .replace(/[\uE000-\uF8FF]/g, "");
+        .replace(/[\u00A0\u2007\u202F\u2002-\u2006\u2008-\u200A]/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF\u00AD\u2060]/g, "")
+        .replace(/[\uF0E0\uF0AE\uF0DE\u2794\u279C\u27A1\u27A2\u27A4\u2B95]/g, "→")
+        .replace(/[\uF0DF\uF0AC\u2B05]/g, "←")
+        .replace(/[\uF0E1\uF0AD\u2B06]/g, "↑")
+        .replace(/[\uF0E2\uF0AF\u2B07]/g, "↓")
+        .replace(/[\uF0B7\uF0A7\uF076\uF0D8\uF071\u2023\u2043\u2219\u25AA\u25AB\u25CF\u25E6\u2756\u25C6\u25C7\uF06E]/g, "•")
+        .replace(/[\uF0FC\uF052\u2705]/g, "✓")
+        .replace(/[\u25BA\u25B8\u25B6]/g, "▸")
+        .replace(/[\u2605\u2726\u2727]/g, "★")
+        .replace(/[\uE000-\uF8FF]/g, "•");
     }
 
     function normalizarTextoWord(txt) {
@@ -3256,7 +3299,116 @@
       }
     }
 
-    // Colagem fiel: preserva exatamente o texto puro colado pelo usuario (sem alteracao de caracteres)
+    function extrairNegritosDeHtmlSeguro(htmlStr) {
+      if (!htmlStr) return "";
+      try {
+        const doc = new DOMParser().parseFromString(htmlStr, "text/html");
+        doc.querySelectorAll("style, script, meta, link, xml, head").forEach(el => el.remove());
+        // Marca spans com font-weight bold/700/800/900 ou tags b/strong
+        doc.querySelectorAll("b, strong, span").forEach(el => {
+          const tag = (el.tagName || "").toLowerCase();
+          const st = (el.getAttribute("style") || "").toLowerCase();
+          const ehNegrito = tag === "b" || tag === "strong" || /font-weight\s*:\s*(bold|[6-9]00)/i.test(st);
+          if (ehNegrito) {
+            if (el.closest("b, strong") && tag === "span") return;
+            const txt = (el.textContent || "").replace(/\s+/g, " ").trim();
+            if (txt && !/^\*\*.*\*\*$/.test(txt)) {
+              el.textContent = "**" + txt + "**";
+            }
+          }
+        });
+        doc.querySelectorAll("br").forEach(el => el.replaceWith("\n"));
+        doc.querySelectorAll("p, div, li, h1, h2, h3, h4, h5, h6, tr").forEach(el => {
+          el.append("\n");
+        });
+        const bruto = doc.body ? (doc.body.textContent || "") : "";
+        return limparCaracteresInvisiveis(bruto)
+          .replace(/\r\n/g, "\n")
+          .replace(/\r/g, "\n")
+          .replace(/\*\*\s*\*\*/g, "")
+          .replace(/^[ \t]+/gm, "")
+          .replace(/[ \t]+$/gm, "")
+          .replace(/\n{3,}/g, "\n\n")
+          .trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function aplicarFormatoSelecao(idx, marcador) {
+      const ta = document.getElementById("ta-bloco-" + idx);
+      const b = appState.docAtual.blocos[idx];
+      if (!ta || !b) return;
+      const val = ta.value || "";
+      let st = ta.selectionStart || 0;
+      let en = ta.selectionEnd || 0;
+      if (st === en) {
+        // Sem selecao: aplica na linha inteira do cursor
+        st = val.lastIndexOf("\n", Math.max(0, st - 1)) + 1;
+        const nextNl = val.indexOf("\n", en);
+        en = nextNl === -1 ? val.length : nextNl;
+      }
+      const sel = val.slice(st, en);
+      if (!sel.trim()) {
+        toast("Selecione o trecho ou posicione o cursor em uma linha com texto.");
+        return;
+      }
+      const mEsc = marcador.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const reJa = new RegExp("^" + mEsc + "([\\s\\S]+)" + mEsc + "$");
+      const novoTrecho = reJa.test(sel) ? sel.replace(reJa, "$1") : (marcador + sel + marcador);
+      ta.value = val.slice(0, st) + novoTrecho + val.slice(en);
+      b.conteudo = ta.value;
+      ta.focus();
+      ta.selectionStart = st;
+      ta.selectionEnd = st + novoTrecho.length;
+      atualizarPreview();
+    }
+
+    function substituirSimbolosBloco(idx) {
+      const b = appState.docAtual.blocos[idx];
+      if (!b || b.tipo !== "texto") return;
+      b.conteudo = normalizarTextoWord(b.conteudo || "");
+      renderBlocos();
+      atualizarPreview();
+      toast("Caracteres especiais de ênfase substituídos neste bloco!");
+    }
+
+    document.addEventListener("paste", (ev) => {
+      const target = ev.target;
+      if (!target || (target.id !== "txt-ia-pronto" && !(target.id && target.id.startsWith("ta-bloco-")))) return;
+      const chk = document.getElementById("chk-preservar-negrito-colar");
+      if (chk && !chk.checked) return;
+      const cd = ev.clipboardData;
+      if (!cd) return;
+      const htmlClip = cd.getData("text/html") || "";
+      const txtClip = cd.getData("text/plain") || "";
+      const temNegritoHtml = /<(b|strong)\b|font-weight\s*:\s*(bold|[6-9]00)/i.test(htmlClip);
+      if (htmlClip && temNegritoHtml) {
+        const convertido = extrairNegritosDeHtmlSeguro(htmlClip);
+        if (convertido) {
+          ev.preventDefault();
+          const st = target.selectionStart || 0;
+          const en = target.selectionEnd || 0;
+          const val = target.value || "";
+          target.value = val.slice(0, st) + convertido + val.slice(en);
+          target.selectionStart = target.selectionEnd = st + convertido.length;
+          target.dispatchEvent(new Event("input", { bubbles: true }));
+          toast("Texto colado preservando negritos e subtítulos!");
+          return;
+        }
+      }
+      if (txtClip && /[\uE000-\uF8FF\u200B-\u200D\uFEFF\u00AD]/.test(txtClip)) {
+        ev.preventDefault();
+        const limpo = limparCaracteresInvisiveis(txtClip);
+        const st = target.selectionStart || 0;
+        const en = target.selectionEnd || 0;
+        const val = target.value || "";
+        target.value = val.slice(0, st) + limpo + val.slice(en);
+        target.selectionStart = target.selectionEnd = st + limpo.length;
+        target.dispatchEvent(new Event("input", { bubbles: true }));
+        toast("Caracteres especiais substituídos ao colar!");
+      }
+    });
 
     // TEXTO PRONTO DA IA (SEPARACAO AUTOMATICA DE SECOES E MANUTENCAO DE IMAGENS)
     function abrirModalTextoIA() {
