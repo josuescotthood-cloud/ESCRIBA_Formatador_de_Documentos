@@ -1,5 +1,5 @@
 {
-  "versao": "1.3.7",
+  "versao": "1.3.8",
   "html": "formatador_documentos_v1_3_7.html",
   "arquivos": [
     "index.html",
@@ -10,5 +10,5 @@
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Correcao do botao Fixar Dados no HUB (validacao JSON real) e sincronizacao completa de unidade, policiais e varas."
+  "notas": "Padronizacao visual: logo ESCRIBA no cabecalho do app e brasao PCRS oficial na impressao A4."
 }
