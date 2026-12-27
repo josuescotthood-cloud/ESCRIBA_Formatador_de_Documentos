@@ -1,13 +1,13 @@
 {
-  "versao": "1.2.6",
-  "html": "formatador_documentos_v1_2_6.html",
+  "versao": "1.2.8",
+  "html": "formatador_documentos_v1_2_8.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_2_6.html",
+    "formatador_documentos_v1_2_8.html",
     "manifest.json",
     "sw.js",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Times 12pt justificado recuo 3cm, rodape centralizado, titulos limpos sem repeticao de numero de oficio, parser de texto Word e insercao de imagens na secao/cursor."
+  "notas": "Selecao de Policial Redator / Remetente para o Livro de Oficios (lista de policiais cadastrados e campo editavel, sem fixar o Delegado automaticamente)."
 }

@@ -1,12 +1,31 @@
-const CACHE_NAME = "escriba-formatador-v1.2.6";
-const ASSETS = ["./", "./index.html", "./formatador_documentos_v1_2_6.html", "./manifest.json", "./icon-192.png", "./icon-512.png"];
-self.addEventListener("install", e => {
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(ASSETS)).then(() => self.skipWaiting()));
+const CACHE_NAME = "escriba-formatador-v1.2.8";
+const ASSETS = [
+  "./",
+  "./index.html",
+  "./formatador_documentos_v1_2_8.html",
+  "./manifest.json",
+  "./versao.json",
+  "./icon-192.png",
+  "./icon-512.png"
+];
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
 });
-self.addEventListener("activate", e => {
-  e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))).then(() => self.clients.claim()));
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
 });
-self.addEventListener("fetch", e => {
-  if (e.request.method !== "GET" || e.request.url.includes("/api/")) return;
-  e.respondWith(fetch(e.request).catch(() => caches.match(e.request)));
+
+self.addEventListener("fetch", (event) => {
+  if (event.request.method !== "GET") return;
+  event.respondWith(
+    fetch(event.request).catch(() => caches.match(event.request))
+  );
 });

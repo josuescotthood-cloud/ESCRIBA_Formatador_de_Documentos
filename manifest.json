@@ -1,7 +1,7 @@
 {
   "name": "ESCRIBA — Formatador de Documentos Policiais",
   "short_name": "ESCRIBA Docs",
-  "version": "1.2.6",
+  "version": "1.2.8",
   "description": "Formatador guiado de Ofícios, Cautelares e Relatórios Policiais (PCRS) integrado ao Livro de Ofícios, Painel de Controle e FAV.",
   "start_url": "./index.html",
   "display": "standalone",
