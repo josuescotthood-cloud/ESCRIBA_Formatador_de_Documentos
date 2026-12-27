@@ -1,13 +1,13 @@
 {
-  "versao": "1.3.1",
-  "html": "formatador_documentos_v1_3_1.html",
+  "versao": "1.3.2",
+  "html": "formatador_documentos_v1_3_2.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_3_1.html",
+    "formatador_documentos_v1_3_2.html",
     "manifest.json",
     "sw.js",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Espacamento ampliado antes/depois do titulo da representacao, preservacao de negritos/subtitulos e botoes B/Sublinhar/Simbolos, substituicao de caracteres especiais de enfase e destaque forte nas abas das Fases 1 a 4."
+  "notas": "Padronizacao da aba selecionada (preto com transparencia e contorno dourado) nos menus de fases e sub-abas."
 }
