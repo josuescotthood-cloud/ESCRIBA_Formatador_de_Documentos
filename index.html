@@ -749,15 +749,41 @@
             <div class="sec-title">📄 Tipo de Peça &amp; Identificação</div>
             <div class="grid-2">
               <div class="full">
-                <label>Tipo de Documento:</label>
+                <label>Tipo de Documento (Padrão Investigação &amp; Cartório PCRS):</label>
                 <select id="doc-tipo" onchange="onTipoDocChange()">
-                  <option value="oficio">Ofício (Integrado ao Livro de Ofícios)</option>
-                  <option value="cautelar">Ofício Representação por Medida Cautelar (Livro + Painel)</option>
-                  <option value="relatorio">Relatório de Investigação / Inquérito Policial</option>
-                  <option value="portaria">Portaria de Instauração</option>
-                  <option value="despacho">Despacho / Informação Policial</option>
-                  <option value="livre">Documento Livre / Personalizado</option>
+                  <optgroup label="Ofícios e Expedientes (Integrados ao Livro de Ofícios)">
+                    <option value="oficio">Ofício (Expediente Geral / Requisição)</option>
+                    <option value="cautelar">Ofício Representação por Medida Cautelar (Livro + Painel)</option>
+                    <option value="oficio_remessa">Ofício de Remessa / Encaminhamento de Autos</option>
+                    <option value="oficio_precatoria">Ofício / Carta Precatória Policial</option>
+                    <option value="guia_pericia">Requisição / Guia de Exame Pericial (IGP-RS)</option>
+                  </optgroup>
+                  <optgroup label="Investigação Policial (SI / Agentes)">
+                    <option value="relatorio_investigacao">Relatório de Investigação / Diligências (SI)</option>
+                    <option value="ordem_servico">Ordem de Serviço / Missão Policial (OS)</option>
+                    <option value="informacao">Informação Policial</option>
+                    <option value="termo_degravacao">Termo de Degravação / Análise de Mídia</option>
+                  </optgroup>
+                  <optgroup label="Cartório &amp; Atos da Autoridade Policial">
+                    <option value="relatorio">Relatório Final de Inquérito Policial (Art. 10, §1º CPP)</option>
+                    <option value="portaria">Portaria de Instauração (IP / Sindicância)</option>
+                    <option value="despacho">Despacho da Autoridade Policial</option>
+                    <option value="certidao">Certidão Cartorária</option>
+                    <option value="termo_declaracoes">Termo de Declarações (Vítima / Comunicante)</option>
+                    <option value="termo_depoimento">Termo de Depoimento (Testemunha / Condutor)</option>
+                    <option value="termo_interrogatorio">Termo de Interrogatório (Investigado / Indiciado)</option>
+                    <option value="auto_apreensao">Auto de Exibição e Apreensão</option>
+                    <option value="auto_restituicao">Auto / Termo de Restituição e Entrega</option>
+                    <option value="auto_reconhecimento">Auto de Reconhecimento (Art. 226 CPP)</option>
+                    <option value="termo_compromisso">Termo de Compromisso / Fiel Depositário</option>
+                    <option value="mandado_intimacao">Mandado / Notificação de Intimação</option>
+                    <option value="livre">Documento Livre / Personalizado</option>
+                  </optgroup>
                 </select>
+              </div>
+              <div class="full">
+                <label>Título Personalizado na Folha (opcional — edite se o padrão não for adequado):</label>
+                <input type="text" id="doc-titulo-custom" placeholder="Deixe vazio para usar o título padrão do tipo acima ou digite o título exato" oninput="atualizarPreview()">
               </div>
               <div class="full" id="wrap-cautelar-subtipo" style="display:none;">
                 <label>Espécie de Medida Cautelar:</label>
@@ -809,7 +835,10 @@
               <div class="full" id="wrap-redator-f1">
                 <label>👮 Policial Redator / Remetente (Livro de Ofícios):</label>
                 <select id="doc-redator-sel-f1" onchange="selecionarRedatorLivro(this.value)"></select>
-                <input type="text" id="doc-redator-nome-f1" placeholder="Ou digite/edite quem redigiu (não fixa o Delegado)" style="margin-top:4px;" oninput="atualizarNomeRedatorLivro(this.value)">
+                <div style="display:flex; gap:6px; margin-top:4px;">
+                  <input type="text" id="doc-redator-nome-f1" style="flex:1;" placeholder="Ou digite/edite quem redigiu (não fixa o Delegado)" oninput="atualizarNomeRedatorLivro(this.value)">
+                  <button type="button" class="btn btn-azul btn-sm" title="Atualizar remetente no Livro de Ofícios" onclick="registrarNoLivroOficios(false, { forcarAtualizacao: true })">🔄 Atualizar Livro</button>
+                </div>
               </div>
               <div class="full" style="display:flex; gap:6px; flex-wrap:wrap;">
                 <button type="button" class="btn btn-azul btn-sm" onclick="aplicarModeloBase(true)">📝 Carregar Texto-Base do Modelo</button>
@@ -1159,7 +1188,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.2.9</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.3.0</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -1291,6 +1320,27 @@
         tratamento: "Excelentíssimo(a) Senhor(a) Doutor(a) Promotor(a) de Justiça",
         comarca: "São José do Norte/RS",
         endereco: "Promotoria de Justiça de São José do Norte/RS"
+      },
+      {
+        id: "v_del_titular",
+        nome: "Delegado(a) de Polícia Titular da Unidade",
+        tratamento: "Ilustríssimo(a) Senhor(a) Doutor(a) Delegado(a) de Polícia Titular",
+        comarca: "Polícia Civil RS",
+        endereco: ""
+      },
+      {
+        id: "v_del_plantao",
+        nome: "Delegado(a) de Polícia de Plantão / DPPA",
+        tratamento: "Ilustríssimo(a) Senhor(a) Doutor(a) Delegado(a) de Polícia de Plantão",
+        comarca: "Polícia Civil RS",
+        endereco: ""
+      },
+      {
+        id: "v_del_regional",
+        nome: "Delegado(a) de Polícia Regional (DPRI)",
+        tratamento: "Ilustríssimo(a) Senhor(a) Doutor(a) Delegado(a) de Polícia Regional",
+        comarca: "Polícia Civil RS",
+        endereco: ""
       }
     ];
 
@@ -1349,13 +1399,13 @@
           eproc: "",
           assunto: "",
           destinatario: "Excelentíssimo(a) Senhor(a) Doutor(a) Juiz(a) de Direito da Vara Judicial da Comarca de São José do Norte/RS",
+          tituloCustom: "",
           exibirAssinaturas: true,
           assinantes: [],
           tipoAssinatura: "govbr",
           camposCustom: [],
           blocos: [
-            { id: "b1", tipo: "texto", titulo: "I — EXPOSIÇÃO", conteudo: "Cumprimentando-o(a) cordialmente, venho pelo presente expediente encaminhar / requisitar a Vossa Excelência/Senhoria as informações e providências abaixo discriminadas, vinculadas ao procedimento em epígrafe." },
-            { id: "b2", tipo: "texto", titulo: "II — REQUERIMENTO / PROVIDÊNCIAS", conteudo: "Diante do exposto, solicita-se o atendimento da presente demanda com a brevidade que o caso requer, permanecendo esta Autoridade Policial à disposição para eventuais esclarecimentos." }
+            { id: "b1", tipo: "texto", titulo: "", conteudo: "" }
           ]
         },
         rascunhos: []
@@ -1370,9 +1420,13 @@
         if (raw) {
           const parsed = JSON.parse(raw);
           const def = estadoPadrao();
+          const varasSalvas = Array.isArray(parsed.varas) ? parsed.varas : def.varas;
+          const idsVaras = new Set(varasSalvas.map(v => v.id));
+          const varasMescladas = [...varasSalvas, ...VARAS_INICIAIS.filter(v => !idsVaras.has(v.id))];
           return {
             ...def,
             ...parsed,
+            varas: varasMescladas,
             unidade: { ...def.unidade, ...(parsed.unidade || {}) },
             marcaDagua: { ...def.marcaDagua, ...(parsed.marcaDagua || {}) },
             pessoas: { ...def.pessoas, ...(parsed.pessoas || {}) },
@@ -1539,52 +1593,109 @@
       atualizarPreview();
     }
 
-    // MODELOS BASE POR TIPO DE PECA
+    // MODELOS BASE POR TIPO DE PECA (SOB DEMANDA — NAO SOBRESCREVE NEM CARREGA SOZINHO)
     function onTipoDocChange() {
       const tipo = document.getElementById("doc-tipo").value;
       document.getElementById("wrap-cautelar-subtipo").style.display = tipo === "cautelar" ? "block" : "none";
-      aplicarModeloBase(false);
       atualizarPreview();
     }
 
     function aplicarModeloBase(forcar) {
+      if (!forcar) return;
       const tipo = document.getElementById("doc-tipo").value;
       const caut = document.getElementById("doc-cautelar-tipo").value;
-      const temConteudo = (appState.docAtual.blocos || []).some(b => b.tipo === "texto" && b.conteudo.trim().length > 20);
-      if (!forcar && temConteudo && appState.docAtual.tipo === tipo) return;
-
-      if (tipo === "oficio") {
-        appState.docAtual.blocos = [
-          { id: "b1", tipo: "texto", titulo: "I — EXPOSIÇÃO", conteudo: "Cumprimentando-o(a) cordialmente, venho pelo presente expediente encaminhar/requisitar as informações e providências abaixo discriminadas, vinculadas ao procedimento em epígrafe." },
-          { id: "b2", tipo: "texto", titulo: "II — REQUISIÇÃO / ENCAMINHAMENTO", conteudo: "Diante do exposto, solicita-se o atendimento da presente demanda no prazo legal, permanecendo esta unidade policial à disposição para esclarecimentos." }
-        ];
-      } else if (tipo === "cautelar") {
-        appState.docAtual.blocos = [
-          { id: "b1", tipo: "texto", titulo: "I — SÍNTESE DOS FATOS E DA INVESTIGAÇÃO", conteudo: `A Polícia Civil do Estado do Rio Grande do Sul, por meio desta unidade policial, instaurou o procedimento em epígrafe para apurar os fatos noticiados. No curso das diligências investigativas, apuraram-se elementos informativos consistentes que indicam a necessidade da medida cautelar de ${caut}.` },
-          { id: "b2", tipo: "texto", titulo: "II — DOS INDÍCIOS DE AUTORIA E MATERIALIDADE (FUMUS COMISSI DELICTI E PERICULUM IN LIBERTATIS)", conteudo: "Os elementos colhidos até o momento demonstram a materialidade delitiva e indícios suficientes de autoria, bem como a imprescindibilidade da medida para resguardar a instrução criminal e a efetividade da persecução penal." },
-          { id: "b3", tipo: "texto", titulo: "III — DOS PEDIDOS", conteudo: `Ante o exposto, com fundamento na legislação vigente, REPRESENTA-SE a Vossa Excelência pela concessão da medida cautelar de ${caut}, nos termos acima fundamentados.` }
-        ];
-      } else if (tipo === "relatorio") {
-        appState.docAtual.blocos = [
-          { id: "b1", tipo: "texto", titulo: "I — OBJETO DA INVESTIGAÇÃO", conteudo: "Trata-se de procedimento policial instaurado para apuração dos fatos registrados na ocorrência policial em referência, visando à identificação de autoria e comprovação da materialidade." },
-          { id: "b2", tipo: "texto", titulo: "II — DAS DILIGÊNCIAS REALIZADAS", conteudo: "Foram realizadas diligências investigativas, oitivas, análises documentais e levantamentos de campo, conforme detalhado e ilustrado pelas imagens acostadas a este relatório." },
-          { id: "b3", tipo: "texto", titulo: "III — CONCLUSÃO", conteudo: "Diante do conjunto probatório reunido até o presente momento, submete-se o presente Relatório à superior apreciação da Autoridade Policial." }
-        ];
-      } else if (tipo === "portaria") {
-        appState.docAtual.blocos = [
-          { id: "b1", tipo: "texto", titulo: "PORTARIA DE INSTAURAÇÃO", conteudo: "A Autoridade Policial infra-assinada, no uso de suas atribuições legais e com fundamento no art. 5º do Código de Processo Penal, resolve INSTAURAR o presente procedimento policial para apurar os fatos descritos no expediente anexo, determinando ao Sr. Cartório a autuação e o cumprimento das diligências iniciais." }
-        ];
-      } else if (tipo === "despacho") {
-        appState.docAtual.blocos = [
-          { id: "b1", tipo: "texto", titulo: "DESPACHO / INFORMAÇÃO", conteudo: "Junte-se aos autos do procedimento em epígrafe. Após, certifique-se o cumprimento das diligências pendentes e retornem os autos conclusos." }
-        ];
-      } else {
-        appState.docAtual.blocos = [
-          { id: "b1", tipo: "texto", titulo: "", conteudo: "Insira aqui o conteúdo do documento." }
-        ];
+      const temConteudo = (appState.docAtual.blocos || []).some(b => b.tipo === "texto" && b.conteudo.trim().length > 10);
+      if (temConteudo && !confirm("Deseja substituir o texto atual pelo texto-base sugerido deste modelo?\n(As imagens já anexadas podem ser preservadas depois.)")) {
+        return;
       }
+      const modelos = {
+        oficio: [
+          { titulo: "I — EXPOSIÇÃO", conteudo: "Cumprimentando-o(a) cordialmente, venho pelo presente expediente encaminhar/requisitar as informações e providências abaixo discriminadas, vinculadas ao procedimento em epígrafe." },
+          { titulo: "II — REQUISIÇÃO / ENCAMINHAMENTO", conteudo: "Diante do exposto, solicita-se o atendimento da presente demanda no prazo legal, permanecendo esta unidade policial à disposição para esclarecimentos." }
+        ],
+        cautelar: [
+          { titulo: "I — SÍNTESE DOS FATOS E DA INVESTIGAÇÃO", conteudo: `A Polícia Civil do Estado do Rio Grande do Sul, por meio desta unidade policial, instaurou o procedimento em epígrafe para apurar os fatos noticiados. No curso das diligências investigativas, apuraram-se elementos informativos consistentes que indicam a necessidade da medida cautelar de ${caut}.` },
+          { titulo: "II — DOS INDÍCIOS DE AUTORIA E MATERIALIDADE", conteudo: "Os elementos colhidos até o momento demonstram a materialidade delitiva e indícios suficientes de autoria, bem como a imprescindibilidade da medida para resguardar a instrução criminal e a efetividade da persecução penal." },
+          { titulo: "III — DOS PEDIDOS", conteudo: `Ante o exposto, com fundamento na legislação vigente, REPRESENTA-SE a Vossa Excelência pela concessão da medida cautelar de ${caut}, nos termos acima fundamentados.` }
+        ],
+        oficio_remessa: [
+          { titulo: "ENCAMINHAMENTO", conteudo: "Cumprimentando-o(a) cordialmente, encaminho a Vossa Excelência/Senhoria os autos do procedimento policial em epígrafe, devidamente instruídos com as peças e termos lavrados nesta unidade policial." }
+        ],
+        oficio_precatoria: [
+          { titulo: "OBJETO DA CARTA PRECATÓRIA", conteudo: "Solicita-se a Vossa Senhoria o cumprimento das diligências abaixo especificadas (oitiva/intimação/verificação), necessárias à instrução do procedimento em epígrafe, restituindo-se os autos após o cumprimento." }
+        ],
+        guia_pericia: [
+          { titulo: "I — MATERIAL / OBJETO ENCAMINHADO", conteudo: "Encaminho ao Instituto-Geral de Perícias (IGP-RS) o material devidamente acondicionado e lacrado, conforme Ficha de Acompanhamento de Vestígios (FAV) vinculada." },
+          { titulo: "II — QUESITOS", conteudo: "Requer-se a realização de exame pericial para constatação de materialidade, integridade e demais circunstâncias técnicas pertinentes ao fato apurado." }
+        ],
+        relatorio_investigacao: [
+          { titulo: "I — OBJETO DA MISSÃO / DILIGÊNCIA", conteudo: "Em cumprimento à determinação da Autoridade Policial, a equipe de investigação desta unidade realizou diligências visando à apuração dos fatos noticiados na ocorrência policial em referência." },
+          { titulo: "II — DAS DILIGÊNCIAS E LEVANTAMENTOS DE CAMPO", conteudo: "Foram efetuadas diligências externas, coleta de imagens, entrevistas e levantamentos de dados cadastrais, conforme detalhado nos tópicos e registros fotográficos a seguir." },
+          { titulo: "III — CONCLUSÃO DA EQUIPE DE INVESTIGAÇÃO", conteudo: "Diante do apurado, submete-se o presente Relatório de Investigação à apreciação da Autoridade Policial para as deliberações cabíveis." }
+        ],
+        ordem_servico: [
+          { titulo: "I — DETERMINAÇÃO DE DILIGÊNCIAS", conteudo: "Determino aos agentes do Setor de Investigação (SI) desta Delegacia de Polícia o cumprimento das seguintes diligências investigativas no procedimento em epígrafe:" },
+          { titulo: "II — PRAZO E RETORNO", conteudo: "Cumpridas as determinações, lavre-se o competente Relatório de Investigação no prazo estabelecido." }
+        ],
+        informacao: [
+          { titulo: "INFORMAÇÃO POLICIAL", conteudo: "Informo a Vossa Senhoria que, em consulta aos sistemas policiais e diligências realizadas por esta unidade, apurou-se o quanto segue:" }
+        ],
+        termo_degravacao: [
+          { titulo: "I — IDENTIFICAÇÃO DA MÍDIA", conteudo: "Aos ___ dias do mês de _________ do ano de ______, procedeu-se à análise e degravação do conteúdo da mídia vinculada ao procedimento em epígrafe." },
+          { titulo: "II — TRANSCRIÇÃO / SÍNTESE DO CONTEÚDO", conteudo: "Descrever os trechos relevantes, horários e diálogos identificados no arquivo analisado." }
+        ],
+        relatorio: [
+          { titulo: "I — SÍNTESE DO FATO E INSTAURAÇÃO", conteudo: "Trata-se de Inquérito Policial instaurado para apurar a infração penal noticiada na ocorrência policial em epígrafe, nos termos do art. 10, §1º, do Código de Processo Penal." },
+          { titulo: "II — DAS DILIGÊNCIAS E PROVAS COLHIDAS", conteudo: "No curso da instrução policial foram colhidos depoimentos, declarações, perícias e demais elementos informativos constantes dos autos." },
+          { titulo: "III — DA CONCLUSÃO / INDICIAMENTO", conteudo: "Diante do conjunto probatório reunido, encerra-se o presente relatório remetendo-se os autos ao Poder Judiciário e ao Ministério Público para ciência e providências legais." }
+        ],
+        portaria: [
+          { titulo: "PORTARIA DE INSTAURAÇÃO", conteudo: "A Autoridade Policial infra-assinada, no uso de suas atribuições legais e com fundamento no art. 5º do Código de Processo Penal, resolve INSTAURAR o presente procedimento policial para apurar os fatos descritos no expediente anexo, determinando ao Sr. Cartório a autuação, registro e cumprimento das diligências iniciais." }
+        ],
+        despacho: [
+          { titulo: "DESPACHO", conteudo: "Junte-se aos autos do procedimento em epígrafe. Após, certifique-se o cumprimento das diligências pendentes e retornem os autos conclusos à Autoridade Policial." }
+        ],
+        certidao: [
+          { titulo: "CERTIDÃO", conteudo: "Certifico, para os devidos fins, que nesta data procedi à juntada/conferência/remessa dos documentos referentes ao procedimento em epígrafe. O referido é verdade e dou fé." }
+        ],
+        termo_declaracoes: [
+          { titulo: "TERMO DE DECLARAÇÕES", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, presente a Autoridade Policial comigo Escrivão(ã) de seu cargo, compareceu o(a) declarante/vítima devidamente qualificado(a), o(a) qual, sobre os fatos narrados na ocorrência em epígrafe, passou a declarar o seguinte:" }
+        ],
+        termo_depoimento: [
+          { titulo: "TERMO DE DEPOIMENTO", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, presente a Autoridade Policial comigo Escrivão(ã) de seu cargo, compareceu a testemunha devidamente qualificada, compromissada na forma da lei, a qual, inquirida sobre os fatos em apuração, respondeu:" }
+        ],
+        termo_interrogatorio: [
+          { titulo: "TERMO DE INTERROGATÓRIO", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, presente a Autoridade Policial comigo Escrivão(ã) de seu cargo, compareceu o(a) interrogando(a), cientificado(a) de seus direitos constitucionais (art. 5º, LXIII, CF), inclusive o de permanecer em silêncio e ser assistido(a) por advogado, passando a responder:" }
+        ],
+        auto_apreensao: [
+          { titulo: "AUTO DE EXIBIÇÃO E APREENSÃO", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, foram exibidos e apreendidos os objetos/vestígios abaixo descritos, vinculados ao procedimento em epígrafe e acondicionados com preservação da cadeia de custódia (art. 158-A e seguintes do CPP):" }
+        ],
+        auto_restituicao: [
+          { titulo: "AUTO DE RESTITUIÇÃO E ENTREGA", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, por determinação da Autoridade Policial, procedeu-se à restituição e entrega dos bens abaixo discriminados ao(à) legítimo(a) proprietário(a)/possuidor(a), que assina o presente termo dando plena quitação." }
+        ],
+        auto_reconhecimento: [
+          { titulo: "AUTO DE RECONHECIMENTO (ART. 226 CPP)", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, observadas as formalidades do art. 226 do Código de Processo Penal, procedeu-se ao ato de reconhecimento, cujo resultado segue consignado:" }
+        ],
+        termo_compromisso: [
+          { titulo: "TERMO DE COMPROMISSO", conteudo: "Aos ___ dias do mês de _________ de ______, nesta Delegacia de Polícia, o(a) compromissado(a) assumiu o encargo legal referente ao objeto/ato especificado nos autos, ficando ciente das responsabilidades civis e penais decorrentes." }
+        ],
+        mandado_intimacao: [
+          { titulo: "INTIMAÇÃO", conteudo: "A Autoridade Policial infra-assinada INTIMA Vossa Senhoria a comparecer a esta Delegacia de Polícia no dia ___/___/______, às ___h___min, a fim de prestar esclarecimentos no procedimento em epígrafe, sob as penas da lei." }
+        ],
+        livre: [
+          { titulo: "", conteudo: "Insira aqui o conteúdo do documento." }
+        ]
+      };
+      const itens = modelos[tipo] || modelos.livre;
+      appState.docAtual.blocos = itens.map((it, idx) => ({
+        id: "b_" + Date.now() + "_" + idx,
+        tipo: "texto",
+        titulo: it.titulo,
+        conteudo: it.conteudo
+      }));
       renderBlocos();
-      if (forcar) toast("Texto-base carregado!");
+      atualizarPreview();
+      toast("Texto-base carregado!");
     }
 
     // VARAS E PESQUISA WEB
@@ -1813,7 +1924,7 @@
           </div>
           <div class="list-item-actions">
             <button type="button" class="btn btn-azul btn-sm" title="Usar no documento" onclick="inserirPessoaNoDoc('${p.id}')">📥 Usar</button>
-            ${catPessoaAtual === "policiais" ? `<button type="button" class="btn btn-dourado btn-sm" title="Definir como Policial Redator / Remetente no Livro de Ofícios" onclick="definirPolicialComoRedator('${p.id}')">📖 Redator</button>` : ""}
+            ${catPessoaAtual === "policiais" ? `<button type="button" class="btn btn-dourado btn-sm" title="Definir como Redator / Remetente no Livro de Ofícios" onclick="definirPolicialComoRedator('${p.id}')">📖 Redator</button><button type="button" class="btn btn-escuro btn-sm" title="Endereçar este documento para este Delegado/Policial" onclick="enderecarParaPolicial('${p.id}')">📨 Destinatário</button>` : ""}
             ${(catPessoaAtual === "partes" || catPessoaAtual === "advogados") ? `<button type="button" class="btn btn-verde btn-sm" title="Incluir nas assinaturas lado a lado" onclick="adicionarPessoaComoAssinante('${catPessoaAtual}', '${p.id}')">✍️ Assinar</button>` : ""}
             <button type="button" class="btn btn-cinza btn-sm" title="Editar" onclick="editarPessoa('${p.id}')">✏️</button>
             <button type="button" class="btn btn-vermelho btn-sm" title="Excluir" onclick="excluirPessoa('${p.id}')">🗑️</button>
@@ -1886,6 +1997,7 @@
         if (el) el.value = d.remetenteLivroNome || "";
       });
       salvarEstado();
+      agendarSincronizacaoRedatorNoLivro();
     }
 
     function atualizarNomeRedatorLivro(txt) {
@@ -1898,12 +2010,36 @@
         if (el && el.value !== txt) el.value = txt;
       });
       salvarEstado();
+      agendarSincronizacaoRedatorNoLivro();
+    }
+
+    let __timerSyncRedator = null;
+    function agendarSincronizacaoRedatorNoLivro() {
+      const d = appState.docAtual;
+      const numEl = document.getElementById("doc-numero");
+      const numAtual = numEl ? numEl.value.trim() : "";
+      if (!ehTipoOficio(d.tipo) || (!d.registradoLivroNum && !numAtual)) return;
+      clearTimeout(__timerSyncRedator);
+      __timerSyncRedator = setTimeout(() => {
+        registrarNoLivroOficios(false, { silencioso: true, forcarAtualizacao: true });
+      }, 450);
     }
 
     function definirPolicialComoRedator(id) {
       selecionarRedatorLivro(id);
       const p = (appState.pessoas.policiais || []).find(x => x.id === id);
       if (p) toast("Redator/Remetente no Livro definido: " + p.nome);
+    }
+
+    function enderecarParaPolicial(id) {
+      const p = (appState.pessoas.policiais || []).find(x => x.id === id);
+      if (!p) return;
+      const cargo = (p.det1 || "Delegado(a) de Polícia").trim();
+      const trat = /delegad/i.test(cargo) ? "Ilustríssimo(a) Senhor(a) Doutor(a)" : "Ilustríssimo(a) Senhor(a)";
+      const lot = (p.det3 || (appState.unidade && appState.unidade.delegacia) || "").trim();
+      document.getElementById("doc-destinatario").value = `${trat} ${cargo}\n${p.nome}${lot ? "\n" + lot : ""}`.trim();
+      atualizarPreview();
+      toast("Destinatário atualizado para: " + p.nome);
     }
 
     function renderSignatarios() {
@@ -2405,6 +2541,8 @@
     function atualizarPreview() {
       const d = appState.docAtual;
       d.tipo = document.getElementById("doc-tipo").value;
+      const titCustomEl = document.getElementById("doc-titulo-custom");
+      d.tituloCustom = titCustomEl ? titCustomEl.value : (d.tituloCustom || "");
       d.cautelarTipo = document.getElementById("doc-cautelar-tipo").value;
       d.numero = document.getElementById("doc-numero").value;
       d.data = document.getElementById("doc-data").value;
@@ -2463,15 +2601,33 @@
       const titulos = {
         oficio: "OFÍCIO",
         cautelar: mapaTitulosCautelar[d.cautelarTipo] || `REPRESENTAÇÃO POR ${(d.cautelarTipo || "MEDIDA CAUTELAR").toUpperCase()}`,
-        relatorio: "RELATÓRIO POLICIAL",
+        oficio_remessa: "OFÍCIO DE REMESSA",
+        oficio_precatoria: "CARTA PRECATÓRIA POLICIAL",
+        guia_pericia: "REQUISIÇÃO DE EXAME PERICIAL",
+        relatorio_investigacao: "RELATÓRIO DE INVESTIGAÇÃO POLICIAL",
+        ordem_servico: "ORDEM DE SERVIÇO POLICIAL",
+        informacao: "INFORMAÇÃO POLICIAL",
+        termo_degravacao: "TERMO DE DEGRAVAÇÃO / ANÁLISE DE MÍDIA",
+        relatorio: "RELATÓRIO FINAL DE INQUÉRITO POLICIAL",
         portaria: "PORTARIA DE INSTAURAÇÃO",
-        despacho: "DESPACHO / INFORMAÇÃO POLICIAL",
+        despacho: "DESPACHO",
+        certidao: "CERTIDÃO",
+        termo_declaracoes: "TERMO DE DECLARAÇÕES",
+        termo_depoimento: "TERMO DE DEPOIMENTO",
+        termo_interrogatorio: "TERMO DE INTERROGATÓRIO",
+        auto_apreensao: "AUTO DE EXIBIÇÃO E APREENSÃO",
+        auto_restituicao: "AUTO DE RESTITUIÇÃO E ENTREGA",
+        auto_reconhecimento: "AUTO DE RECONHECIMENTO",
+        termo_compromisso: "TERMO DE COMPROMISSO",
+        mandado_intimacao: "MANDADO DE INTIMAÇÃO",
         livre: d.assunto ? d.assunto.toUpperCase() : "EXPEDIENTE POLICIAL"
       };
+      const tituloFinalDoc = (d.tituloCustom || "").trim() ? d.tituloCustom.trim().toUpperCase() : (titulos[d.tipo] || "DOCUMENTO");
 
       const caixasInfo = [];
-      if (d.numero || d.tipo === "oficio" || d.tipo === "cautelar" || d.tipo === "portaria") {
-        caixasInfo.push({ lbl: d.tipo === "portaria" ? "Nº Portaria" : "Nº Ofício / Doc.", val: `${d.numero || "___"}/${ano}`, full: false });
+      if (d.numero || ehTipoOficio(d.tipo) || d.tipo === "portaria" || d.tipo === "ordem_servico") {
+        const lblNum = d.tipo === "portaria" ? "Nº Portaria" : (d.tipo === "ordem_servico" ? "Nº Ordem de Serviço" : (ehTipoOficio(d.tipo) ? "Nº Ofício" : "Nº Documento"));
+        caixasInfo.push({ lbl: lblNum, val: `${d.numero || "___"}/${ano}`, full: false });
       }
       if (d.procNum) {
         caixasInfo.push({ lbl: d.procTipo || "IP / Procedimento", val: d.procNum, full: false });
@@ -2631,7 +2787,7 @@
         ${headerRep ? "" : cabHtml}
         <div class="doc-data-local">${esc(formatarDataExtenso(d.data, u.cidade))}</div>
         ${metaHtml}
-        <div class="doc-epigrafe">${esc(titulos[d.tipo] || "DOCUMENTO")}</div>
+        <div class="doc-epigrafe">${esc(tituloFinalDoc)}</div>
         ${destHtml}
         ${blocosComSigHtml}
         ${corpoCustom}
@@ -2746,7 +2902,7 @@
     }
 
     function ehTipoOficio(tipo) {
-      return tipo === "oficio" || tipo === "cautelar";
+      return ["oficio", "cautelar", "oficio_remessa", "oficio_precatoria", "guia_pericia"].includes(tipo);
     }
 
     function atualizarStatusIntegracaoUI() {
@@ -2957,11 +3113,8 @@
       const auto = chk ? chk.checked : (d.autoVincular !== false);
       if (auto && ehTipoOficio(d.tipo)) {
         const avisos = [];
-        const numAtual = (document.getElementById("doc-numero").value || "").trim();
-        if (!numAtual || !d.registradoLivroNum) {
-          const rLiv = await registrarNoLivroOficios(false, { silencioso: true });
-          if (!rLiv.ok) avisos.push("Livro de Ofícios (:8086) offline");
-        }
+        const rLiv = await registrarNoLivroOficios(false, { silencioso: true });
+        if (!rLiv.ok) avisos.push(`Livro de Ofícios (:${getPortasAtuais().oficios}) offline`);
         if (d.tipo === "cautelar" && !d.cautelarContabilizada) {
           const rPainel = await contabilizarNoPainel(false, { silencioso: true });
           if (!rPainel.ok) avisos.push("Painel de Controle (:${getPortasAtuais().painel}) offline");
@@ -3502,6 +3655,8 @@
 
       const d = appState.docAtual;
       document.getElementById("doc-tipo").value = d.tipo || "oficio";
+      const titC = document.getElementById("doc-titulo-custom");
+      if (titC) titC.value = d.tituloCustom || "";
       document.getElementById("wrap-cautelar-subtipo").style.display = d.tipo === "cautelar" ? "block" : "none";
       document.getElementById("doc-cautelar-tipo").value = d.cautelarTipo || "Busca e Apreensão";
       document.getElementById("doc-numero").value = d.numero || "";

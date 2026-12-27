@@ -1,13 +1,13 @@
 {
-  "versao": "1.2.9",
-  "html": "formatador_documentos_v1_2_9.html",
+  "versao": "1.3.0",
+  "html": "formatador_documentos_v1_3_0.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_2_9.html",
+    "formatador_documentos_v1_3_0.html",
     "manifest.json",
     "sw.js",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Suporte a setas/simbolos Wingdings na colagem e PDF, repeticao do cabecalho em todas as paginas, espaco amplo de assinatura, rodape fixo na base da pagina e atualizacao do remetente em oficios ja lancados no Livro."
+  "notas": "Sem carregamento automatico de texto sugerido; catalogo completo de pecas de Investigacao e Cartorio PCRS; titulo editavel; destinatario Delegado de Policia; atualizacao automatica do redator no Livro de Oficios."
 }
