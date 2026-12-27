@@ -1,14 +1,14 @@
 {
-  "versao": "1.3.6",
-  "html": "formatador_documentos_v1_3_6.html",
+  "versao": "1.3.7",
+  "html": "formatador_documentos_v1_3_7.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_3_6.html",
+    "formatador_documentos_v1_3_7.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Indicador visual discreto de conexao e porta ativa do ESCRIBA HUB no cabecalho."
+  "notas": "Correcao do botao Fixar Dados no HUB (validacao JSON real) e sincronizacao completa de unidade, policiais e varas."
 }
