@@ -1,13 +1,14 @@
 {
-  "versao": "1.3.2",
-  "html": "formatador_documentos_v1_3_2.html",
+  "versao": "1.3.3",
+  "html": "formatador_documentos_v1_3_3.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_3_2.html",
+    "formatador_documentos_v1_3_3.html",
     "manifest.json",
     "sw.js",
+    "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Padronizacao da aba selecionada (preto com transparencia e contorno dourado) nos menus de fases e sub-abas."
+  "notas": "Sincronizacao de Perfil Unico (unidade/policiais) com HUB, pacote completo FAV por IP/BO, marcar IP Relatado no Painel e ponte para Capa MBA."
 }
