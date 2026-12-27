@@ -1,13 +1,13 @@
 {
-  "versao": "1.2.5",
-  "html": "formatador_documentos_v1_2_5.html",
+  "versao": "1.2.6",
+  "html": "formatador_documentos_v1_2_6.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_2_5.html",
+    "formatador_documentos_v1_2_6.html",
     "manifest.json",
     "sw.js",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Assinaturas sempre lado a lado (1 a 3+ inclusive vitima/suspeito), lista editavel de condicao para participantes e sincronizacao automatica das portas reais com o ESCRIBA HUB."
+  "notas": "Times 12pt justificado recuo 3cm, rodape centralizado, titulos limpos sem repeticao de numero de oficio, parser de texto Word e insercao de imagens na secao/cursor."
 }

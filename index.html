@@ -400,8 +400,10 @@
       font-size: 11.5pt;
     }
     .doc-para {
+      font-family: "Times New Roman", Times, Georgia, serif;
+      font-size: 12pt;
       text-align: justify;
-      text-indent: 1.25cm;
+      text-indent: 3cm;
       margin: 0 0 10px 0;
       white-space: pre-wrap;
     }
@@ -465,19 +467,24 @@
       margin-top: 22px;
       padding-top: 6px;
       border-top: 1px solid #94a3b8;
+      position: relative;
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       align-items: center;
-      gap: 12px;
+      text-align: center;
       font-family: "Segoe UI", Arial, sans-serif;
       font-size: 8.5pt;
       color: #374151;
     }
     .doc-sheet-footer-info {
-      text-align: left;
-      line-height: 1.3;
+      width: 100%;
+      text-align: center;
+      line-height: 1.35;
     }
     .doc-sheet-footer-page {
+      position: absolute;
+      right: 0;
+      bottom: 0;
       text-align: right;
       font-weight: 700;
       white-space: nowrap;
@@ -632,11 +639,13 @@
         position: fixed !important;
         bottom: 0 !important;
         left: 0 !important;
-        right: 40mm !important;
+        right: 0 !important;
         margin-top: 0 !important;
         padding-top: 4px !important;
         background: #ffffff !important;
         border-top: 1px solid #94a3b8 !important;
+        text-align: center !important;
+        justify-content: center !important;
       }
       .doc-sheet-footer-page {
         display: none !important;
@@ -1065,7 +1074,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.2.5</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.2.6</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -1137,10 +1146,11 @@
       <p style="font-size:12px; color:var(--muted); margin-top:0;">
         Cole abaixo o relatório, cautelar ou ofício já redigido. O sistema separa automaticamente as seções em blocos editáveis para você apenas posicionar as imagens onde desejar.
       </p>
-      <textarea id="txt-ia-pronto" rows="10" placeholder="Cole aqui o texto completo gerado pela IA (ex.: I — DOS FATOS..., II — DAS DILIGÊNCIAS..., III — CONCLUSÃO...)"></textarea>
+      <textarea id="txt-ia-pronto" rows="10" placeholder="Cole aqui o texto completo do Word ou gerado pela IA (ex.: I — DOS FATOS..., II — DAS DILIGÊNCIAS..., III — CONCLUSÃO...)"></textarea>
       <div class="grid-2" style="margin-top:8px;">
         <label style="font-weight:600;"><input type="checkbox" id="ia-dividir-secoes" style="width:auto;" checked> Dividir seções/títulos em blocos independentes</label>
-        <label style="font-weight:600;"><input type="checkbox" id="ia-limpar-md" style="width:auto;" checked> Limpar marcações extras (###, ---) mantendo negrito (**)</label>
+        <label style="font-weight:600;"><input type="checkbox" id="ia-dividir-paragrafos" style="width:auto;"> Dividir também por parágrafo (facilita intercalar fotos)</label>
+        <label style="font-weight:600;" class="full"><input type="checkbox" id="ia-limpar-md" style="width:auto;" checked> Limpar marcações extras (###, ---) e caracteres do Word mantendo negrito (**)</label>
         <div class="full">
           <label>Modo de inclusão no documento:</label>
           <select id="ia-modo-inclusao">
@@ -2053,6 +2063,14 @@
         }
         if (b.tipo === "imagem") {
           const mold = b.moldura || "padrao";
+          const opcoesPos = [`<option value="">📍 Mover direto para seção...</option>`, `<option value="0">Início do Documento</option>`];
+          blocos.forEach((alvo, aIdx) => {
+            if (aIdx === idx) return;
+            const rotulo = alvo.tipo === "texto"
+              ? `Após #${aIdx + 1}: ${(alvo.titulo || alvo.conteudo || "Texto").slice(0, 32)}`
+              : (alvo.tipo === "imagem" ? `Após Imagem #${aIdx + 1}` : `Após Assinaturas #${aIdx + 1}`);
+            opcoesPos.push(`<option value="${aIdx + 1}">${esc(rotulo)}</option>`);
+          });
           return `
             <div class="block-card is-image">
               <div class="block-head">
@@ -2082,6 +2100,11 @@
                       <option value="simples" ${mold === "simples" ? "selected" : ""}>Moldura: Borda Fina Discreta</option>
                     </select>
                   </div>
+                  <div class="full">
+                    <select onchange="if(this.value!==''){moverBlocoPara(${idx}, Number(this.value)); this.value='';}">
+                      ${opcoesPos.join("")}
+                    </select>
+                  </div>
                 </div>
               </div>
             </div>`;
@@ -2093,9 +2116,96 @@
               ${btnsOrdem}
             </div>
             <input type="text" value="${esc(b.titulo || "")}" placeholder="Subtítulo da seção (opcional)" style="margin-bottom:5px; font-weight:700;" oninput="appState.docAtual.blocos[${idx}].titulo=this.value; atualizarPreview()">
-            <textarea rows="4" placeholder="Redija o parágrafo ou seção..." oninput="appState.docAtual.blocos[${idx}].conteudo=this.value; atualizarPreview()">${esc(b.conteudo || "")}</textarea>
+            <textarea id="ta-bloco-${idx}" rows="4" placeholder="Redija o parágrafo ou seção..." oninput="appState.docAtual.blocos[${idx}].conteudo=this.value; atualizarPreview()">${esc(b.conteudo || "")}</textarea>
+            <div style="display:flex; gap:5px; flex-wrap:wrap; margin-top:5px;">
+              <button type="button" class="btn btn-cinza btn-sm" onclick="dividirBlocoNoCursor(${idx})" title="Divide este bloco exatamente onde o cursor está para você encaixar uma foto no meio">✂️ Dividir no Cursor</button>
+              <label class="btn btn-dourado btn-sm" style="margin:0; cursor:pointer;" title="Insere uma imagem exatamente na linha/cursor atual deste texto">
+                🖼️ Inserir Foto Aqui (no Cursor)
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="inserirImagemNoCursor(${idx}, this)">
+              </label>
+            </div>
           </div>`;
       }).join("");
+    }
+
+    function moverBlocoPara(idx, destinoIdx) {
+      const arr = appState.docAtual.blocos || [];
+      if (idx < 0 || idx >= arr.length) return;
+      const [item] = arr.splice(idx, 1);
+      const pos = destinoIdx > idx ? destinoIdx - 1 : destinoIdx;
+      arr.splice(Math.max(0, Math.min(arr.length, pos)), 0, item);
+      renderBlocos();
+      atualizarPreview();
+      toast("Imagem reposicionada na seção escolhida!");
+    }
+
+    function dividirBlocoNoCursor(idx) {
+      const arr = appState.docAtual.blocos || [];
+      const b = arr[idx];
+      const ta = document.getElementById("ta-bloco-" + idx);
+      if (!b || !ta) return;
+      const pos = ta.selectionStart || 0;
+      const txt = b.conteudo || "";
+      if (pos <= 0 || pos >= txt.length) {
+        toast("Clique dentro do texto no ponto onde deseja dividir o bloco.");
+        return;
+      }
+      let corte = txt.indexOf("\n", pos);
+      if (corte === -1 || corte - pos > 120) corte = pos;
+      const parte1 = txt.slice(0, corte).trim();
+      const parte2 = txt.slice(corte).trim();
+      b.conteudo = parte1;
+      arr.splice(idx + 1, 0, { id: "b_" + Date.now(), tipo: "texto", titulo: "", conteudo: parte2 });
+      renderBlocos();
+      atualizarPreview();
+      toast("Texto dividido no cursor! Agora você pode inserir ou mover a foto entre os dois blocos.");
+    }
+
+    function inserirImagemNoCursor(idx, input) {
+      const files = Array.from((input && input.files) || []);
+      if (!files.length) return;
+      const arr = appState.docAtual.blocos || [];
+      const b = arr[idx];
+      const ta = document.getElementById("ta-bloco-" + idx);
+      let insertPos = idx + 1;
+      if (b && ta && (ta.selectionStart || 0) > 0 && (ta.selectionStart || 0) < (b.conteudo || "").length) {
+        const pos = ta.selectionStart;
+        const txt = b.conteudo || "";
+        let corte = txt.indexOf("\n", pos);
+        if (corte === -1 || corte - pos > 120) corte = pos;
+        const parte1 = txt.slice(0, corte).trim();
+        const parte2 = txt.slice(corte).trim();
+        if (parte1 && parte2) {
+          b.conteudo = parte1;
+          arr.splice(idx + 1, 0, { id: "b_" + Date.now() + "_p2", tipo: "texto", titulo: "", conteudo: parte2 });
+        }
+      }
+      let carregadas = 0;
+      const novasImgs = [];
+      files.forEach((f, i) => {
+        const reader = new FileReader();
+        reader.onload = (ev) => {
+          novasImgs[i] = {
+            id: "img_" + Date.now() + "_" + i,
+            tipo: "imagem",
+            src: ev.target.result,
+            titulo: f.name.replace(/\.[^/.]+$/, "").replace(/[_-]+/g, " "),
+            legenda: "",
+            moldura: "padrao",
+            largura: "75%",
+            alinhamento: "center"
+          };
+          carregadas++;
+          if (carregadas === files.length) {
+            arr.splice(insertPos, 0, ...novasImgs.filter(Boolean));
+            renderBlocos();
+            atualizarPreview();
+            toast("Imagem(ns) inserida(s) exatamente no ponto escolhido!");
+          }
+        };
+        reader.readAsDataURL(f);
+      });
+      input.value = "";
     }
 
     function alternarDitado() {
@@ -2183,12 +2293,21 @@
       const chkAutoVinc = document.getElementById("doc-auto-vincular");
       if (chkAutoVinc) d.autoVincular = chkAutoVinc.checked;
 
+      const mapaTitulosCautelar = {
+        "Busca e Apreensão": "REPRESENTAÇÃO POR MANDADO DE BUSCA E APREENSÃO",
+        "Prisão Preventiva": "REPRESENTAÇÃO POR PRISÃO PREVENTIVA",
+        "Prisão Temporária": "REPRESENTAÇÃO POR PRISÃO TEMPORÁRIA",
+        "Quebra de Sigilo Bancário": "REPRESENTAÇÃO POR QUEBRA DE SIGILO BANCÁRIO",
+        "Quebra de Sigilo Telefônico/Telemático": "REPRESENTAÇÃO POR QUEBRA DE SIGILO TELEFÔNICO E TELEMÁTICO",
+        "Sequestro de Valores": "REPRESENTAÇÃO POR SEQUESTRO E BLOQUEIO DE VALORES",
+        "Outra": "REPRESENTAÇÃO POR MEDIDA CAUTELAR"
+      };
       const titulos = {
-        oficio: `OFÍCIO Nº ${d.numero || "___"}/${ano}`,
-        cautelar: `OFÍCIO REPRESENTAÇÃO POR MEDIDA CAUTELAR (${d.cautelarTipo.toUpperCase()}) Nº ${d.numero || "___"}/${ano}`,
-        relatorio: `RELATÓRIO POLICIAL${d.numero ? " Nº " + d.numero + "/" + ano : ""}`,
-        portaria: `PORTARIA Nº ${d.numero || "___"}/${ano}`,
-        despacho: `DESPACHO / INFORMAÇÃO POLICIAL`,
+        oficio: "OFÍCIO",
+        cautelar: mapaTitulosCautelar[d.cautelarTipo] || `REPRESENTAÇÃO POR ${(d.cautelarTipo || "MEDIDA CAUTELAR").toUpperCase()}`,
+        relatorio: "RELATÓRIO POLICIAL",
+        portaria: "PORTARIA DE INSTAURAÇÃO",
+        despacho: "DESPACHO / INFORMAÇÃO POLICIAL",
         livre: d.assunto ? d.assunto.toUpperCase() : "EXPEDIENTE POLICIAL"
       };
 
@@ -2222,7 +2341,8 @@
       const destHtml = d.destinatario.trim() ? `<div class="doc-destinatario">${esc(d.destinatario).replace(/\n/g, "<br>")}</div>` : "";
 
       function formatarInlineTexto(txt) {
-        return esc(txt).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        const limpo = normalizarTextoWord(txt);
+        return esc(limpo).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
       }
 
       let imgCounter = 0;
@@ -2682,6 +2802,66 @@
       toast("Dados da FAV inseridos no documento!");
     }
 
+    // LIMPEZA E INTERPRETACAO DE CARACTERES DO WORD / IA
+    function normalizarTextoWord(txt) {
+      if (!txt) return "";
+      return String(txt)
+        .replace(/\r\n/g, "\n")
+        .replace(/\r/g, "\n")
+        .replace(/[\u00A0\u2007\u202F]/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "")
+        .replace(/[\uF0B7\uF0A7\uF076\u2022\u25AA\u25CF]/g, "•")
+        .replace(/[\u201C\u201D]/g, "\"")
+        .replace(/[\u2018\u2019]/g, "'")
+        .replace(/\u2026/g, "...")
+        .replace(/^[ \t]*[•\uF0B7][ \t]*/gm, "• ")
+        .replace(/^[ \t]+/gm, "")
+        .replace(/[ \t]+$/gm, "")
+        .replace(/\n{3,}/g, "\n\n")
+        .trim();
+    }
+
+    function extrairTextoDeHtmlWord(htmlStr) {
+      if (!htmlStr) return "";
+      try {
+        const doc = new DOMParser().parseFromString(htmlStr, "text/html");
+        doc.querySelectorAll("style, script, meta, link, xml").forEach(el => el.remove());
+        doc.querySelectorAll("b, strong").forEach(el => {
+          const t = (el.textContent || "").trim();
+          if (t) el.textContent = "**" + t + "**";
+        });
+        doc.querySelectorAll("br").forEach(el => el.replaceWith("\n"));
+        doc.querySelectorAll("p, div, li, h1, h2, h3, h4, tr").forEach(el => {
+          el.append("\n");
+        });
+        return normalizarTextoWord(doc.body ? (doc.body.textContent || "") : "");
+      } catch (e) {
+        return "";
+      }
+    }
+
+    document.addEventListener("paste", (ev) => {
+      const target = ev.target;
+      if (!target || (target.id !== "txt-ia-pronto" && !(target.id && target.id.startsWith("ta-bloco-")))) return;
+      const cd = ev.clipboardData;
+      if (!cd) return;
+      const htmlClip = cd.getData("text/html") || "";
+      const txtClip = cd.getData("text/plain") || "";
+      if (htmlClip && /Mso|urn:schemas-microsoft-com|font-family|<strong>|<b>/i.test(htmlClip)) {
+        const limpo = extrairTextoDeHtmlWord(htmlClip) || normalizarTextoWord(txtClip);
+        if (limpo) {
+          ev.preventDefault();
+          const st = target.selectionStart || 0;
+          const en = target.selectionEnd || 0;
+          const val = target.value || "";
+          target.value = val.slice(0, st) + limpo + val.slice(en);
+          target.selectionStart = target.selectionEnd = st + limpo.length;
+          target.dispatchEvent(new Event("input", { bubbles: true }));
+          toast("Texto do Word interpretado e limpo automaticamente!");
+        }
+      }
+    });
+
     // TEXTO PRONTO DA IA (SEPARACAO AUTOMATICA DE SECOES E MANUTENCAO DE IMAGENS)
     function abrirModalTextoIA() {
       document.getElementById("txt-ia-pronto").value = "";
@@ -2689,9 +2869,10 @@
     }
 
     function aplicarTextoIA() {
-      let bruto = (document.getElementById("txt-ia-pronto").value || "").trim();
-      if (!bruto) { toast("Cole o texto formatado pela IA primeiro."); return; }
+      let bruto = normalizarTextoWord(document.getElementById("txt-ia-pronto").value || "");
+      if (!bruto) { toast("Cole o texto formatado pela IA ou do Word primeiro."); return; }
       const dividir = document.getElementById("ia-dividir-secoes").checked;
+      const dividirParagrafos = document.getElementById("ia-dividir-paragrafos") && document.getElementById("ia-dividir-paragrafos").checked;
       const limparMd = document.getElementById("ia-limpar-md").checked;
       const modo = document.getElementById("ia-modo-inclusao").value;
 
@@ -2699,7 +2880,6 @@
         bruto = bruto
           .replace(/^#{1,6}\s*/gm, "")
           .replace(/^[-*_]{3,}\s*$/gm, "")
-          .replace(/\r\n/g, "\n")
           .replace(/\n{3,}/g, "\n\n")
           .trim();
       }
@@ -2709,11 +2889,12 @@
         const linhas = bruto.split(/\n/);
         let titAtual = "";
         let buf = [];
-        const reSecao = /^(?:(?:[IVXLCDM]+|\d+)\s*[—–\-\.]\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\s\(\)\/\-]{3,}|(?:DOS FATOS|DA MATERIALIDADE|DA AUTORIA|DAS DILIG[ÊE]NCIAS|DO DIREITO|DOS PEDIDOS|DA CONCLUS[ÃA]O|CONCLUS[ÃA]O|EXPOSI[ÇC][ÃA]O|OBJETO)[:\s]*)$/i;
+        const reSecao = /^(?:(?:[IVXLCDM]+|\d+(?:\.\d+)?)\s*[—–\-\.)]\s*[A-ZÁÉÍÓÚÂÊÔÃÕÇ0-9\s\(\)\/\-,]{3,}|(?:DOS FATOS|DA MATERIALIDADE|DA AUTORIA|DAS DILIG[ÊE]NCIAS|DO DIREITO|DOS PEDIDOS|DA CONCLUS[ÃA]O|CONCLUS[ÃA]O|EXPOSI[ÇC][ÃA]O|OBJETO|S[ÍI]NTESE)[:\s]*)$/i;
         for (const ln of linhas) {
           const lTrim = ln.trim();
           const lSemAsterisco = lTrim.replace(/\*\*/g, "");
-          if (lSemAsterisco.length <= 110 && reSecao.test(lSemAsterisco)) {
+          const ehLinhaNegritoTitulo = /^\*\*[^*]{4,95}\*\*$/.test(lTrim) && !/[.;,]$/.test(lSemAsterisco);
+          if (lSemAsterisco.length <= 110 && (reSecao.test(lSemAsterisco) || ehLinhaNegritoTitulo)) {
             if (buf.join("\n").trim() || titAtual) {
               novosBlocos.push({ id: "b_" + Date.now() + "_" + novosBlocos.length, tipo: "texto", titulo: titAtual, conteudo: buf.join("\n").trim() });
             }
@@ -2731,19 +2912,39 @@
         novosBlocos.push({ id: "b_" + Date.now(), tipo: "texto", titulo: "", conteudo: bruto });
       }
 
+      let blocosFinais = novosBlocos;
+      if (dividirParagrafos) {
+        blocosFinais = [];
+        novosBlocos.forEach((bl) => {
+          const partes = (bl.conteudo || "").split(/\n\s*\n/).map(x => x.trim()).filter(Boolean);
+          if (!partes.length) {
+            blocosFinais.push(bl);
+          } else {
+            partes.forEach((pt, pIdx) => {
+              blocosFinais.push({
+                id: "b_" + Date.now() + "_" + blocosFinais.length,
+                tipo: "texto",
+                titulo: pIdx === 0 ? bl.titulo : "",
+                conteudo: pt
+              });
+            });
+          }
+        });
+      }
+
       if (modo === "substituir") {
         const imgs = (appState.docAtual.blocos || []).filter(b => b.tipo === "imagem");
-        appState.docAtual.blocos = [...novosBlocos, ...imgs];
+        appState.docAtual.blocos = [...blocosFinais, ...imgs];
       } else if (modo === "substituir_tudo") {
-        appState.docAtual.blocos = novosBlocos;
+        appState.docAtual.blocos = blocosFinais;
       } else {
-        appState.docAtual.blocos = [...(appState.docAtual.blocos || []), ...novosBlocos];
+        appState.docAtual.blocos = [...(appState.docAtual.blocos || []), ...blocosFinais];
       }
 
       renderBlocos();
       atualizarPreview();
       fecharModal("modal-texto-ia");
-      toast(`Texto estruturado em ${novosBlocos.length} bloco(s)! Posicione suas imagens com ⬆️ e ⬇️.`);
+      toast(`Texto estruturado em ${blocosFinais.length} bloco(s)! Use o seletor da imagem ou ✂️ no texto para posicionar as fotos.`);
     }
 
     // ANEXOS (DOCX/PDF/TXT/PRINTS CTRL+V) & INDEXADOR AUTOMATICO
