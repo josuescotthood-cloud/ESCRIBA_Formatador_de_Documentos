@@ -1,13 +1,13 @@
 {
-  "versao": "1.2.8",
-  "html": "formatador_documentos_v1_2_8.html",
+  "versao": "1.2.9",
+  "html": "formatador_documentos_v1_2_9.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_2_8.html",
+    "formatador_documentos_v1_2_9.html",
     "manifest.json",
     "sw.js",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Selecao de Policial Redator / Remetente para o Livro de Oficios (lista de policiais cadastrados e campo editavel, sem fixar o Delegado automaticamente)."
+  "notas": "Suporte a setas/simbolos Wingdings na colagem e PDF, repeticao do cabecalho em todas as paginas, espaco amplo de assinatura, rodape fixo na base da pagina e atualizacao do remetente em oficios ja lancados no Livro."
 }

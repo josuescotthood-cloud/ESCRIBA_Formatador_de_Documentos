@@ -410,6 +410,9 @@
       white-space: normal;
       word-wrap: break-word;
     }
+    .sym-font {
+      font-family: "Segoe UI Symbol", "Segoe UI Emoji", "DejaVu Sans", Arial, sans-serif;
+    }
     .doc-figure {
       margin: 14px 0;
       page-break-inside: avoid;
@@ -517,10 +520,11 @@
     .doc-assinaturas-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 16px 14px;
-      margin-top: 28px;
+      gap: 20px 14px;
+      margin-top: 34px;
       align-items: end;
       page-break-inside: avoid;
+      break-inside: avoid;
     }
     .doc-assinaturas-row.cols-1 {
       grid-template-columns: minmax(220px, 360px);
@@ -570,9 +574,9 @@
     }
     .doc-ass-linha {
       width: 92%;
-      max-width: 240px;
+      max-width: 250px;
       border-top: 1px solid #111827;
-      margin: 24px auto 5px;
+      margin: 44px auto 6px;
     }
 
     .app-footer {
@@ -628,18 +632,13 @@
     }
     .status-ok { background: #dcfce7; color: #166534; }
 
+    .a4-print-footer-spacer {
+      display: none;
+    }
     @media print {
       @page {
         size: A4 portrait;
-        margin: 14mm 14mm 20mm 18mm;
-        @bottom-right {
-          content: "Página " counter(page) " de " counter(pages);
-          font-family: "Segoe UI", Arial, sans-serif;
-          font-size: 8.5pt;
-          font-weight: 700;
-          color: #334155;
-          padding-top: 4px;
-        }
+        margin: 13mm 14mm 18mm 18mm;
       }
       body { background: #ffffff !important; }
       .aop-header, .sidebar, .preview-toolbar, .app-footer, .modal-bg, .toast { display: none !important; }
@@ -667,14 +666,24 @@
         width: 100% !important;
         border-collapse: collapse !important;
       }
+      .a4-print-table thead {
+        display: table-header-group !important;
+      }
+      .a4-print-table thead td {
+        padding: 5mm 7mm 2mm 7mm !important;
+      }
       .a4-print-table tbody td {
-        padding: 6mm 7mm 2mm 7mm !important;
+        padding: 2mm 7mm 2mm 7mm !important;
       }
       .a4-print-table tfoot {
         display: table-footer-group !important;
       }
       .a4-print-table tfoot td {
-        padding: 2mm 7mm 4mm 7mm !important;
+        padding: 0 !important;
+      }
+      .a4-print-footer-spacer {
+        display: block !important;
+        height: 15mm !important;
       }
       .a4-watermark {
         position: fixed !important;
@@ -683,13 +692,17 @@
         print-color-adjust: exact !important;
       }
       .doc-sheet-footer {
-        position: static !important;
+        position: fixed !important;
+        bottom: 2mm !important;
+        left: 7mm !important;
+        right: 7mm !important;
         margin-top: 0 !important;
         padding-top: 4px !important;
         background: transparent !important;
         border-top: 1px solid #94a3b8 !important;
         text-align: center !important;
         justify-content: center !important;
+        z-index: 3 !important;
       }
       .doc-sheet-footer-page {
         display: none !important;
@@ -1120,6 +1133,11 @@
             <img id="a4-wm-img" src="" alt="">
           </div>
           <table class="a4-print-table">
+            <thead>
+              <tr>
+                <td><div id="a4-header-repeat"></div></td>
+              </tr>
+            </thead>
             <tbody>
               <tr>
                 <td><div class="a4-content" id="a4-content"></div></td>
@@ -1127,22 +1145,21 @@
             </tbody>
             <tfoot>
               <tr>
-                <td>
-                  <div class="doc-sheet-footer" id="doc-sheet-footer">
-                    <div class="doc-sheet-footer-info" id="doc-sheet-footer-info"></div>
-                    <div class="doc-sheet-footer-page" id="doc-sheet-footer-page">Página 1 de 1</div>
-                  </div>
-                </td>
+                <td><div class="a4-print-footer-spacer"></div></td>
               </tr>
             </tfoot>
           </table>
+          <div class="doc-sheet-footer" id="doc-sheet-footer">
+            <div class="doc-sheet-footer-info" id="doc-sheet-footer-info"></div>
+            <div class="doc-sheet-footer-page" id="doc-sheet-footer-page">Página 1 de 1</div>
+          </div>
         </article>
       </div>
     </main>
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.2.8</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.2.9</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -2482,8 +2499,10 @@
       const destHtml = d.destinatario.trim() ? `<div class="doc-destinatario">${esc(d.destinatario).replace(/\n/g, "<br>")}</div>` : "";
 
       function formatarInlineTexto(txt) {
-        const limpo = normalizarTextoWord(txt);
-        return esc(limpo).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+        const limpo = limparCaracteresInvisiveis(txt);
+        return esc(limpo)
+          .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
+          .replace(/([\u2190-\u21FF\u2794-\u27BE\u25BA\u25B8\u25AA\u25AB\u2713\u2714\u2717\u2718\u2022])/g, "<span class=\"sym-font\">$1</span>");
       }
 
       let imgCounter = 0;
@@ -2541,7 +2560,7 @@
             <div class="doc-assinatura">
               ${topoTxt}
               <div class="doc-ass-govbr" style="margin-bottom:4px; padding:4px 8px; font-size:8pt;">Assinatura Digital <strong>gov.br</strong></div>
-              <div class="doc-ass-linha" style="margin-top:16px;"></div>
+              <div class="doc-ass-linha" style="margin-top:36px;"></div>
               <div><strong>${nomeTxt}</strong></div>
               ${cargoTxt}
               ${matTxt}
@@ -2606,8 +2625,10 @@
         `;
       }).join("");
 
+      const headerRep = document.getElementById("a4-header-repeat");
+      if (headerRep) headerRep.innerHTML = cabHtml;
       document.getElementById("a4-content").innerHTML = `
-        ${cabHtml}
+        ${headerRep ? "" : cabHtml}
         <div class="doc-data-local">${esc(formatarDataExtenso(d.data, u.cidade))}</div>
         ${metaHtml}
         <div class="doc-epigrafe">${esc(titulos[d.tipo] || "DOCUMENTO")}</div>
@@ -2730,6 +2751,13 @@
 
     function atualizarStatusIntegracaoUI() {
       const d = appState.docAtual;
+      const btnLiv = document.getElementById("btn-f4-oficios");
+      if (btnLiv) {
+        const pOf = getPortasAtuais().oficios;
+        btnLiv.textContent = d.registradoLivroNum
+          ? `🔄 Atualizar Remetente/Dados no Livro (: ${pOf})`.replace(": ", ":")
+          : `📖 Registrar no Livro de Ofícios (:${pOf})`;
+      }
       const partes = [];
       if (d.registradoLivroNum) {
         partes.push(`<span class="status-pill status-ok">✓ Livro de Ofícios: Nº ${esc(d.registradoLivroNum)}/${esc(d.registradoLivroAno || new Date().getFullYear())}</span>`);
@@ -2757,14 +2785,8 @@
       }
     }
 
-    async function registrarNoLivroOficios(imprimirDepois, opts = {}) {
+    function obterRemetenteParaLivro() {
       const d = appState.docAtual;
-      const numAtual = (document.getElementById("doc-numero").value || "").trim();
-      if (d.registradoLivroNum && numAtual === String(d.registradoLivroNum) && !opts.forcarNovo) {
-        atualizarStatusIntegracaoUI();
-        if (imprimirDepois) setTimeout(() => window.print(), 200);
-        return { ok: true, numero: d.registradoLivroNum, ano: d.registradoLivroAno, jaExistia: true };
-      }
       const sigs = (garantirAssinantesDoc() || []).filter(s => (s.nome || "").trim());
       let remetente = (d.remetenteLivroNome || "").trim();
       if (!remetente && d.remetenteLivroId === "__assinantes__" && sigs.length) {
@@ -2772,17 +2794,19 @@
       }
       if (!remetente) {
         remetente = (appState.unidade && appState.unidade.delegacia ? appState.unidade.delegacia.trim() : "") || "Unidade Policial";
-        if (!opts.silencioso) {
-          toast("Dica: selecione o Policial Redator para constar nominalmente como remetente no Livro.");
-        }
       }
+      return remetente;
+    }
+
+    function montarPayloadLivro(d) {
+      const remetente = obterRemetenteParaLivro();
       const assuntoPadrao = d.tipo === "cautelar"
         ? `Ofício Representação por Medida Cautelar (${d.cautelarTipo || "Cautelar"})`
         : "Expediente Policial";
       const assuntoFinal = (d.assunto || "").trim()
         ? (d.tipo === "cautelar" && !/cautelar|representa/i.test(d.assunto) ? `Ofício Representação (${d.cautelarTipo}): ${d.assunto.trim()}` : d.assunto.trim())
         : assuntoPadrao;
-      const payload = {
+      return {
         data_oficio: d.data || new Date().toISOString().slice(0, 10),
         destinatario: (d.destinatario || "").split("\n")[0] || "Destinatário não informado",
         remetente,
@@ -2790,6 +2814,71 @@
         tipo_proc: d.procTipo || "IP",
         num_proc: [d.procNum, d.ocorrencia ? "BO " + d.ocorrencia : ""].filter(Boolean).join(" • ") || "-"
       };
+    }
+
+    async function atualizarOficioJaLancadoNoLivro(numero, ano, d, opts = {}) {
+      const base = baseUrl(getPortasAtuais().oficios);
+      const payload = montarPayloadLivro(d);
+      let idAlvo = d.registradoLivroId || null;
+      if (!idAlvo) {
+        try {
+          const rDados = await fetch(base + "/api/dados");
+          if (rDados.ok) {
+            const jDados = await rDados.json();
+            const enc = (jDados.oficios || []).find(o => String(o.numero) === String(numero) && String(o.ano) === String(ano));
+            if (enc && enc.id) idAlvo = enc.id;
+          }
+        } catch (e) {}
+      }
+      if (idAlvo) d.registradoLivroId = idAlvo;
+      const editBody = {
+        ...payload,
+        numero: Number(numero),
+        ano: Number(ano),
+        ...(idAlvo ? { id: idAlvo } : {})
+      };
+      const res = await fetch(base + "/api/editar", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(editBody)
+      });
+      if (!res.ok) throw new Error("HTTP " + res.status);
+      d.registradoLivroHash = JSON.stringify(payload);
+      salvarEstado();
+      atualizarStatusIntegracaoUI();
+      if (!opts.silencioso) {
+        toast(`Ofício nº ${numero}/${ano} atualizado no Livro (Remetente: ${payload.remetente})!`);
+      }
+      return { ok: true, numero, ano, atualizado: true };
+    }
+
+    async function registrarNoLivroOficios(imprimirDepois, opts = {}) {
+      const d = appState.docAtual;
+      const numAtual = (document.getElementById("doc-numero").value || "").trim();
+      const anoAtual = String(d.registradoLivroAno || (d.data || "").slice(0, 4) || new Date().getFullYear());
+      if (numAtual && (d.registradoLivroNum === numAtual || !d.registradoLivroNum) && !opts.forcarNovo) {
+        const payloadAtual = montarPayloadLivro(d);
+        const hashAtual = JSON.stringify(payloadAtual);
+        if (d.registradoLivroNum === numAtual && d.registradoLivroHash === hashAtual && !opts.forcarAtualizacao) {
+          atualizarStatusIntegracaoUI();
+          if (imprimirDepois) setTimeout(() => window.print(), 200);
+          return { ok: true, numero: d.registradoLivroNum, ano: anoAtual, jaExistia: true };
+        }
+        try {
+          const rUpd = await atualizarOficioJaLancadoNoLivro(numAtual, anoAtual, d, opts);
+          d.registradoLivroNum = String(numAtual);
+          d.registradoLivroAno = anoAtual;
+          if (imprimirDepois) setTimeout(() => window.print(), 250);
+          return rUpd;
+        } catch (eUpd) {
+          if (!opts.silencioso) {
+            toast("Não foi possível atualizar o remetente no Livro (:8086): " + eUpd.message);
+          }
+          if (imprimirDepois) setTimeout(() => window.print(), 250);
+          return { ok: false, erro: eUpd.message };
+        }
+      }
+      const payload = montarPayloadLivro(d);
       try {
         const res = await fetch(baseUrl(getPortasAtuais().oficios) + "/api/novo", {
           method: "POST",
@@ -2799,8 +2888,10 @@
         if (!res.ok) throw new Error("HTTP " + res.status);
         const r = await res.json();
         if (r && r.numero) {
+          d.registradoLivroId = r.id || null;
           d.registradoLivroNum = String(r.numero);
           d.registradoLivroAno = String(r.ano || new Date().getFullYear());
+          d.registradoLivroHash = JSON.stringify(payload);
           document.getElementById("doc-numero").value = d.registradoLivroNum;
           atualizarPreview();
           atualizarStatusIntegracaoUI();
@@ -2962,19 +3053,31 @@
       toast("Dados da FAV inseridos no documento!");
     }
 
-    // LIMPEZA E INTERPRETACAO DE CARACTERES DO WORD / IA
-    function normalizarTextoWord(txt) {
+    // LIMPEZA E INTERPRETACAO DE CARACTERES DO WORD / IA (INCLUINDO SETAS WINGDINGS/PUA)
+    function limparCaracteresInvisiveis(txt) {
       if (!txt) return "";
       return String(txt)
+        .replace(/[\u00A0\u2007\u202F]/g, " ")
+        .replace(/[\u200B-\u200D\uFEFF\u00AD\uFFFD]/g, "")
+        .replace(/[\uF0E0\uF0AE\uF0DE\uF0FE\uF0E8]/g, "→")
+        .replace(/\uF0DF/g, "←")
+        .replace(/[\uF0E1\uF0D9]/g, "↑")
+        .replace(/[\uF0E2\uF0DA]/g, "↓")
+        .replace(/[\uF0B7\uF0A7\uF076\uF06E\uF0A8]/g, "•")
+        .replace(/[\uF0FC\uF052]/g, "✓")
+        .replace(/[\uE000-\uF8FF]/g, "");
+    }
+
+    function normalizarTextoWord(txt) {
+      if (!txt) return "";
+      return limparCaracteresInvisiveis(txt)
         .replace(/\r\n/g, "\n")
         .replace(/\r/g, "\n")
-        .replace(/[\u00A0\u2007\u202F]/g, " ")
-        .replace(/[\u200B-\u200D\uFEFF\u00AD]/g, "")
-        .replace(/[\uF0B7\uF0A7\uF076\u2022\u25AA\u25CF]/g, "•")
+        .replace(/[\u2022\u25AA\u25CF]/g, "•")
         .replace(/[\u201C\u201D]/g, "\"")
         .replace(/[\u2018\u2019]/g, "'")
         .replace(/\u2026/g, "...")
-        .replace(/^[ \t]*[•\uF0B7][ \t]*/gm, "• ")
+        .replace(/^[ \t]*•[ \t]*/gm, "• ")
         .replace(/^[ \t]+/gm, "")
         .replace(/[ \t]+$/gm, "")
         .replace(/\n{3,}/g, "\n\n")
