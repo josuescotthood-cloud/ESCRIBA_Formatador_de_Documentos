@@ -1,14 +1,14 @@
 {
-  "versao": "1.3.8",
-  "html": "formatador_documentos_v1_3_7.html",
+  "versao": "1.3.9",
+  "html": "formatador_documentos_v1_3_9.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_3_7.html",
+    "formatador_documentos_v1_3_9.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Padronizacao visual: logo ESCRIBA no cabecalho do app e brasao PCRS oficial na impressao A4."
+  "notas": "v1.3.9: Destinatario opcional em Certidao/Despacho/Portaria/Termos nos autos e eliminacao da duplicidade de titulo ao carregar texto-base."
 }
