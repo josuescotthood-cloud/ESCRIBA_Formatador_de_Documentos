@@ -1,14 +1,14 @@
 {
-  "versao": "1.4.3",
-  "html": "formatador_documentos_v1_4_3.html",
+  "versao": "1.4.4",
+  "html": "formatador_documentos_v1_4_4.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_4_3.html",
+    "formatador_documentos_v1_4_4.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Suporte a assinatura digitalizada acima da linha do nome dos policiais (upload ou Ctrl+V, remocao automatica de fundo branco, ajuste de tamanho e salvamento no cadastro)."
+  "notas": "Amplia limites da assinatura digitalizada (altura ate 220px, largura ate 100% da coluna sem trava em 230px e recorte em alta resolucao antes de redimensionar)."
 }

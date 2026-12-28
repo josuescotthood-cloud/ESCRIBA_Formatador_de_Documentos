@@ -658,7 +658,7 @@
       break-inside: avoid;
     }
     .doc-assinaturas-row.cols-1 {
-      grid-template-columns: minmax(220px, 360px);
+      grid-template-columns: minmax(240px, 420px);
       justify-content: center;
     }
     .doc-assinaturas-row.cols-2 {
@@ -705,7 +705,7 @@
     }
     .doc-ass-linha {
       width: 92%;
-      max-width: 250px;
+      max-width: 280px;
       border-top: 1px solid #111827;
       margin: 44px auto 6px;
     }
@@ -718,15 +718,17 @@
       display: flex;
       justify-content: center;
       align-items: flex-end;
-      margin: 6px auto -10px;
+      margin: 4px auto -8px;
+      max-width: 100%;
       position: relative;
       z-index: 2;
       pointer-events: none;
     }
     .doc-ass-img-wrap img {
-      max-width: 230px;
+      max-width: 100%;
       width: auto;
       object-fit: contain;
+      object-position: center bottom;
       display: block;
     }
     .sig-paste-box {
@@ -915,7 +917,7 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.4.3 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
+        <small>Versão 1.4.4 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
@@ -1427,7 +1429,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.3</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.4</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -2174,7 +2176,7 @@
             cargo: item.det1 || "",
             matricula: item.det2 || "",
             assinaturaImg: item.assinaturaImg || "",
-            assinaturaAltura: item.assinaturaAltura || 54,
+            assinaturaAltura: item.assinaturaAltura || 72,
             assinaturaRemoverFundo: item.assinaturaRemoverFundo !== false
           };
           if (ehPadrao) {
@@ -2415,8 +2417,8 @@
                         Remover fundo branco
                       </label>
                       <div style="display:flex; align-items:center; gap:5px;">
-                        <span>Tamanho (<span id="lbl-sig-alt-${idx}">${Number(sig.assinaturaAltura) || 54}px</span>):</span>
-                        <input type="range" min="28" max="110" value="${Number(sig.assinaturaAltura) || 54}" style="width:85px;" oninput="atualizarAlturaAssinatura(${idx}, this.value)">
+                        <span>Tamanho (<span id="lbl-sig-alt-${idx}">${Number(sig.assinaturaAltura) || 72}px</span>):</span>
+                        <input type="range" min="30" max="220" value="${Number(sig.assinaturaAltura) || 72}" style="width:95px;" oninput="atualizarAlturaAssinatura(${idx}, this.value)">
                       </div>
                     </div>
                   </div>` : ""}
@@ -2500,7 +2502,7 @@
         sig.cargo = p.det1 || "";
         sig.matricula = cat === "policiais" ? (p.det2 || "") : (p.det2 ? (cat === "advogados" ? "OAB " + p.det2 : "CPF/RG " + p.det2) : "");
         sig.assinaturaImg = p.assinaturaImg || "";
-        sig.assinaturaAltura = p.assinaturaAltura || 54;
+        sig.assinaturaAltura = p.assinaturaAltura || 72;
         sig.assinaturaRemoverFundo = p.assinaturaRemoverFundo !== false;
       }
       renderSignatarios();
@@ -2521,7 +2523,7 @@
           cargo: item.det1 || "",
           matricula: item.det2 ? (cat === "advogados" ? "OAB " + item.det2 : (cat === "partes" ? "CPF/RG " + item.det2 : item.det2)) : "",
           assinaturaImg: item.assinaturaImg || "",
-          assinaturaAltura: item.assinaturaAltura || 54,
+          assinaturaAltura: item.assinaturaAltura || 72,
           assinaturaRemoverFundo: item.assinaturaRemoverFundo !== false
         });
       }
@@ -2555,7 +2557,7 @@
         item.det2 = sig.matricula.trim();
         if (sig.assinaturaImg) {
           item.assinaturaImg = sig.assinaturaImg;
-          item.assinaturaAltura = sig.assinaturaAltura || 54;
+          item.assinaturaAltura = sig.assinaturaAltura || 72;
           item.assinaturaRemoverFundo = sig.assinaturaRemoverFundo !== false;
         } else {
           delete item.assinaturaImg;
@@ -2571,7 +2573,7 @@
           det3: appState.unidade.delegacia || "PCRS",
           ...(sig.assinaturaImg ? {
             assinaturaImg: sig.assinaturaImg,
-            assinaturaAltura: sig.assinaturaAltura || 54,
+            assinaturaAltura: sig.assinaturaAltura || 72,
             assinaturaRemoverFundo: sig.assinaturaRemoverFundo !== false
           } : {})
         };
@@ -2589,9 +2591,9 @@
       const img = new Image();
       img.onload = () => {
         try {
-          const maxW = 520, maxH = 240;
+          const maxPre = 1600;
           let w = img.width || 300, h = img.height || 120;
-          const sc = Math.min(1, maxW / w, maxH / h);
+          const sc = Math.min(1, maxPre / Math.max(w, h));
           w = Math.max(1, Math.round(w * sc));
           h = Math.max(1, Math.round(h * sc));
           const cv = document.createElement("canvas");
@@ -2636,10 +2638,14 @@
             const cy = Math.max(0, minY - pad);
             const cw = Math.min(w - cx, (maxX - minX + 1) + pad * 2);
             const ch = Math.min(h - cy, (maxY - minY + 1) + pad * 2);
+            const maxFinalW = 900, maxFinalH = 420;
+            const scOut = Math.min(1, maxFinalW / cw, maxFinalH / ch);
+            const ow = Math.max(1, Math.round(cw * scOut));
+            const oh = Math.max(1, Math.round(ch * scOut));
             const cvCrop = document.createElement("canvas");
-            cvCrop.width = cw;
-            cvCrop.height = ch;
-            cvCrop.getContext("2d").drawImage(cv, cx, cy, cw, ch, 0, 0, cw, ch);
+            cvCrop.width = ow;
+            cvCrop.height = oh;
+            cvCrop.getContext("2d").drawImage(cv, cx, cy, cw, ch, 0, 0, ow, oh);
             cb(cvCrop.toDataURL("image/png"));
           } else {
             cb(cv.toDataURL("image/png"));
@@ -2658,7 +2664,7 @@
       if (!sig) return;
       sig.assinaturaImgOrig = rawDataUrl;
       sig.assinaturaRemoverFundo = sig.assinaturaRemoverFundo !== false;
-      sig.assinaturaAltura = Number(sig.assinaturaAltura) || 54;
+      sig.assinaturaAltura = Number(sig.assinaturaAltura) || 72;
       processarImagemAssinatura(rawDataUrl, sig.assinaturaRemoverFundo, (proc) => {
         sig.assinaturaImg = proc;
         const chkAss = document.getElementById("doc-exibir-ass");
@@ -2722,7 +2728,7 @@
       const lista = garantirAssinantesDoc();
       const sig = lista[idx];
       if (!sig) return;
-      sig.assinaturaAltura = Number(val) || 54;
+      sig.assinaturaAltura = Number(val) || 72;
       const lbl = document.getElementById("lbl-sig-alt-" + idx);
       if (lbl) lbl.textContent = sig.assinaturaAltura + "px";
       atualizarPreview();
@@ -3203,9 +3209,9 @@
         const cargoTxt = s.cargo ? `<div>${esc(s.cargo)}</div>` : "";
         const matRaw = (s.matricula || "").trim();
         const matTxt = matRaw ? `<div style="font-size:9pt;">${/^(CPF|RG|OAB|Matr)/i.test(matRaw) ? esc(matRaw) : "Matr./ID Funcional: " + esc(matRaw)}</div>` : "";
-        const altPx = Number(s.assinaturaAltura) || 54;
+        const altPx = Number(s.assinaturaAltura) || 72;
         const assImgHtml = s.assinaturaImg
-          ? `<div class="doc-ass-img-wrap"><img src="${s.assinaturaImg}" style="height:${altPx}px;" alt="Assinatura"></div>`
+          ? `<div class="doc-ass-img-wrap"><img src="${s.assinaturaImg}" style="height:${altPx}px; width:auto; max-width:100%; object-fit:contain; object-position:center bottom;" alt="Assinatura"></div>`
           : "";
         if (d.tipoAssinatura === "govbr") {
           return `
