@@ -653,6 +653,7 @@
       color: #1e293b;
     }
     .doc-assinaturas-row {
+      width: 100%;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px 14px;
@@ -662,6 +663,7 @@
       break-inside: avoid;
     }
     .doc-assinaturas-group {
+      width: 100%;
       display: flex;
       flex-direction: column;
       gap: 24px;
@@ -672,6 +674,7 @@
     .doc-assinaturas-row.cols-1 {
       grid-template-columns: minmax(240px, 420px);
       justify-content: center;
+      justify-items: center;
     }
     .doc-assinaturas-row.cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -837,7 +840,13 @@
         size: A4 portrait;
         margin: 13mm 14mm 18mm 18mm;
       }
-      body { background: #ffffff !important; }
+      html, body {
+        background: #ffffff !important;
+        height: auto !important;
+        overflow: visible !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
       .aop-header, .sidebar, .preview-toolbar, .app-footer, .modal-bg, .toast, .doc-fig-toolbar, .no-print { display: none !important; }
       .doc-sec-title[contenteditable="true"],
       .doc-para[contenteditable="true"],
@@ -847,8 +856,21 @@
         box-shadow: none !important;
         outline: none !important;
       }
-      .workspace { display: block !important; margin: 0 !important; padding: 0 !important; }
-      .preview-wrap { background: #ffffff !important; padding: 0 !important; min-height: auto !important; }
+      .workspace { display: block !important; margin: 0 !important; padding: 0 !important; max-width: none !important; }
+      .preview-wrap {
+        display: block !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        min-height: auto !important;
+        overflow: visible !important;
+      }
+      #a4-zoom-box {
+        transform: none !important;
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
       .a4-sheet {
         display: block !important;
         width: 100% !important;
@@ -860,10 +882,14 @@
       }
       .a4-print-border {
         position: fixed !important;
-        inset: 0 !important;
+        top: 0.5mm !important;
+        left: 0.5mm !important;
+        right: 0.5mm !important;
+        bottom: 0.5mm !important;
+        box-sizing: border-box !important;
         border: 1px solid #475569 !important;
         pointer-events: none !important;
-        z-index: 2 !important;
+        z-index: 9999 !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
@@ -926,7 +952,7 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.4.5 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
+        <small>Versão 1.5.0 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
@@ -1476,7 +1502,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.7</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.9</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -2447,8 +2473,8 @@
               <strong>✍️ Assinante ${idx + 1}</strong>
               <div class="block-actions">
                 <button type="button" class="btn btn-verde btn-sm" title="Salvar/Atualizar no cadastro permanente de policiais" onclick="salvarAssinanteNoCadastro(${idx})">💾 Salvar</button>
-                <button type="button" class="btn btn-cinza btn-sm" title="Mover assinante para cima" onclick="moverAssinanteDoc(${idx}, -1)" ${idx === 0 ? "disabled style=\"opacity:0.45;cursor:default;\"" : ""}>⬆️ Subir</button>
-                <button type="button" class="btn btn-cinza btn-sm" title="Mover assinante para baixo" onclick="moverAssinanteDoc(${idx}, 1)" ${idx === lista.length - 1 ? "disabled style=\"opacity:0.45;cursor:default;\"" : ""}>⬇️ Descer</button>
+                <button type="button" class="btn btn-cinza btn-sm" title="Trocar ordem com o assinante anterior na lista" onclick="moverAssinanteDoc(${idx}, -1)" ${idx === 0 ? "disabled style=\"opacity:0.45;cursor:default;\"" : ""}>⬆️ Ordem</button>
+                <button type="button" class="btn btn-cinza btn-sm" title="Trocar ordem com o próximo assinante na lista" onclick="moverAssinanteDoc(${idx}, 1)" ${idx === lista.length - 1 ? "disabled style=\"opacity:0.45;cursor:default;\"" : ""}>⬇️ Ordem</button>
                 <button type="button" class="btn btn-vermelho btn-sm" title="Excluir este assinante do documento" onclick="removerAssinanteDoc(${idx})">🗑️ Excluir</button>
               </div>
             </div>
@@ -2457,13 +2483,18 @@
                 <label>Selecionar Policial / Agente Cadastrado:</label>
                 <select onchange="selecionarPolicialParaAssinante(${idx}, this.value)">${opts}</select>
               </div>
-              ${idx > 0 ? `
-              <div class="full" style="background:rgba(30,58,138,0.06); padding:5px 8px; border-radius:6px; border:1px solid var(--border);">
-                <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700; color:var(--primary);">
-                  <input type="checkbox" style="width:auto;" ${sig.quebraLinha ? "checked" : ""} onchange="atualizarCampoAssinante(${idx}, 'quebraLinha', this.checked); renderSignatarios();">
-                  ↵ Iniciar em nova linha (separar da assinatura acima — ex: Delegado / Peritos / Escrivão)
-                </label>
-              </div>` : ""}
+              <div class="full" style="background:rgba(30,58,138,0.06); padding:6px 8px; border-radius:6px; border:1px solid var(--border); display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;">
+                <label style="margin:0; font-weight:700; color:var(--primary); font-size:11px;">📍 Linha na página (1 assinatura = centralizada; 2 = lado a lado):</label>
+                <select style="width:auto; min-width:175px; padding:4px 6px; font-size:11.5px; font-weight:600;" onchange="atualizarLinhaAssinante(${idx}, this.value)">
+                  <option value="" ${!sig.linha ? "selected" : ""}>Automático (até 2/linha)</option>
+                  <option value="1" ${Number(sig.linha) === 1 ? "selected" : ""}>Linha 1</option>
+                  <option value="2" ${Number(sig.linha) === 2 ? "selected" : ""}>Linha 2</option>
+                  <option value="3" ${Number(sig.linha) === 3 ? "selected" : ""}>Linha 3</option>
+                  <option value="4" ${Number(sig.linha) === 4 ? "selected" : ""}>Linha 4</option>
+                  <option value="5" ${Number(sig.linha) === 5 ? "selected" : ""}>Linha 5</option>
+                  <option value="6" ${Number(sig.linha) === 6 ? "selected" : ""}>Linha 6</option>
+                </select>
+              </div>
               <div class="full">
                 <label>Texto acima da assinatura (opcional):</label>
                 <input type="text" value="${esc(sig.textoTopo || '')}" placeholder="Ex: Respeitosamente, / Pela Autoridade Policial," oninput="atualizarCampoAssinante(${idx}, 'textoTopo', this.value)">
@@ -2563,6 +2594,18 @@
       const tmp = lista[idx];
       lista[idx] = lista[alvo];
       lista[alvo] = tmp;
+      renderSignatarios();
+      atualizarPreview();
+    }
+
+    function atualizarLinhaAssinante(idx, val) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig) return;
+      const num = parseInt(val, 10);
+      sig.linha = (num >= 1 && num <= 6) ? num : 0;
+      sig.quebraLinha = false;
+      salvarEstado();
       renderSignatarios();
       atualizarPreview();
     }
@@ -3342,15 +3385,47 @@
             `</div>`;
         } else {
           const linhasSig = [];
-          let linhaAtual = [];
-          validosSig.forEach((s) => {
-            if (linhaAtual.length >= 2 || (s.quebraLinha && linhaAtual.length > 0)) {
-              linhasSig.push(linhaAtual);
-              linhaAtual = [];
+          const temLinhaExplicita = validosSig.some(s => Number(s.linha) > 0);
+          if (temLinhaExplicita) {
+            const porLinha = new Map();
+            const semLinha = [];
+            validosSig.forEach((s) => {
+              const lnNum = parseInt(s.linha, 10);
+              if (lnNum > 0) {
+                if (!porLinha.has(lnNum)) porLinha.set(lnNum, []);
+                porLinha.get(lnNum).push(s);
+              } else {
+                semLinha.push(s);
+              }
+            });
+            Array.from(porLinha.keys()).sort((a, b) => a - b).forEach((lnNum) => {
+              const grupo = porLinha.get(lnNum);
+              for (let i = 0; i < grupo.length; i += 2) {
+                linhasSig.push(grupo.slice(i, i + 2));
+              }
+            });
+            if (semLinha.length) {
+              let linhaAtual = [];
+              semLinha.forEach((s) => {
+                if (linhaAtual.length >= 2 || (s.quebraLinha && linhaAtual.length > 0)) {
+                  linhasSig.push(linhaAtual);
+                  linhaAtual = [];
+                }
+                linhaAtual.push(s);
+              });
+              if (linhaAtual.length) linhasSig.push(linhaAtual);
             }
-            linhaAtual.push(s);
-          });
-          if (linhaAtual.length) linhasSig.push(linhaAtual);
+          } else {
+            let linhaAtual = [];
+            validosSig.forEach((s) => {
+              if (linhaAtual.length >= 2 || (s.quebraLinha && linhaAtual.length > 0)) {
+                linhasSig.push(linhaAtual);
+                linhaAtual = [];
+              }
+              linhaAtual.push(s);
+            });
+            if (linhaAtual.length) linhasSig.push(linhaAtual);
+          }
           assinaturasHtml = `<div class="doc-assinaturas-group">` +
             linhasSig.map(ln => `<div class="doc-assinaturas-row ${ln.length === 1 ? "cols-1" : "cols-2"}">${ln.map(renderSig).join("")}</div>`).join("") +
             `</div>`;
@@ -5022,7 +5097,7 @@
       if (!nome) return "";
       const pols = (appState && appState.pessoas && appState.pessoas.policiais) || [];
       const found = pols.find(p => (p.nome || "").trim().toLowerCase() === nome.trim().toLowerCase());
-      return found ? { img: found.assinaturaImg || "", alt: found.assinaturaAltura || 72, mat: found.det2 || "", cargo: found.det1 || "" } : null;
+      return found ? { id: found.id || "", img: found.assinaturaImg || "", alt: found.assinaturaAltura || 72, mat: found.det2 || "", cargo: found.det1 || "" } : null;
     }
 
     function aplicarAutoConstatacaoArma(atualizarAssinantes, overrides) {
@@ -5036,11 +5111,13 @@
       const cidade = ((appState.unidade && appState.unidade.cidade) || "São José do Norte").trim();
       const ocorrencia = (document.getElementById("doc-ocorrencia").value || "xxxx/2026").trim();
 
-      const pols = (appState.pessoas && appState.pessoas.policiais) || [];
+      const pols = (appState && appState.pessoas && appState.pessoas.policiais) || [];
       const delCad = pols.find(p => /delegad/i.test(p.det1 || ""));
       const escCad = pols.find(p => /escriv|inspetor|comiss/i.test(p.det1 || "") && !/delegad/i.test(p.det1 || ""));
       const nomeDelegado = (ov.delegado || (delCad && delCad.nome) || "________________________").trim();
       const nomeEscrivao = (ov.escrivao || (escCad && escCad.nome) || "________________________").trim();
+      const infoEscCad = buscarAssinaturaSalvaPorNome(nomeEscrivao.replace(/_+/g, "").trim());
+      const cargoAgente = ((infoEscCad && infoEscCad.cargo) || (!ov.escrivao && escCad && escCad.det1) || "Escrivão(ã) de Polícia").trim();
 
       const perito1 = (document.getElementById("arma-perito1").value || "________________________").trim();
       const perito2 = (document.getElementById("arma-perito2").value || "________________________").trim();
@@ -5050,14 +5127,14 @@
       const q3 = (document.getElementById("arma-q3").value || "Sim, apresenta condições de produzir disparos.").trim();
       const q4 = (document.getElementById("arma-q4").value || "Nada mais digno de registro foi observado pelos peritos além do já consignado.").trim();
 
-      const p1 = `Aos ${dia} dias do mês de ${mes} do ano de ${anoExtensoSimples(ano)} (${ano}), nesta cidade de ${cidade}/RS, no prédio onde funciona a Delegacia de Polícia, no Cartório desta repartição policial, presente o(a) Delegado(a) de Polícia ${nomeDelegado}, comigo, Escrivão(ã) de Polícia ${nomeEscrivao}, compareceram os peritos nomeados ${perito1} e ${perito2}, os quais, nos termos do art. 159, § 1º, do Código de Processo Penal, prestaram o compromisso legal de bem e fielmente desempenharem o encargo, sem dolo nem malícia.`;
+      const p1 = `Aos ${dia} dias do mês de ${mes} do ano de ${anoExtensoSimples(ano)} (${ano}), nesta cidade de ${cidade}/RS, no prédio onde funciona a Delegacia de Polícia, no Cartório desta repartição policial, presente o(a) Delegado(a) de Polícia ${nomeDelegado}, comigo, ${cargoAgente} ${nomeEscrivao}, compareceram os peritos nomeados ${perito1} e ${perito2}, os quais, nos termos do art. 159, § 1º, do Código de Processo Penal, prestaram o compromisso legal de bem e fielmente desempenharem o encargo, sem dolo nem malícia.`;
       const p2 = `Ato contínuo, passou-se à realização do EXAME DE FUNCIONAMENTO E POTENCIALIDADE, tendo por objeto ${objeto}, conforme descrito em Auto de Apreensão atinente à ocorrência nº ${ocorrencia}.`;
       const p3 = `Submetido o material aos exames de praxe, os peritos passaram a responder aos **QUESITOS** formulados pela Autoridade Policial:\n` +
         `1. QUAL A ARMA APRESENTADA PARA EXAME? ${q1}\n` +
         `2. QUAIS SUAS ATUAIS CONDIÇÕES DE FUNCIONAMENTO? ${q2}\n` +
         `3. A ARMA APRESENTA CONDIÇÕES DE PRODUZIR DISPAROS? ${q3}\n` +
         `4. OUTROS DADOS JULGADOS ÚTEIS: ${q4}`;
-      const p4 = `E, para constar, lavrou-se o presente auto, que lido e achado conforme, vai devidamente assinado pela Autoridade Policial, pelos peritos e por mim, Escrivão(ã) de Polícia.`;
+      const p4 = `E, para constar, lavrou-se o presente auto, que lido e achado conforme, vai devidamente assinado pela Autoridade Policial, pelos peritos e por mim, ${cargoAgente}.`;
 
       appState.docAtual.blocos = [
         { id: "b_arma_1_" + Date.now(), tipo: "texto", titulo: "", conteudo: p1, origemModelo: true },
@@ -5067,26 +5144,28 @@
       ];
 
       if (atualizarAssinantes) {
-        const mkSig = (nome, cargoPadrao) => {
+        const mkSig = (nome, cargoPadrao, usarCargoCad) => {
           const nm = (nome || "").replace(/_+/g, "").trim();
           const info = buscarAssinaturaSalvaPorNome(nm);
           return {
             id: "sig_" + Date.now() + "_" + Math.floor(Math.random()*9999),
-            policialId: "",
+            policialId: (info && info.id) ? ("policiais:" + info.id) : "",
             textoTopo: "",
             nome: nm || cargoPadrao,
-            cargo: cargoPadrao,
+            cargo: (usarCargoCad && info && info.cargo) ? info.cargo : cargoPadrao,
             matricula: (info && info.mat) ? info.mat : "",
             assinaturaImg: (info && info.img) ? info.img : "",
             assinaturaAltura: (info && info.alt) ? info.alt : 72
           };
         };
-        const sDel = mkSig(nomeDelegado, "Autoridade Policial — Delegado(a) de Polícia");
-        const sPer1 = mkSig(perito1, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
-        sPer1.quebraLinha = true;
-        const sPer2 = mkSig(perito2, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
-        const sEsc = mkSig(nomeEscrivao, "Escrivão(ã) de Polícia");
-        sEsc.quebraLinha = true;
+        const sDel = mkSig(nomeDelegado, "Autoridade Policial — Delegado(a) de Polícia", false);
+        sDel.linha = 1;
+        const sPer1 = mkSig(perito1, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)", false);
+        sPer1.linha = 2;
+        const sPer2 = mkSig(perito2, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)", false);
+        sPer2.linha = 2;
+        const sEsc = mkSig(nomeEscrivao, cargoAgente, true);
+        sEsc.linha = 3;
         const novaLista = [sDel, sPer1, sPer2, sEsc];
         appState.docAtual.assinantes = novaLista;
         appState.docAtual.exibirAssinaturas = true;

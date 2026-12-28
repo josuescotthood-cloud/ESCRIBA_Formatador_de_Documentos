@@ -1,8 +1,8 @@
-const CACHE_NAME = "escriba-formatador-v1.4.7";
+const CACHE_NAME = "escriba-formatador-v1.5.0";
 const ASSETS = [
   "./",
   "./index.html",
-  "./formatador_documentos_v1_4_5.html",
+  "./formatador_documentos_v1_5_0.html",
   "./manifest.json",
   "./icon-192.png",
   "./icon-512.png"
