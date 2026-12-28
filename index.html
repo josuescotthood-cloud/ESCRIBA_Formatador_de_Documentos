@@ -115,8 +115,8 @@
       border-radius: 10px;
       overflow: hidden;
       position: sticky;
-      top: 84px;
-      max-height: calc(100vh - 100px);
+      top: 120px;
+      max-height: calc(100vh - 134px);
       display: flex;
       flex-direction: column;
     }
@@ -127,6 +127,10 @@
       padding: 5px 5px 0 5px;
       background: #e2e8f0;
       border-bottom: 3px solid #1e3a8a;
+      position: sticky;
+      top: 0;
+      z-index: 25;
+      flex-shrink: 0;
     }
     body.dark-mode .phases-bar {
       background: #0b1324;
@@ -652,8 +656,16 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 20px 14px;
-      margin-top: 34px;
+      margin-top: 0;
       align-items: end;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .doc-assinaturas-group {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      margin-top: 34px;
       page-break-inside: avoid;
       break-inside: avoid;
     }
@@ -663,10 +675,7 @@
     }
     .doc-assinaturas-row.cols-2 {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-    .doc-assinaturas-row.cols-3 {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px 10px;
+      gap: 18px 22px;
     }
     .doc-assinaturas-row.coluna {
       grid-template-columns: minmax(240px, 380px);
@@ -1178,15 +1187,15 @@
               <div>
                 <label>Modalidade de Assinatura:</label>
                 <select id="doc-tipo-ass" onchange="atualizarPreview()">
+                  <option value="fisica">Assinatura Física / Escaneada (Linha)</option>
                   <option value="govbr">Assinatura Digital gov.br</option>
-                  <option value="fisica">Assinatura Física (Linha)</option>
                   <option value="govbr_e_fisica">Selo gov.br + Linha Física</option>
                 </select>
               </div>
               <div>
                 <label>Disposição na Página:</label>
                 <select id="doc-disp-ass" onchange="atualizarPreview()">
-                  <option value="lado_a_lado">Lado a Lado (Padrão)</option>
+                  <option value="lado_a_lado">Lado a Lado (Máx. 2 por linha)</option>
                   <option value="coluna">Em Coluna (Centralizado)</option>
                   <option value="direita">Alinhado à Direita</option>
                 </select>
@@ -1467,7 +1476,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.5</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.7</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -1680,7 +1689,7 @@
           tituloCustom: "",
           exibirAssinaturas: true,
           assinantes: [],
-          tipoAssinatura: "govbr",
+          tipoAssinatura: "fisica",
           camposCustom: [],
           blocos: [
             { id: "b1", tipo: "texto", titulo: "", conteudo: "" }
@@ -1918,6 +1927,19 @@
 
     function onTipoDocChange() {
       const tipo = document.getElementById("doc-tipo").value;
+      const titCustomEl = document.getElementById("doc-titulo-custom");
+      if (titCustomEl) titCustomEl.value = "";
+      if (appState && appState.docAtual) {
+        appState.docAtual.tituloCustom = "";
+        const blocosAt = appState.docAtual.blocos || [];
+        const todosModeloOuVazio = blocosAt.length > 0 && blocosAt.every(b =>
+          b.tipo === "texto" && (b.origemModelo === true || (!(b.titulo || "").trim() && !(b.conteudo || "").trim()))
+        );
+        if (todosModeloOuVazio) {
+          appState.docAtual.blocos = [{ id: "b_" + Date.now(), tipo: "texto", titulo: "", conteudo: "" }];
+          renderBlocos();
+        }
+      }
       document.getElementById("wrap-cautelar-subtipo").style.display = tipo === "cautelar" ? "block" : "none";
       const wrapArma = document.getElementById("wrap-arma-constatacao");
       if (wrapArma) {
@@ -2027,7 +2049,8 @@
         id: "b_" + Date.now() + "_" + idx,
         tipo: "texto",
         titulo: it.titulo,
-        conteudo: it.conteudo
+        conteudo: it.conteudo,
+        origemModelo: true
       }));
       renderBlocos();
       atualizarPreview();
@@ -2424,8 +2447,8 @@
               <strong>✍️ Assinante ${idx + 1}</strong>
               <div class="block-actions">
                 <button type="button" class="btn btn-verde btn-sm" title="Salvar/Atualizar no cadastro permanente de policiais" onclick="salvarAssinanteNoCadastro(${idx})">💾 Salvar</button>
-                <button type="button" class="btn btn-cinza btn-sm" title="Mover para esquerda/acima" onclick="moverAssinanteDoc(${idx}, -1)">⬅️</button>
-                <button type="button" class="btn btn-cinza btn-sm" title="Mover para direita/abaixo" onclick="moverAssinanteDoc(${idx}, 1)">➡️</button>
+                <button type="button" class="btn btn-cinza btn-sm" title="Mover assinante para cima" onclick="moverAssinanteDoc(${idx}, -1)" ${idx === 0 ? "disabled style=\"opacity:0.45;cursor:default;\"" : ""}>⬆️ Subir</button>
+                <button type="button" class="btn btn-cinza btn-sm" title="Mover assinante para baixo" onclick="moverAssinanteDoc(${idx}, 1)" ${idx === lista.length - 1 ? "disabled style=\"opacity:0.45;cursor:default;\"" : ""}>⬇️ Descer</button>
                 <button type="button" class="btn btn-vermelho btn-sm" title="Excluir este assinante do documento" onclick="removerAssinanteDoc(${idx})">🗑️ Excluir</button>
               </div>
             </div>
@@ -2434,6 +2457,13 @@
                 <label>Selecionar Policial / Agente Cadastrado:</label>
                 <select onchange="selecionarPolicialParaAssinante(${idx}, this.value)">${opts}</select>
               </div>
+              ${idx > 0 ? `
+              <div class="full" style="background:rgba(30,58,138,0.06); padding:5px 8px; border-radius:6px; border:1px solid var(--border);">
+                <label style="margin:0; display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:700; color:var(--primary);">
+                  <input type="checkbox" style="width:auto;" ${sig.quebraLinha ? "checked" : ""} onchange="atualizarCampoAssinante(${idx}, 'quebraLinha', this.checked); renderSignatarios();">
+                  ↵ Iniciar em nova linha (separar da assinatura acima — ex: Delegado / Peritos / Escrivão)
+                </label>
+              </div>` : ""}
               <div class="full">
                 <label>Texto acima da assinatura (opcional):</label>
                 <input type="text" value="${esc(sig.textoTopo || '')}" placeholder="Ex: Respeitosamente, / Pela Autoridade Policial," oninput="atualizarCampoAssinante(${idx}, 'textoTopo', this.value)">
@@ -3303,13 +3333,29 @@
             ${matTxt}
           </div>`;
       };
-      const nSig = validosSig.length;
-      const dispCls = d.disposicaoAssinatura === "coluna"
-        ? "coluna"
-        : (d.disposicaoAssinatura === "direita" ? "direita" : (nSig === 1 ? "cols-1" : (nSig === 2 ? "cols-2" : "cols-3")));
-      const assinaturasHtml = (d.exibirAssinaturas !== false && validosSig.length)
-        ? `<div class="doc-assinaturas-row ${dispCls}">${validosSig.map(renderSig).join("")}</div>`
-        : "";
+      let assinaturasHtml = "";
+      if (d.exibirAssinaturas !== false && validosSig.length) {
+        if (d.disposicaoAssinatura === "coluna" || d.disposicaoAssinatura === "direita") {
+          const cls = d.disposicaoAssinatura;
+          assinaturasHtml = `<div class="doc-assinaturas-group">` +
+            validosSig.map(s => `<div class="doc-assinaturas-row ${cls}">${renderSig(s)}</div>`).join("") +
+            `</div>`;
+        } else {
+          const linhasSig = [];
+          let linhaAtual = [];
+          validosSig.forEach((s) => {
+            if (linhaAtual.length >= 2 || (s.quebraLinha && linhaAtual.length > 0)) {
+              linhasSig.push(linhaAtual);
+              linhaAtual = [];
+            }
+            linhaAtual.push(s);
+          });
+          if (linhaAtual.length) linhasSig.push(linhaAtual);
+          assinaturasHtml = `<div class="doc-assinaturas-group">` +
+            linhasSig.map(ln => `<div class="doc-assinaturas-row ${ln.length === 1 ? "cols-1" : "cols-2"}">${ln.map(renderSig).join("")}</div>`).join("") +
+            `</div>`;
+        }
+      }
       const temBlocoSigNoCorpo = (d.blocos || []).some(b => b.tipo === "assinaturas");
 
       const blocosHtmlFinal = (d.blocos || []).map(b => {
@@ -3756,8 +3802,14 @@
             const semMat = !String(p.det2 || "").trim();
             if (semMat && (nl === "escrivão(ã) de polícia" || nl === "delegado(a) de polícia titular")) return;
             if (excluidos.has(nl)) return;
-            if (!nomesLocais.has(nl)) {
+            const idxLocal = locais.findIndex(x => (x.nome || "").trim().toLowerCase() === nl);
+            if (idxLocal === -1) {
               locais.push(p);
+              mudou = true;
+            } else if (p.assinaturaImg && !locais[idxLocal].assinaturaImg) {
+              locais[idxLocal].assinaturaImg = p.assinaturaImg;
+              locais[idxLocal].assinaturaAltura = p.assinaturaAltura || locais[idxLocal].assinaturaAltura || 72;
+              locais[idxLocal].assinaturaRemoverFundo = p.assinaturaRemoverFundo !== false;
               mudou = true;
             }
           });
@@ -4776,12 +4828,31 @@
       toast("Novo documento iniciado.");
     }
 
+    function sincronizarAssinaturasDocParaCadastro() {
+      const pols = (appState.pessoas && appState.pessoas.policiais) || [];
+      const sigs = (appState.docAtual && appState.docAtual.assinantes) || [];
+      sigs.forEach(s => {
+        if (!s || !s.assinaturaImg || !(s.nome || "").trim()) return;
+        const nm = s.nome.trim().toLowerCase();
+        const item = pols.find(p => (s.policialId && (p.id === s.policialId || ("policiais:" + p.id) === s.policialId)) || (p.nome || "").trim().toLowerCase() === nm);
+        if (item) {
+          item.assinaturaImg = s.assinaturaImg;
+          item.assinaturaAltura = s.assinaturaAltura || item.assinaturaAltura || 72;
+          item.assinaturaRemoverFundo = s.assinaturaRemoverFundo !== false;
+        }
+      });
+    }
+
     function exportarBackupJson() {
+      sincronizarAssinaturasDocParaCadastro();
+      salvarEstado();
       const blob = new Blob([JSON.stringify(appState, null, 2)], { type: "application/json" });
       const a = document.createElement("a");
       a.href = URL.createObjectURL(blob);
       a.download = `ESCRIBA_Formatador_Backup_${new Date().toISOString().slice(0,10)}.json`;
       a.click();
+      const qtdAss = (appState.pessoas && appState.pessoas.policiais || []).filter(p => p && p.assinaturaImg).length;
+      toast(`Backup JSON gerado (${qtdAss} assinatura(s) digitalizada(s) incluída(s))!`);
     }
 
     function importarBackupJson(input) {
@@ -4791,13 +4862,76 @@
       reader.onload = (ev) => {
         try {
           const obj = JSON.parse(ev.target.result);
-          appState = { ...estadoPadrao(), ...obj };
+          const def = estadoPadrao();
+          if (obj && !obj.docAtual && Array.isArray(obj.policiais)) {
+            if (obj.unidade && typeof obj.unidade === "object") {
+              appState.unidade = { ...appState.unidade, ...obj.unidade };
+            }
+            const locais = appState.pessoas.policiais || [];
+            const mapa = new Map();
+            locais.forEach(p => { if (p && p.nome) mapa.set(p.nome.trim().toLowerCase(), p); });
+            obj.policiais.forEach((p, idx) => {
+              if (!p || !String(p.nome || "").trim()) return;
+              const k = String(p.nome).trim().toLowerCase();
+              const ex = mapa.get(k);
+              if (ex) {
+                if (p.det1) ex.det1 = p.det1;
+                if (p.det2) ex.det2 = p.det2;
+                if (p.det3) ex.det3 = p.det3;
+                if (p.assinaturaImg) {
+                  ex.assinaturaImg = p.assinaturaImg;
+                  ex.assinaturaAltura = p.assinaturaAltura || 72;
+                  ex.assinaturaRemoverFundo = p.assinaturaRemoverFundo !== false;
+                }
+              } else {
+                const novo = {
+                  id: p.id || ("p_" + Date.now() + "_" + idx),
+                  nome: String(p.nome).trim(),
+                  det1: p.det1 || "",
+                  det2: p.det2 || "",
+                  det3: p.det3 || "",
+                  ...(p.assinaturaImg ? {
+                    assinaturaImg: p.assinaturaImg,
+                    assinaturaAltura: p.assinaturaAltura || 72,
+                    assinaturaRemoverFundo: p.assinaturaRemoverFundo !== false
+                  } : {})
+                };
+                locais.push(novo);
+                mapa.set(k, novo);
+              }
+            });
+            appState.pessoas.policiais = locais;
+          } else {
+            const pessoasMescladas = { ...def.pessoas, ...(obj.pessoas || {}) };
+            appState = {
+              ...def,
+              ...obj,
+              unidade: { ...def.unidade, ...(obj.unidade || {}) },
+              marcaDagua: { ...def.marcaDagua, ...(obj.marcaDagua || {}) },
+              pessoas: pessoasMescladas,
+              srvPortas: { ...def.srvPortas, ...(obj.srvPortas || {}) },
+              docAtual: { ...def.docAtual, ...(obj.docAtual || {}) }
+            };
+          }
+          // Preencher assinatura nos signatarios do documento atual caso venham do cadastro
+          const pols = (appState.pessoas && appState.pessoas.policiais) || [];
+          ((appState.docAtual && appState.docAtual.assinantes) || []).forEach(s => {
+            if (!s || s.assinaturaImg || !(s.nome || "").trim()) return;
+            const found = pols.find(p => (p.nome || "").trim().toLowerCase() === s.nome.trim().toLowerCase());
+            if (found && found.assinaturaImg) {
+              s.assinaturaImg = found.assinaturaImg;
+              s.assinaturaAltura = found.assinaturaAltura || 72;
+              s.assinaturaRemoverFundo = found.assinaturaRemoverFundo !== false;
+            }
+          });
           salvarEstado();
           aplicarEstadoNosCampos();
-          toast("Backup restaurado com sucesso!");
+          const qtdAss = pols.filter(p => p && p.assinaturaImg).length;
+          toast(`Backup restaurado! (${qtdAss} assinatura(s) digitalizada(s) no cadastro)`);
         } catch (e) { alert("Arquivo JSON inválido."); }
+        input.value = "";
       };
-      reader.readAsDataURL ? reader.readAsText(file) : null;
+      reader.readAsText(file);
     }
 
     function aplicarEstadoNosCampos() {
@@ -4848,7 +4982,7 @@
       const destValInit = (ehTipoSemDestinatario(d.tipo) && (d.destinatario || "").trim() === DESTINATARIO_PADRAO_LEGADO) ? "" : (d.destinatario || "");
       document.getElementById("doc-destinatario").value = destValInit;
       atualizarAvisoDestinatario(d.tipo || "oficio");
-      document.getElementById("doc-tipo-ass").value = d.tipoAssinatura || "govbr";
+      document.getElementById("doc-tipo-ass").value = d.tipoAssinatura || "fisica";
       const chkAutoV = document.getElementById("doc-auto-vincular");
       if (chkAutoV) chkAutoV.checked = d.autoVincular !== false;
       atualizarStatusIntegracaoUI();
@@ -4926,10 +5060,10 @@
       const p4 = `E, para constar, lavrou-se o presente auto, que lido e achado conforme, vai devidamente assinado pela Autoridade Policial, pelos peritos e por mim, Escrivão(ã) de Polícia.`;
 
       appState.docAtual.blocos = [
-        { id: "b_arma_1_" + Date.now(), tipo: "texto", titulo: "", conteudo: p1 },
-        { id: "b_arma_2_" + Date.now(), tipo: "texto", titulo: "", conteudo: p2 },
-        { id: "b_arma_3_" + Date.now(), tipo: "texto", titulo: "", conteudo: p3 },
-        { id: "b_arma_4_" + Date.now(), tipo: "texto", titulo: "", conteudo: p4 }
+        { id: "b_arma_1_" + Date.now(), tipo: "texto", titulo: "", conteudo: p1, origemModelo: true },
+        { id: "b_arma_2_" + Date.now(), tipo: "texto", titulo: "", conteudo: p2, origemModelo: true },
+        { id: "b_arma_3_" + Date.now(), tipo: "texto", titulo: "", conteudo: p3, origemModelo: true },
+        { id: "b_arma_4_" + Date.now(), tipo: "texto", titulo: "", conteudo: p4, origemModelo: true }
       ];
 
       if (atualizarAssinantes) {
@@ -4947,11 +5081,13 @@
             assinaturaAltura: (info && info.alt) ? info.alt : 72
           };
         };
-        const novaLista = [];
-        novaLista.push(mkSig(nomeDelegado, "Autoridade Policial — Delegado(a) de Polícia"));
-        novaLista.push(mkSig(perito1, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)"));
-        novaLista.push(mkSig(perito2, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)"));
-        novaLista.push(mkSig(nomeEscrivao, "Escrivão(ã) de Polícia"));
+        const sDel = mkSig(nomeDelegado, "Autoridade Policial — Delegado(a) de Polícia");
+        const sPer1 = mkSig(perito1, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
+        sPer1.quebraLinha = true;
+        const sPer2 = mkSig(perito2, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
+        const sEsc = mkSig(nomeEscrivao, "Escrivão(ã) de Polícia");
+        sEsc.quebraLinha = true;
+        const novaLista = [sDel, sPer1, sPer2, sEsc];
         appState.docAtual.assinantes = novaLista;
         appState.docAtual.exibirAssinaturas = true;
         const chkAss = document.getElementById("doc-exibir-ass");
@@ -4991,11 +5127,29 @@
       } catch (e) {}
     }
 
+    function ajustarStickySidebar() {
+      const hdr = document.querySelector(".aop-header");
+      const sb = document.querySelector(".sidebar");
+      if (!hdr || !sb) return;
+      if (window.innerWidth <= 820) {
+        sb.style.position = "static";
+        sb.style.top = "";
+        sb.style.maxHeight = "";
+        return;
+      }
+      const h = hdr.offsetHeight || 114;
+      sb.style.position = "sticky";
+      sb.style.top = (h + 6) + "px";
+      sb.style.maxHeight = "calc(100vh - " + (h + 18) + "px)";
+    }
+    window.addEventListener("resize", ajustarStickySidebar);
+
     // INIT
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     }
     aplicarEstadoNosCampos();
+    ajustarStickySidebar();
     if (!appState.marcaDagua.imgProcessada) {
       reprocessarMarcaDagua();
     }

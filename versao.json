@@ -1,14 +1,14 @@
 {
-  "versao": "1.4.5",
+  "versao": "1.4.7",
   "html": "formatador_documentos_v1_4_5.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_4_5.html",
+    "formatador_documentos_v1_4_7.html",
     "manifest.json",
     "sw.js",
-    "versao.json",
     "icon-192.png",
-    "icon-512.png"
+    "icon-512.png",
+    "versao.json"
   ],
-  "notas": "Novo modelo Auto de Constatacao de Arma de Fogo com quesitos, peritos ad hoc e integracao direta com APF do Assistente de Ocorrencias."
+  "notas": "Assinatura fisica como padrao, max 2 por linha com mover cima/baixo e quebra de linha, abas fixas ao rolar, limpeza de titulo ao trocar tipo, e preservacao de assinaturas no Backup JSON e HUB."
 }
