@@ -709,6 +709,61 @@
       border-top: 1px solid #111827;
       margin: 44px auto 6px;
     }
+    .doc-ass-linha.com-img {
+      margin: 0 auto 6px;
+      position: relative;
+      z-index: 1;
+    }
+    .doc-ass-img-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: flex-end;
+      margin: 6px auto -10px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+    .doc-ass-img-wrap img {
+      max-width: 230px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .sig-paste-box {
+      margin-top: 6px;
+      padding: 7px 9px;
+      border: 1.5px dashed #94a3b8;
+      border-radius: 6px;
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      cursor: pointer;
+      background: var(--surface-2);
+      outline: none;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .sig-paste-box:focus {
+      border-color: #2563eb;
+      background: rgba(37, 99, 235, 0.08);
+      color: var(--text);
+    }
+    .sig-preview-box {
+      margin-top: 6px;
+      padding: 6px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: #f8fafc;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .sig-preview-thumb {
+      max-width: 100%;
+      max-height: 64px;
+      object-fit: contain;
+      margin: 0 auto;
+      display: block;
+    }
 
     .app-footer {
       text-align: center;
@@ -860,7 +915,7 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.4.2 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
+        <small>Versão 1.4.3 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
@@ -1372,7 +1427,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.2</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.3</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -2117,7 +2172,10 @@
             policialId: item.id,
             nome: item.nome || "",
             cargo: item.det1 || "",
-            matricula: item.det2 || ""
+            matricula: item.det2 || "",
+            assinaturaImg: item.assinaturaImg || "",
+            assinaturaAltura: item.assinaturaAltura || 54,
+            assinaturaRemoverFundo: item.assinaturaRemoverFundo !== false
           };
           if (ehPadrao) {
             lista[0] = novoSig;
@@ -2160,7 +2218,7 @@
       div.innerHTML = lista.map(p => `
         <div class="list-item">
           <div class="list-item-info">
-            <strong>${esc(p.nome)}</strong>
+            <strong>${esc(p.nome)}${p.assinaturaImg ? ' <span title="Possui assinatura digitalizada salva">✍️</span>' : ''}</strong>
             <span style="color:var(--muted);">${esc([p.det1, p.det2, p.det3].filter(Boolean).join(" • "))}</span>
           </div>
           <div class="list-item-actions">
@@ -2336,6 +2394,33 @@
                 <label>Matrícula / ID Funcional:</label>
                 <input type="text" value="${esc(sig.matricula)}" placeholder="Ex: 1234567" oninput="atualizarCampoAssinante(${idx}, 'matricula', this.value)">
               </div>
+              <div class="full" style="border-top:1px dashed var(--border); padding-top:7px; margin-top:4px;">
+                <label>✍️ Assinatura Digitalizada (fica em cima da linha):</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <label class="btn btn-azul btn-sm" style="margin:0; cursor:pointer;">
+                    📁 Enviar Imagem
+                    <input type="file" accept="image/*" style="display:none;" onchange="carregarAssinaturaArquivo(${idx}, this)">
+                  </label>
+                  ${sig.assinaturaImg ? `<button type="button" class="btn btn-vermelho btn-sm" onclick="removerAssinaturaImg(${idx})">🗑️ Remover Imagem</button>` : ""}
+                </div>
+                <div tabindex="0" class="sig-paste-box" onpaste="colarAssinaturaClipboard(${idx}, event)" title="Clique aqui e pressione Ctrl+V para colar um print ou imagem da assinatura">
+                  📋 Clique aqui e aperte <strong>Ctrl+V</strong> para colar print da assinatura
+                </div>
+                ${sig.assinaturaImg ? `
+                  <div class="sig-preview-box">
+                    <img src="${sig.assinaturaImg}" class="sig-preview-thumb" alt="Assinatura">
+                    <div style="display:flex; gap:8px; align-items:center; justify-content:space-between; flex-wrap:wrap; font-size:11px; color:#334155;">
+                      <label style="margin:0; display:flex; align-items:center; gap:4px; cursor:pointer; font-weight:600;">
+                        <input type="checkbox" style="width:auto;" ${sig.assinaturaRemoverFundo !== false ? "checked" : ""} onchange="alternarFundoAssinatura(${idx}, this.checked)">
+                        Remover fundo branco
+                      </label>
+                      <div style="display:flex; align-items:center; gap:5px;">
+                        <span>Tamanho (<span id="lbl-sig-alt-${idx}">${Number(sig.assinaturaAltura) || 54}px</span>):</span>
+                        <input type="range" min="28" max="110" value="${Number(sig.assinaturaAltura) || 54}" style="width:85px;" oninput="atualizarAlturaAssinatura(${idx}, this.value)">
+                      </div>
+                    </div>
+                  </div>` : ""}
+              </div>
             </div>
           </div>`;
       }).join("");
@@ -2414,6 +2499,9 @@
         sig.nome = p.nome || "";
         sig.cargo = p.det1 || "";
         sig.matricula = cat === "policiais" ? (p.det2 || "") : (p.det2 ? (cat === "advogados" ? "OAB " + p.det2 : "CPF/RG " + p.det2) : "");
+        sig.assinaturaImg = p.assinaturaImg || "";
+        sig.assinaturaAltura = p.assinaturaAltura || 54;
+        sig.assinaturaRemoverFundo = p.assinaturaRemoverFundo !== false;
       }
       renderSignatarios();
       atualizarPreview();
@@ -2431,7 +2519,10 @@
           policialId: refVal,
           nome: item.nome || "",
           cargo: item.det1 || "",
-          matricula: item.det2 ? (cat === "advogados" ? "OAB " + item.det2 : (cat === "partes" ? "CPF/RG " + item.det2 : item.det2)) : ""
+          matricula: item.det2 ? (cat === "advogados" ? "OAB " + item.det2 : (cat === "partes" ? "CPF/RG " + item.det2 : item.det2)) : "",
+          assinaturaImg: item.assinaturaImg || "",
+          assinaturaAltura: item.assinaturaAltura || 54,
+          assinaturaRemoverFundo: item.assinaturaRemoverFundo !== false
         });
       }
       const chkAss = document.getElementById("doc-exibir-ass");
@@ -2462,6 +2553,13 @@
         item.nome = sig.nome.trim();
         item.det1 = sig.cargo.trim();
         item.det2 = sig.matricula.trim();
+        if (sig.assinaturaImg) {
+          item.assinaturaImg = sig.assinaturaImg;
+          item.assinaturaAltura = sig.assinaturaAltura || 54;
+          item.assinaturaRemoverFundo = sig.assinaturaRemoverFundo !== false;
+        } else {
+          delete item.assinaturaImg;
+        }
         sig.policialId = item.id;
       } else {
         const novoId = "p_" + Date.now();
@@ -2470,7 +2568,12 @@
           nome: sig.nome.trim(),
           det1: sig.cargo.trim(),
           det2: sig.matricula.trim(),
-          det3: appState.unidade.delegacia || "PCRS"
+          det3: appState.unidade.delegacia || "PCRS",
+          ...(sig.assinaturaImg ? {
+            assinaturaImg: sig.assinaturaImg,
+            assinaturaAltura: sig.assinaturaAltura || 54,
+            assinaturaRemoverFundo: sig.assinaturaRemoverFundo !== false
+          } : {})
         };
         policiais.push(item);
         sig.policialId = novoId;
@@ -2480,6 +2583,160 @@
       renderPessoas();
       renderSignatarios();
       toast(`"${item.nome}" salvo permanentemente no cadastro de policiais!`);
+    }
+
+    function processarImagemAssinatura(srcDataUrl, removerFundo, cb) {
+      const img = new Image();
+      img.onload = () => {
+        try {
+          const maxW = 520, maxH = 240;
+          let w = img.width || 300, h = img.height || 120;
+          const sc = Math.min(1, maxW / w, maxH / h);
+          w = Math.max(1, Math.round(w * sc));
+          h = Math.max(1, Math.round(h * sc));
+          const cv = document.createElement("canvas");
+          cv.width = w;
+          cv.height = h;
+          const ctx = cv.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          const imgData = ctx.getImageData(0, 0, w, h);
+          const d = imgData.data;
+          let minX = w, minY = h, maxX = -1, maxY = -1;
+          for (let y = 0; y < h; y++) {
+            for (let x = 0; x < w; x++) {
+              const i = (y * w + x) * 4;
+              const r = d[i], g = d[i+1], b = d[i+2], a = d[i+3];
+              if (a === 0) continue;
+              const lum = 0.299 * r + 0.587 * g + 0.114 * b;
+              const sat = Math.max(r, g, b) - Math.min(r, g, b);
+              if (removerFundo) {
+                if (lum > 218 && sat < 35) {
+                  d[i+3] = 0;
+                  continue;
+                } else if (lum > 185 && sat < 28) {
+                  d[i+3] = Math.max(0, Math.round(a * (218 - lum) / 33));
+                } else if (lum < 185) {
+                  d[i] = Math.max(0, Math.round(r * 0.88));
+                  d[i+1] = Math.max(0, Math.round(g * 0.88));
+                  d[i+2] = Math.max(0, Math.round(b * 0.88));
+                }
+              }
+              if (d[i+3] > 12) {
+                if (x < minX) minX = x;
+                if (x > maxX) maxX = x;
+                if (y < minY) minY = y;
+                if (y > maxY) maxY = y;
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+          if (maxX >= minX && maxY >= minY) {
+            const pad = 2;
+            const cx = Math.max(0, minX - pad);
+            const cy = Math.max(0, minY - pad);
+            const cw = Math.min(w - cx, (maxX - minX + 1) + pad * 2);
+            const ch = Math.min(h - cy, (maxY - minY + 1) + pad * 2);
+            const cvCrop = document.createElement("canvas");
+            cvCrop.width = cw;
+            cvCrop.height = ch;
+            cvCrop.getContext("2d").drawImage(cv, cx, cy, cw, ch, 0, 0, cw, ch);
+            cb(cvCrop.toDataURL("image/png"));
+          } else {
+            cb(cv.toDataURL("image/png"));
+          }
+        } catch (e) {
+          cb(srcDataUrl);
+        }
+      };
+      img.onerror = () => cb(srcDataUrl);
+      img.src = srcDataUrl;
+    }
+
+    function aplicarImagemAssinatura(idx, rawDataUrl) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig) return;
+      sig.assinaturaImgOrig = rawDataUrl;
+      sig.assinaturaRemoverFundo = sig.assinaturaRemoverFundo !== false;
+      sig.assinaturaAltura = Number(sig.assinaturaAltura) || 54;
+      processarImagemAssinatura(rawDataUrl, sig.assinaturaRemoverFundo, (proc) => {
+        sig.assinaturaImg = proc;
+        const chkAss = document.getElementById("doc-exibir-ass");
+        if (chkAss) chkAss.checked = true;
+        appState.docAtual.exibirAssinaturas = true;
+        renderSignatarios();
+        atualizarPreview();
+        toast("Assinatura digitalizada inserida acima da linha!");
+      });
+    }
+
+    function carregarAssinaturaArquivo(idx, input) {
+      const file = input && input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        if (ev.target && ev.target.result) {
+          aplicarImagemAssinatura(idx, ev.target.result);
+        }
+      };
+      reader.readAsDataURL(file);
+      input.value = "";
+    }
+
+    function colarAssinaturaClipboard(idx, ev) {
+      const items = ev && ev.clipboardData && ev.clipboardData.items;
+      if (!items) return;
+      for (let i = 0; i < items.length; i++) {
+        if (items[i].type && items[i].type.indexOf("image") !== -1) {
+          ev.preventDefault();
+          const blob = items[i].getAsFile();
+          if (!blob) return;
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            if (e.target && e.target.result) {
+              aplicarImagemAssinatura(idx, e.target.result);
+            }
+          };
+          reader.readAsDataURL(blob);
+          return;
+        }
+      }
+      toast("Nenhuma imagem encontrada na área de transferência. Copie o print da assinatura e tente Ctrl+V.");
+    }
+
+    function alternarFundoAssinatura(idx, remover) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig) return;
+      sig.assinaturaRemoverFundo = Boolean(remover);
+      const base = sig.assinaturaImgOrig || sig.assinaturaImg;
+      if (!base) return;
+      processarImagemAssinatura(base, sig.assinaturaRemoverFundo, (proc) => {
+        sig.assinaturaImg = proc;
+        renderSignatarios();
+        atualizarPreview();
+      });
+    }
+
+    function atualizarAlturaAssinatura(idx, val) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig) return;
+      sig.assinaturaAltura = Number(val) || 54;
+      const lbl = document.getElementById("lbl-sig-alt-" + idx);
+      if (lbl) lbl.textContent = sig.assinaturaAltura + "px";
+      atualizarPreview();
+    }
+
+    function removerAssinaturaImg(idx) {
+      const lista = garantirAssinantesDoc();
+      const sig = lista[idx];
+      if (!sig) return;
+      delete sig.assinaturaImg;
+      delete sig.assinaturaImgOrig;
+      renderSignatarios();
+      atualizarPreview();
+      toast("Imagem da assinatura removida.");
     }
 
     // CAMPOS CUSTOMIZADOS
@@ -2946,10 +3203,15 @@
         const cargoTxt = s.cargo ? `<div>${esc(s.cargo)}</div>` : "";
         const matRaw = (s.matricula || "").trim();
         const matTxt = matRaw ? `<div style="font-size:9pt;">${/^(CPF|RG|OAB|Matr)/i.test(matRaw) ? esc(matRaw) : "Matr./ID Funcional: " + esc(matRaw)}</div>` : "";
+        const altPx = Number(s.assinaturaAltura) || 54;
+        const assImgHtml = s.assinaturaImg
+          ? `<div class="doc-ass-img-wrap"><img src="${s.assinaturaImg}" style="height:${altPx}px;" alt="Assinatura"></div>`
+          : "";
         if (d.tipoAssinatura === "govbr") {
           return `
             <div class="doc-assinatura">
               ${topoTxt}
+              ${s.assinaturaImg ? `${assImgHtml}<div class="doc-ass-linha com-img"></div>` : ""}
               <div class="doc-ass-govbr">
                 Assinado eletronicamente via <strong>gov.br</strong> (assinador.iti.br)<br>
                 <strong>${nomeTxt}</strong>
@@ -2963,7 +3225,8 @@
             <div class="doc-assinatura">
               ${topoTxt}
               <div class="doc-ass-govbr" style="margin-bottom:4px; padding:4px 8px; font-size:8pt;">Assinatura Digital <strong>gov.br</strong></div>
-              <div class="doc-ass-linha" style="margin-top:36px;"></div>
+              ${assImgHtml}
+              <div class="doc-ass-linha ${s.assinaturaImg ? "com-img" : ""}" style="${s.assinaturaImg ? "" : "margin-top:36px;"}"></div>
               <div><strong>${nomeTxt}</strong></div>
               ${cargoTxt}
               ${matTxt}
@@ -2972,7 +3235,8 @@
         return `
           <div class="doc-assinatura">
             ${topoTxt}
-            <div class="doc-ass-linha"></div>
+            ${assImgHtml}
+            <div class="doc-ass-linha ${s.assinaturaImg ? "com-img" : ""}"></div>
             <div><strong>${nomeTxt}</strong></div>
             ${cargoTxt}
             ${matTxt}

@@ -1,14 +1,14 @@
 {
-  "versao": "1.4.2",
-  "html": "formatador_documentos_v1_4_2.html",
+  "versao": "1.4.3",
+  "html": "formatador_documentos_v1_4_3.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_4_2.html",
+    "formatador_documentos_v1_4_3.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Edicao direta de textos e legendas na folha A4, alem de arrastar/soltar e barra rapida para mover e ajustar fotos direto na pagina."
+  "notas": "Suporte a assinatura digitalizada acima da linha do nome dos policiais (upload ou Ctrl+V, remocao automatica de fundo branco, ajuste de tamanho e salvamento no cadastro)."
 }
