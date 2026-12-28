@@ -1,14 +1,14 @@
 {
-  "versao": "1.3.9",
-  "html": "formatador_documentos_v1_3_9.html",
+  "versao": "1.4.0",
+  "html": "formatador_documentos_v1_4_0.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_3_9.html",
+    "formatador_documentos_v1_4_0.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "v1.3.9: Destinatario opcional em Certidao/Despacho/Portaria/Termos nos autos e eliminacao da duplicidade de titulo ao carregar texto-base."
+  "notas": "Arquitetura revisada em 4 fases intuitivas e remocao definitiva do placeholder Escrivao de Policia."
 }

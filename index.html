@@ -751,7 +751,7 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.3.9 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
+        <small>Versão 1.4.0 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
@@ -767,14 +767,13 @@
     <!-- PAINEL LATERAL EM 4 FASES -->
     <aside class="sidebar">
       <div class="phases-bar">
-        <button class="phase-btn active" id="pbtn-1" onclick="irFase(1)">1. Peça &amp;<br>Imagens</button>
-        <button class="phase-btn" id="pbtn-2" onclick="irFase(2)">2. Pessoas &amp;<br>Varas</button>
-        <button class="phase-btn" id="pbtn-3" onclick="irFase(3)">3. Corpo &amp;<br>Marca d'Água</button>
-        <button class="phase-btn" id="pbtn-4" onclick="irFase(4)">4. Integrar &amp;<br>Emitir</button>
+        <button class="phase-btn active" id="pbtn-1" onclick="irFase(1)">1. Identificação &amp;<br>Destino</button>
+        <button class="phase-btn" id="pbtn-2" onclick="irFase(2)">2. Corpo &amp;<br>Anexos</button>
+        <button class="phase-btn" id="pbtn-3" onclick="irFase(3)">3. Assinaturas &amp;<br>Visual</button>
+        <button class="phase-btn" id="pbtn-4" onclick="irFase(4)">4. Emitir &amp;<br>Cadastros</button>
       </div>
 
       <div class="sidebar-body">
-        <!-- FASE 1 -->
         <div class="phase-pane active" id="phase-1">
           <div class="sec-box">
             <div class="sec-title">
@@ -881,53 +880,27 @@
           </div>
 
           <div class="sec-box">
-            <div class="sec-title">
-              <span>🏛️ Cabeçalho Permanente da Delegacia</span>
-              <button type="button" class="btn btn-cinza btn-sm" onclick="enviarPerfilParaHub(true)" title="Fixa este cabeçalho, lista de policiais e varas no ESCRIBA HUB para todos os módulos">📌 Fixar Dados no HUB</button>
-            </div>
-            <div class="grid-2">
-              <div class="full"><label>Estado:</label><input type="text" id="cfg-estado" placeholder="Ex: ESTADO DO RIO GRANDE DO SUL" oninput="salvarConfigUnidade()"></div>
-              <div class="full"><label>Instituição:</label><input type="text" id="cfg-instituicao" placeholder="Ex: POLÍCIA CIVIL" oninput="salvarConfigUnidade()"></div>
-              <div class="full"><label>Região Policial e Departamento:</label><input type="text" id="cfg-regiao" placeholder="Ex: 7ª REGIÃO POLICIAL / DPI" oninput="salvarConfigUnidade()"></div>
-              <div class="full"><label>Nome da Delegacia / Unidade:</label><input type="text" id="cfg-delegacia" placeholder="Ex: DELEGACIA DE POLÍCIA DE SÃO JOSÉ DO NORTE" oninput="salvarConfigUnidade()"></div>
-              <div><label>Cidade (para data):</label><input type="text" id="cfg-cidade" oninput="salvarConfigUnidade()"></div>
-              <div><label>Telefone / E-mail:</label><input type="text" id="cfg-contato" oninput="salvarConfigUnidade()"></div>
-              <div class="full"><label>Endereço da Unidade:</label><input type="text" id="cfg-endereco" oninput="salvarConfigUnidade()"></div>
-            </div>
-          </div>
-
-          <div class="sec-box">
-            <div class="sec-title">🖼️ Imagens (Impressão vs Aplicativo)</div>
-            <div class="grid-2">
-              <div class="full">
-                <label>Imagem para Impressão (Logo/Brasão do Cabeçalho A4):</label>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <input type="file" id="inp-img-impressao" accept="image/*" style="flex:1;" onchange="carregarImagemConfig(this, 'imgImpressao')">
-                  <button type="button" class="btn btn-cinza btn-sm" onclick="restaurarImagemConfig('imgImpressao')">↺ Padrão</button>
-                </div>
-                <label style="margin-top:5px; font-weight:600;"><input type="checkbox" id="cfg-mostrar-brasao" style="width:auto;" checked onchange="salvarConfigUnidade()"> Exibir imagem no cabeçalho da folha A4</label>
-              </div>
-              <div class="full" style="border-top:1px solid var(--border); padding-top:8px;">
-                <label>Imagem para o Aplicativo (Logo no Topo / Ícone):</label>
-                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
-                  <input type="file" id="inp-img-app" accept="image/*" style="flex:1;" onchange="carregarImagemConfig(this, 'imgApp')">
-                  <button type="button" class="btn btn-cinza btn-sm" onclick="restaurarImagemConfig('imgApp')">↺ Padrão</button>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FASE 2 -->
-        <div class="phase-pane" id="phase-2">
-          <div class="sec-box">
-            <div class="sec-title">⚖️ Varas, Foros &amp; Órgãos (Memória + Web)</div>
+            <div class="sec-title">📨 Destinatário &amp; Vara / Foro</div>
             <div class="grid-2">
               <div class="full">
                 <label>Selecionar Órgão / Vara Salva (autopreenche destinatário):</label>
                 <select id="sel-vara" onchange="selecionarVara(this.value)"></select>
               </div>
-              <div class="full">
+            </div>
+            <div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
+                <label style="margin:0;">Destinatário Final no Documento (opcional — deixe vazio em Certidão/Autos):</label>
+                <button type="button" class="btn btn-cinza btn-sm" onclick="limparDestinatarioDoc()" title="Limpar destinatário (ato nos próprios autos do procedimento)">🧹 Sem Destinatário (Autos)</button>
+              </div>
+              <div id="aviso-dest-opcional" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; border-radius:6px; padding:6px 8px; font-size:11px; margin-bottom:6px;">
+                ℹ️ Este tipo de peça (<strong>Certidão / Ato nos Autos</strong>) não exige destinatário externo — o endereçamento é o próprio procedimento policial. Pode deixar o campo vazio.
+              </div>
+              <textarea id="doc-destinatario" rows="3" oninput="atualizarPreview()" placeholder="Opcional. Em Certidão, Despacho, Portaria ou Termos nos autos, deixe em branco."></textarea>
+            </div>
+            <details style="margin-top:8px; border-top:1px solid var(--border); padding-top:6px;">
+              <summary style="cursor:pointer; font-size:11.5px; font-weight:700; color:var(--primary);">➕ Cadastrar / Editar / Pesquisar Vara ou Foro na Web</summary>
+              <div class="grid-2" style="margin-top:8px;">
+                <div class="full">
                 <label>Nome da Vara / Foro / Órgão:</label>
                 <input type="text" id="vara-nome" placeholder="Ex: Vara das Garantias de Pelotas">
               </div>
@@ -950,16 +923,178 @@
                 <button type="button" class="btn btn-vermelho btn-sm" onclick="excluirVara()">🗑️</button>
               </div>
             </div>
-            <div style="margin-top:8px; border-top:1px solid var(--border); padding-top:8px;">
-              <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; margin-bottom:4px;">
-                <label style="margin:0;">Destinatário Final no Documento (opcional — deixe vazio em Certidão/Autos):</label>
-                <button type="button" class="btn btn-cinza btn-sm" onclick="limparDestinatarioDoc()" title="Limpar destinatário (ato nos próprios autos do procedimento)">🧹 Sem Destinatário (Autos)</button>
               </div>
-              <div id="aviso-dest-opcional" style="display:none; background:#eff6ff; border:1px solid #bfdbfe; color:#1e40af; border-radius:6px; padding:6px 8px; font-size:11px; margin-bottom:6px;">
-                ℹ️ Este tipo de peça (<strong>Certidão / Ato nos Autos</strong>) não exige destinatário externo — o endereçamento é o próprio procedimento policial. Pode deixar o campo vazio.
-              </div>
-              <textarea id="doc-destinatario" rows="3" oninput="atualizarPreview()" placeholder="Opcional. Em Certidão, Despacho, Portaria ou Termos nos autos, deixe em branco."></textarea>
+            </details>
+          </div>
+        </div>
+
+        <div class="phase-pane" id="phase-2">
+          <div class="sec-box">
+            <div class="sec-title">🔗 Automação, Anexos &amp; Indexação</div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-azul btn-sm" id="btn-f3-painel" onclick="abrirModalPainelImport()">📊 Puxar IP/Cautelar (:8085)</button>
+              <button type="button" class="btn btn-dourado btn-sm" id="btn-f3-fav" onclick="abrirModalFavImport()">🔐 Puxar Lacre/FAV (:${getPortasAtuais().custodia})</button>
+              <button type="button" class="btn btn-escuro btn-sm" onclick="abrirModalExtrairTexto()">📎 Anexar / Prints / Indexar</button>
             </div>
+          </div>
+
+          <div class="sec-box">
+            <div class="sec-title">
+              <span>📝 Corpo, Textos IA &amp; Imagens em Moldura</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="btn btn-verde btn-sm" onclick="abrirModalTextoIA()">🤖 Colar Texto Pronto (IA)</button>
+              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarBlocoTexto()">➕ Bloco de Texto</button>
+              <label class="btn btn-dourado btn-sm" style="margin:0; cursor:pointer;">
+                🖼️ Juntar Imagem(ns)
+                <input type="file" accept="image/*" multiple style="display:none;" onchange="adicionarBlocosImagem(this)">
+              </label>
+              <button type="button" class="btn btn-verde btn-sm" onclick="inserirBlocoAssinaturasNoCorpo(true)" title="Inserir ou localizar o bloco de assinaturas para mover com ⬆️ / ⬇️">✍️ Posicionar Assinaturas</button>
+              <button type="button" class="btn btn-cinza btn-sm" onclick="limparEspacosBlocos()" title="Ajusta espaços e substitui caracteres especiais suprimidos de ênfase">✨ Formatar / Símbolos</button>
+              <button type="button" class="btn btn-escuro btn-sm" id="btn-ditado" onclick="alternarDitado()">🎙️ Ditado</button>
+            </div>
+            <div style="margin-bottom:8px; font-size:11.5px; color:var(--muted);">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
+                <input type="checkbox" id="chk-preservar-negrito-colar" style="width:auto;" checked>
+                Preservar negritos (subtítulos/ênfase) e corrigir símbolos ao colar do Word/IA
+              </label>
+            </div>
+            <div id="lista-blocos"></div>
+          </div>
+        </div>
+
+        <div class="phase-pane" id="phase-3">
+          <div class="sec-box">
+            <div class="sec-title">
+              <span>✍️ Assinaturas (Editáveis, Excluíveis e Reposicionáveis)</span>
+              <label style="font-size:11px; font-weight:600; margin:0; display:flex; align-items:center; gap:4px;">
+                <input type="checkbox" id="doc-exibir-ass" style="width:auto;" checked onchange="atualizarPreview()"> Exibir no documento
+              </label>
+            </div>
+            <div class="grid-2" style="margin-bottom:8px;">
+              <div>
+                <label>Modalidade de Assinatura:</label>
+                <select id="doc-tipo-ass" onchange="atualizarPreview()">
+                  <option value="govbr">Assinatura Digital gov.br</option>
+                  <option value="fisica">Assinatura Física (Linha)</option>
+                  <option value="govbr_e_fisica">Selo gov.br + Linha Física</option>
+                </select>
+              </div>
+              <div>
+                <label>Disposição na Página:</label>
+                <select id="doc-disp-ass" onchange="atualizarPreview()">
+                  <option value="lado_a_lado">Lado a Lado (Padrão)</option>
+                  <option value="coluna">Em Coluna (Centralizado)</option>
+                  <option value="direita">Alinhado à Direita</option>
+                </select>
+              </div>
+            </div>
+            <div id="lista-assinantes-doc"></div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
+              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarAssinanteDoc()">➕ Adicionar Assinante (Policial / Parte)</button>
+              <button type="button" class="btn btn-dourado btn-sm" onclick="inserirBlocoAssinaturasNoCorpo()" title="Permite mover o bloco de assinaturas para cima ou para baixo entre textos e imagens na Fase 2">📍 Reposicionar no Corpo (Fase 2)</button>
+              <button type="button" class="btn btn-vermelho btn-sm" onclick="limparAssinantesDoc()">🧹 Excluir Todas</button>
+            </div>
+          </div>
+
+          <div class="sec-box">
+            <div class="sec-title">
+              <span>🧩 Campos Personalizados do Documento</span>
+              <button type="button" class="btn btn-verde btn-sm" onclick="adicionarCampoCustom()">➕ Adicionar Campo</button>
+            </div>
+            <div id="lista-campos-custom"></div>
+          </div>
+
+          <div class="sec-box">
+            <details>
+              <summary style="cursor:pointer; font-size:12.5px; font-weight:800; color:var(--primary);">🛡️ Marca d'Água (Símbolo PCRS em Cinza Transparente)</summary>
+              <div style="margin-top:8px;">
+                <div class="grid-2">
+              <div class="full">
+                <label><input type="checkbox" id="wm-ativo" style="width:auto;" checked onchange="salvarConfigMarcaDagua()"> Exibir Marca d'Água centralizada em todas as páginas</label>
+              </div>
+              <div class="full">
+                <label>Escolher Símbolo / Distintivo (pode enviar colorido):</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap;">
+                  <input type="file" accept="image/*" style="flex:1;" onchange="carregarMarcaDagua(this)">
+                  <button type="button" class="btn btn-cinza btn-sm" onclick="restaurarMarcaDagua()">↺ Padrão</button>
+                </div>
+              </div>
+              <div>
+                <label>Transparência (<span id="lbl-wm-opac">10%</span>):</label>
+                <input type="range" id="wm-opacidade" min="4" max="25" value="10" oninput="salvarConfigMarcaDagua()">
+              </div>
+              <div>
+                <label>Tamanho (<span id="lbl-wm-tam">62%</span>):</label>
+                <input type="range" id="wm-tamanho" min="35" max="85" value="62" oninput="salvarConfigMarcaDagua()">
+              </div>
+              <div class="full">
+                <label><input type="checkbox" id="wm-tracado" style="width:auto;" checked onchange="reprocessarMarcaDagua()"> Converter colorido para traçado cinza suave (preserva leitura)</label>
+              </div>
+            </div>
+              </div>
+            </details>
+          </div>
+        </div>
+
+        <div class="phase-pane" id="phase-4">
+          <div class="sec-box">
+            <div class="sec-title">
+              <span>🚀 Integração Automática com o Ecossistema ESCRIBA</span>
+              <button type="button" class="btn btn-cinza btn-sm" onclick="sincronizarPortasHub(true)">🔄 Sincronizar Portas do HUB</button>
+            </div>
+            <div style="margin-bottom:8px; padding:8px; border:1px solid var(--border); border-radius:6px; background:var(--surface-2);">
+              <label style="font-weight:700;">👮 Policial que Redigiu / Remetente (Livro de Ofícios):</label>
+              <select id="doc-redator-sel" onchange="selecionarRedatorLivro(this.value)"></select>
+              <input type="text" id="doc-redator-nome" placeholder="Nome / Cargo do policial redator (Remetente no Livro)" style="margin-top:5px;" oninput="atualizarNomeRedatorLivro(this.value)">
+              <small style="display:block; margin-top:3px; color:var(--muted);">Escolha quem redigiu o expediente para ir ao Livro de Ofícios (sem preencher o Delegado automaticamente).</small>
+            </div>
+            <div style="margin-bottom:8px;">
+              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
+                <input type="checkbox" id="doc-auto-vincular" style="width:auto;" checked onchange="atualizarPreview()">
+                Gerar nº de ofício automático e vincular ao Livro/Painel ao imprimir PDF
+              </label>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:7px;">
+              <button type="button" class="btn btn-verde" onclick="imprimirComVinculoAutomatico()">⚡ Gerar Nº Ofício, Vincular &amp; Imprimir PDF</button>
+              <button type="button" class="btn btn-azul" id="btn-f4-oficios" onclick="registrarNoLivroOficios(false)">📖 Registrar no Livro de Ofícios (:8086)</button>
+              <button type="button" class="btn btn-laranja" id="btn-f4-painel" onclick="contabilizarNoPainel(false)">📊 Contabilizar Cautelar (gera Ofício + Painel :8085)</button>
+              <button type="button" class="btn btn-escuro" id="btn-f4-relatar-ip" onclick="marcarIpRelatadoNoPainel()">⚖️ Marcar IP como Relatado / Remetido no Painel</button>
+              <button type="button" class="btn btn-dourado" id="btn-f4-capa-mba" onclick="abrirCapaOperacaoDoFormatador()">📋 Abrir Capa de Operação (MBA :8084)</button>
+            </div>
+            <div id="integ-status" style="margin-top:8px; font-size:11.5px; color:var(--muted);"></div>
+          
+            <details style="margin-top:8px; border-top:1px solid var(--border); padding-top:6px;">
+              <summary style="cursor:pointer; font-size:11.5px; font-weight:700; color:var(--muted);">⚙️ Configurar Host e Portas de Rede do HUB</summary>
+              <div style="margin-top:8px;">
+                <div class="grid-2" style="margin-bottom:8px;">
+              <div><label>Host Servidor:</label><input type="text" id="srv-host" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Portal HUB:</label><input type="number" id="srv-porta-hub" value="8080" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Livro de Ofícios:</label><input type="number" id="srv-porta-oficios" value="8086" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Painel Controle:</label><input type="number" id="srv-porta-painel" value="8085" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Custódia / FAV:</label><input type="number" id="srv-porta-custodia" value="8083" oninput="salvarHostServidores()"></div>
+              <div><label>Porta Capa Operação (MBA):</label><input type="number" id="srv-porta-capa" value="8084" oninput="salvarHostServidores()"></div>
+            </div>
+              </div>
+            </details>
+          </div>
+
+          <div class="sec-box">
+            <div class="sec-title">
+              <span>📚 Biblioteca de Documentos Gerados</span>
+              <span class="status-pill" id="lbl-qtd-biblioteca-f4">0 salvos</span>
+            </div>
+            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
+              <button type="button" class="btn btn-verde btn-sm" onclick="salvarRascunhoAtual('manual')">💾 Salvar Documento</button>
+              <button type="button" class="btn btn-escuro btn-sm" onclick="novoDocumento()">🆕 Novo</button>
+              <button type="button" class="btn btn-cinza btn-sm" onclick="exportarBackupJson()">⬇️ Backup JSON</button>
+              <label class="btn btn-cinza btn-sm" style="margin:0; cursor:pointer;">
+                ⬆️ Restaurar JSON
+                <input type="file" accept=".json" style="display:none;" onchange="importarBackupJson(this)">
+              </label>
+            </div>
+            <input type="text" id="filtro-biblioteca-f4" placeholder="🔍 Filtrar documentos gerados/salvos..." style="margin-bottom:7px;" oninput="renderBibliotecaFase4()">
+            <div id="lista-biblioteca-f4" style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:5px;"></div>
           </div>
 
           <div class="sec-box">
@@ -1028,163 +1163,46 @@
           </div>
 
           <div class="sec-box">
-            <div class="sec-title">
-              <span>🧩 Campos Personalizados do Documento</span>
-              <button type="button" class="btn btn-verde btn-sm" onclick="adicionarCampoCustom()">➕ Adicionar Campo</button>
+            <details>
+              <summary style="cursor:pointer; font-size:12.5px; font-weight:800; color:var(--primary);">🏛️ Cabeçalho Permanente da Delegacia (Configurar 1x)</summary>
+              <div style="margin-top:8px;">
+                <div style="margin-bottom:8px;"><button type="button" class="btn btn-cinza btn-sm" onclick="enviarPerfilParaHub(true)" title="Fixa este cabeçalho, lista de policiais e varas no ESCRIBA HUB para todos os módulos">📌 Fixar Dados no HUB</button></div>
+                <div class="grid-2">
+              <div class="full"><label>Estado:</label><input type="text" id="cfg-estado" placeholder="Ex: ESTADO DO RIO GRANDE DO SUL" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Instituição:</label><input type="text" id="cfg-instituicao" placeholder="Ex: POLÍCIA CIVIL" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Região Policial e Departamento:</label><input type="text" id="cfg-regiao" placeholder="Ex: 7ª REGIÃO POLICIAL / DPI" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Nome da Delegacia / Unidade:</label><input type="text" id="cfg-delegacia" placeholder="Ex: DELEGACIA DE POLÍCIA DE SÃO JOSÉ DO NORTE" oninput="salvarConfigUnidade()"></div>
+              <div><label>Cidade (para data):</label><input type="text" id="cfg-cidade" oninput="salvarConfigUnidade()"></div>
+              <div><label>Telefone / E-mail:</label><input type="text" id="cfg-contato" oninput="salvarConfigUnidade()"></div>
+              <div class="full"><label>Endereço da Unidade:</label><input type="text" id="cfg-endereco" oninput="salvarConfigUnidade()"></div>
             </div>
-            <div id="lista-campos-custom"></div>
-          </div>
-        </div>
-
-        <!-- FASE 3 -->
-        <div class="phase-pane" id="phase-3">
-          <div class="sec-box">
-            <div class="sec-title">🔗 Automação, Anexos &amp; Indexação</div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button type="button" class="btn btn-azul btn-sm" id="btn-f3-painel" onclick="abrirModalPainelImport()">📊 Puxar IP/Cautelar (:8085)</button>
-              <button type="button" class="btn btn-dourado btn-sm" id="btn-f3-fav" onclick="abrirModalFavImport()">🔐 Puxar Lacre/FAV (:${getPortasAtuais().custodia})</button>
-              <button type="button" class="btn btn-escuro btn-sm" onclick="abrirModalExtrairTexto()">📎 Anexar / Prints / Indexar</button>
-            </div>
-          </div>
-
-          <div class="sec-box">
-            <div class="sec-title">
-              <span>📝 Corpo, Textos IA &amp; Imagens em Moldura</span>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" class="btn btn-verde btn-sm" onclick="abrirModalTextoIA()">🤖 Colar Texto Pronto (IA)</button>
-              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarBlocoTexto()">➕ Bloco de Texto</button>
-              <label class="btn btn-dourado btn-sm" style="margin:0; cursor:pointer;">
-                🖼️ Juntar Imagem(ns)
-                <input type="file" accept="image/*" multiple style="display:none;" onchange="adicionarBlocosImagem(this)">
-              </label>
-              <button type="button" class="btn btn-verde btn-sm" onclick="inserirBlocoAssinaturasNoCorpo(true)" title="Inserir ou localizar o bloco de assinaturas para mover com ⬆️ / ⬇️">✍️ Posicionar Assinaturas</button>
-              <button type="button" class="btn btn-cinza btn-sm" onclick="limparEspacosBlocos()" title="Ajusta espaços e substitui caracteres especiais suprimidos de ênfase">✨ Formatar / Símbolos</button>
-              <button type="button" class="btn btn-escuro btn-sm" id="btn-ditado" onclick="alternarDitado()">🎙️ Ditado</button>
-            </div>
-            <div style="margin-bottom:8px; font-size:11.5px; color:var(--muted);">
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600; margin:0;">
-                <input type="checkbox" id="chk-preservar-negrito-colar" style="width:auto;" checked>
-                Preservar negritos (subtítulos/ênfase) e corrigir símbolos ao colar do Word/IA
-              </label>
-            </div>
-            <div id="lista-blocos"></div>
-          </div>
-
-          <div class="sec-box">
-            <div class="sec-title">🛡️ Marca d'Água (Símbolo PCRS em Cinza Transparente)</div>
-            <div class="grid-2">
-              <div class="full">
-                <label><input type="checkbox" id="wm-ativo" style="width:auto;" checked onchange="salvarConfigMarcaDagua()"> Exibir Marca d'Água centralizada em todas as páginas</label>
               </div>
+            </details>
+          </div>
+
+          <div class="sec-box">
+            <details>
+              <summary style="cursor:pointer; font-size:12.5px; font-weight:800; color:var(--primary);">🖼️ Imagens Permanentes (Brasão Impressão vs Logo App)</summary>
+              <div style="margin-top:8px;">
+                <div class="grid-2">
               <div class="full">
-                <label>Escolher Símbolo / Distintivo (pode enviar colorido):</label>
-                <div style="display:flex; gap:6px; flex-wrap:wrap;">
-                  <input type="file" accept="image/*" style="flex:1;" onchange="carregarMarcaDagua(this)">
-                  <button type="button" class="btn btn-cinza btn-sm" onclick="restaurarMarcaDagua()">↺ Padrão</button>
+                <label>Imagem para Impressão (Logo/Brasão do Cabeçalho A4):</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <input type="file" id="inp-img-impressao" accept="image/*" style="flex:1;" onchange="carregarImagemConfig(this, 'imgImpressao')">
+                  <button type="button" class="btn btn-cinza btn-sm" onclick="restaurarImagemConfig('imgImpressao')">↺ Padrão</button>
+                </div>
+                <label style="margin-top:5px; font-weight:600;"><input type="checkbox" id="cfg-mostrar-brasao" style="width:auto;" checked onchange="salvarConfigUnidade()"> Exibir imagem no cabeçalho da folha A4</label>
+              </div>
+              <div class="full" style="border-top:1px solid var(--border); padding-top:8px;">
+                <label>Imagem para o Aplicativo (Logo no Topo / Ícone):</label>
+                <div style="display:flex; gap:6px; flex-wrap:wrap; align-items:center;">
+                  <input type="file" id="inp-img-app" accept="image/*" style="flex:1;" onchange="carregarImagemConfig(this, 'imgApp')">
+                  <button type="button" class="btn btn-cinza btn-sm" onclick="restaurarImagemConfig('imgApp')">↺ Padrão</button>
                 </div>
               </div>
-              <div>
-                <label>Transparência (<span id="lbl-wm-opac">10%</span>):</label>
-                <input type="range" id="wm-opacidade" min="4" max="25" value="10" oninput="salvarConfigMarcaDagua()">
+            </div>
               </div>
-              <div>
-                <label>Tamanho (<span id="lbl-wm-tam">62%</span>):</label>
-                <input type="range" id="wm-tamanho" min="35" max="85" value="62" oninput="salvarConfigMarcaDagua()">
-              </div>
-              <div class="full">
-                <label><input type="checkbox" id="wm-tracado" style="width:auto;" checked onchange="reprocessarMarcaDagua()"> Converter colorido para traçado cinza suave (preserva leitura)</label>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- FASE 4 -->
-        <div class="phase-pane" id="phase-4">
-          <div class="sec-box">
-            <div class="sec-title">
-              <span>✍️ Assinaturas (Editáveis, Excluíveis e Reposicionáveis)</span>
-              <label style="font-size:11px; font-weight:600; margin:0; display:flex; align-items:center; gap:4px;">
-                <input type="checkbox" id="doc-exibir-ass" style="width:auto;" checked onchange="atualizarPreview()"> Exibir no documento
-              </label>
-            </div>
-            <div class="grid-2" style="margin-bottom:8px;">
-              <div>
-                <label>Modalidade de Assinatura:</label>
-                <select id="doc-tipo-ass" onchange="atualizarPreview()">
-                  <option value="govbr">Assinatura Digital gov.br</option>
-                  <option value="fisica">Assinatura Física (Linha)</option>
-                  <option value="govbr_e_fisica">Selo gov.br + Linha Física</option>
-                </select>
-              </div>
-              <div>
-                <label>Disposição na Página:</label>
-                <select id="doc-disp-ass" onchange="atualizarPreview()">
-                  <option value="lado_a_lado">Lado a Lado (Padrão)</option>
-                  <option value="coluna">Em Coluna (Centralizado)</option>
-                  <option value="direita">Alinhado à Direita</option>
-                </select>
-              </div>
-            </div>
-            <div id="lista-assinantes-doc"></div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-top:8px;">
-              <button type="button" class="btn btn-azul btn-sm" onclick="adicionarAssinanteDoc()">➕ Adicionar Assinante (Policial / Parte)</button>
-              <button type="button" class="btn btn-dourado btn-sm" onclick="inserirBlocoAssinaturasNoCorpo()" title="Permite mover o bloco de assinaturas para cima ou para baixo entre textos e imagens na Fase 3">📍 Reposicionar no Corpo (Fase 3)</button>
-              <button type="button" class="btn btn-vermelho btn-sm" onclick="limparAssinantesDoc()">🧹 Excluir Todas</button>
-            </div>
-          </div>
-
-          <div class="sec-box">
-            <div class="sec-title">
-              <span>🚀 Integração Automática com o Ecossistema ESCRIBA</span>
-              <button type="button" class="btn btn-cinza btn-sm" onclick="sincronizarPortasHub(true)">🔄 Sincronizar Portas do HUB</button>
-            </div>
-            <div class="grid-2" style="margin-bottom:8px;">
-              <div><label>Host Servidor:</label><input type="text" id="srv-host" oninput="salvarHostServidores()"></div>
-              <div><label>Porta Portal HUB:</label><input type="number" id="srv-porta-hub" value="8080" oninput="salvarHostServidores()"></div>
-              <div><label>Porta Livro de Ofícios:</label><input type="number" id="srv-porta-oficios" value="8086" oninput="salvarHostServidores()"></div>
-              <div><label>Porta Painel Controle:</label><input type="number" id="srv-porta-painel" value="8085" oninput="salvarHostServidores()"></div>
-              <div><label>Porta Custódia / FAV:</label><input type="number" id="srv-porta-custodia" value="8083" oninput="salvarHostServidores()"></div>
-              <div><label>Porta Capa Operação (MBA):</label><input type="number" id="srv-porta-capa" value="8084" oninput="salvarHostServidores()"></div>
-            </div>
-            <div style="margin-bottom:8px; padding:8px; border:1px solid var(--border); border-radius:6px; background:var(--surface-2);">
-              <label style="font-weight:700;">👮 Policial que Redigiu / Remetente (Livro de Ofícios):</label>
-              <select id="doc-redator-sel" onchange="selecionarRedatorLivro(this.value)"></select>
-              <input type="text" id="doc-redator-nome" placeholder="Nome / Cargo do policial redator (Remetente no Livro)" style="margin-top:5px;" oninput="atualizarNomeRedatorLivro(this.value)">
-              <small style="display:block; margin-top:3px; color:var(--muted);">Escolha quem redigiu o expediente para ir ao Livro de Ofícios (sem preencher o Delegado automaticamente).</small>
-            </div>
-            <div style="margin-bottom:8px;">
-              <label style="display:flex; align-items:center; gap:6px; cursor:pointer; font-weight:600;">
-                <input type="checkbox" id="doc-auto-vincular" style="width:auto;" checked onchange="atualizarPreview()">
-                Gerar nº de ofício automático e vincular ao Livro/Painel ao imprimir PDF
-              </label>
-            </div>
-            <div style="display:flex; flex-direction:column; gap:7px;">
-              <button type="button" class="btn btn-verde" onclick="imprimirComVinculoAutomatico()">⚡ Gerar Nº Ofício, Vincular &amp; Imprimir PDF</button>
-              <button type="button" class="btn btn-azul" id="btn-f4-oficios" onclick="registrarNoLivroOficios(false)">📖 Registrar no Livro de Ofícios (:8086)</button>
-              <button type="button" class="btn btn-laranja" id="btn-f4-painel" onclick="contabilizarNoPainel(false)">📊 Contabilizar Cautelar (gera Ofício + Painel :8085)</button>
-              <button type="button" class="btn btn-escuro" id="btn-f4-relatar-ip" onclick="marcarIpRelatadoNoPainel()">⚖️ Marcar IP como Relatado / Remetido no Painel</button>
-              <button type="button" class="btn btn-dourado" id="btn-f4-capa-mba" onclick="abrirCapaOperacaoDoFormatador()">📋 Abrir Capa de Operação (MBA :8084)</button>
-            </div>
-            <div id="integ-status" style="margin-top:8px; font-size:11.5px; color:var(--muted);"></div>
-          </div>
-
-          <div class="sec-box">
-            <div class="sec-title">
-              <span>📚 Biblioteca de Documentos Gerados</span>
-              <span class="status-pill" id="lbl-qtd-biblioteca-f4">0 salvos</span>
-            </div>
-            <div style="display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px;">
-              <button type="button" class="btn btn-verde btn-sm" onclick="salvarRascunhoAtual('manual')">💾 Salvar Documento</button>
-              <button type="button" class="btn btn-escuro btn-sm" onclick="novoDocumento()">🆕 Novo</button>
-              <button type="button" class="btn btn-cinza btn-sm" onclick="exportarBackupJson()">⬇️ Backup JSON</button>
-              <label class="btn btn-cinza btn-sm" style="margin:0; cursor:pointer;">
-                ⬆️ Restaurar JSON
-                <input type="file" accept=".json" style="display:none;" onchange="importarBackupJson(this)">
-              </label>
-            </div>
-            <input type="text" id="filtro-biblioteca-f4" placeholder="🔍 Filtrar documentos gerados/salvos..." style="margin-bottom:7px;" oninput="renderBibliotecaFase4()">
-            <div id="lista-biblioteca-f4" style="max-height:260px; overflow-y:auto; display:flex; flex-direction:column; gap:5px;"></div>
+            </details>
           </div>
         </div>
       </div>
@@ -1245,7 +1263,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.3.9</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.0</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -1429,15 +1447,13 @@
         srvPortas: { hub: 8080, oficios: 8086, painel: 8085, custodia: 8083, capa: 8084 },
         varas: JSON.parse(JSON.stringify(VARAS_INICIAIS)),
         pessoas: {
-          policiais: [
-            { id: "p_1", nome: "Delegado(a) de Polícia Titular", det1: "Delegado(a) de Polícia", det2: "", det3: "PCRS" },
-            { id: "p_2", nome: "Escrivão(ã) de Polícia", det1: "Escrivão(ã) de Polícia", det2: "", det3: "PCRS" }
-          ],
+          policiais: [],
           juizes: [],
           promotores: [],
           advogados: [],
           partes: []
         },
+        policiaisExcluidos: [],
         ultimoRedatorId: "",
         ultimoRedatorNome: "",
         docAtual: {
@@ -1481,13 +1497,24 @@
           const varasSalvas = Array.isArray(parsed.varas) ? parsed.varas : def.varas;
           const idsVaras = new Set(varasSalvas.map(v => v.id));
           const varasMescladas = [...varasSalvas, ...VARAS_INICIAIS.filter(v => !idsVaras.has(v.id))];
+          const pessoasMescladas = { ...def.pessoas, ...(parsed.pessoas || {}) };
+          if (Array.isArray(pessoasMescladas.policiais)) {
+            pessoasMescladas.policiais = pessoasMescladas.policiais.filter(p => {
+              if (!p || !String(p.nome || "").trim()) return false;
+              const nl = String(p.nome).trim().toLowerCase();
+              const semMat = !String(p.det2 || "").trim();
+              if (semMat && (nl === "escrivão(ã) de polícia" || nl === "delegado(a) de polícia titular")) return false;
+              return true;
+            });
+          }
           return {
             ...def,
             ...parsed,
+            policiaisExcluidos: Array.isArray(parsed.policiaisExcluidos) ? parsed.policiaisExcluidos : [],
             varas: varasMescladas,
             unidade: { ...def.unidade, ...(parsed.unidade || {}) },
             marcaDagua: { ...def.marcaDagua, ...(parsed.marcaDagua || {}) },
-            pessoas: { ...def.pessoas, ...(parsed.pessoas || {}) },
+            pessoas: pessoasMescladas,
             srvPortas: { ...def.srvPortas, ...(parsed.srvPortas || {}) },
             docAtual: { ...def.docAtual, ...(parsed.docAtual || {}) }
           };
@@ -1914,11 +1941,16 @@
       const idx = lista.findIndex(x => x.id === id);
       if (idx >= 0) lista[idx] = item; else lista.push(item);
       appState.pessoas[catPessoaAtual] = lista;
+      if (catPessoaAtual === "policiais" && Array.isArray(appState.policiaisExcluidos)) {
+        const nl = nome.toLowerCase();
+        appState.policiaisExcluidos = appState.policiaisExcluidos.filter(x => x !== nl);
+      }
       salvarEstado();
       limparFormPessoa();
       renderPessoas();
       renderSignatarios();
       renderRedatorLivro();
+      if (catPessoaAtual === "policiais") enviarPerfilParaHub(false);
       toast("Cadastro salvo!");
     }
 
@@ -1933,11 +1965,22 @@
     }
 
     function excluirPessoa(id) {
-      appState.pessoas[catPessoaAtual] = (appState.pessoas[catPessoaAtual] || []).filter(x => x.id !== id);
+      const listaAtual = appState.pessoas[catPessoaAtual] || [];
+      const alvo = listaAtual.find(x => x.id === id);
+      if (catPessoaAtual === "policiais" && alvo && alvo.nome) {
+        if (!Array.isArray(appState.policiaisExcluidos)) appState.policiaisExcluidos = [];
+        const nl = String(alvo.nome).trim().toLowerCase();
+        if (nl && !appState.policiaisExcluidos.includes(nl)) {
+          appState.policiaisExcluidos.push(nl);
+        }
+      }
+      appState.pessoas[catPessoaAtual] = listaAtual.filter(x => x.id !== id);
       salvarEstado();
       renderPessoas();
       renderSignatarios();
       renderRedatorLivro();
+      if (catPessoaAtual === "policiais") enviarPerfilParaHub(false);
+      toast("Cadastro excluído!");
     }
 
     function definirCargoSugerido(cargo) {
@@ -2227,7 +2270,7 @@
         blocos.push({ id: "sigblk_" + Date.now(), tipo: "assinaturas" });
         appState.docAtual.blocos = blocos;
       }
-      if (irParaFase3 !== true) irFase(3);
+      if (irParaFase3 !== true) irFase(2);
       renderBlocos();
       atualizarPreview();
       toast(jaTem ? "Bloco de assinaturas já está no corpo — use ⬆️ e ⬇️ para reposicionar." : "Bloco de assinaturas inserido no corpo! Use ⬆️ e ⬇️ para posicionar onde desejar.");
@@ -3084,8 +3127,14 @@
         if (Array.isArray(pf.policiais) && pf.policiais.length) {
           const locais = appState.pessoas.policiais || [];
           const nomesLocais = new Set(locais.map(x => (x.nome || "").trim().toLowerCase()));
+          const excluidos = new Set((appState.policiaisExcluidos || []).map(x => String(x || "").trim().toLowerCase()));
           pf.policiais.forEach(p => {
-            if (p && p.nome && !nomesLocais.has(p.nome.trim().toLowerCase())) {
+            if (!p || !p.nome) return;
+            const nl = p.nome.trim().toLowerCase();
+            const semMat = !String(p.det2 || "").trim();
+            if (semMat && (nl === "escrivão(ã) de polícia" || nl === "delegado(a) de polícia titular")) return;
+            if (excluidos.has(nl)) return;
+            if (!nomesLocais.has(nl)) {
               locais.push(p);
               mudou = true;
             }
