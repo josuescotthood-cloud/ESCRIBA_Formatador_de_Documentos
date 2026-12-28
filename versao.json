@@ -1,14 +1,14 @@
 {
-  "versao": "1.4.0",
-  "html": "formatador_documentos_v1_4_0.html",
+  "versao": "1.4.2",
+  "html": "formatador_documentos_v1_4_2.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_4_0.html",
+    "formatador_documentos_v1_4_2.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Arquitetura revisada em 4 fases intuitivas e remocao definitiva do placeholder Escrivao de Policia."
+  "notas": "Edicao direta de textos e legendas na folha A4, alem de arrastar/soltar e barra rapida para mover e ajustar fotos direto na pagina."
 }
