@@ -1,14 +1,14 @@
 {
-  "versao": "1.4.4",
-  "html": "formatador_documentos_v1_4_4.html",
+  "versao": "1.4.5",
+  "html": "formatador_documentos_v1_4_5.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_4_4.html",
+    "formatador_documentos_v1_4_5.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Amplia limites da assinatura digitalizada (altura ate 220px, largura ate 100% da coluna sem trava em 230px e recorte em alta resolucao antes de redimensionar)."
+  "notas": "Novo modelo Auto de Constatacao de Arma de Fogo com quesitos, peritos ad hoc e integracao direta com APF do Assistente de Ocorrencias."
 }

@@ -917,7 +917,7 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.4.4 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
+        <small>Versão 1.4.5 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
@@ -974,6 +974,7 @@
                     <option value="auto_apreensao">Auto de Exibição e Apreensão</option>
                     <option value="auto_restituicao">Auto / Termo de Restituição e Entrega</option>
                     <option value="auto_reconhecimento">Auto de Reconhecimento (Art. 226 CPP)</option>
+                    <option value="auto_constatacao_arma">Auto de Constatação de Arma de Fogo</option>
                     <option value="termo_compromisso">Termo de Compromisso / Fiel Depositário</option>
                     <option value="mandado_intimacao">Mandado / Notificação de Intimação</option>
                     <option value="livre">Documento Livre / Personalizado</option>
@@ -983,6 +984,43 @@
               <div class="full">
                 <label>Título Personalizado na Folha (opcional — edite se o padrão não for adequado):</label>
                 <input type="text" id="doc-titulo-custom" placeholder="Deixe vazio para usar o título padrão do tipo acima ou digite o título exato" oninput="atualizarPreview()">
+              </div>
+              <div class="full" id="wrap-arma-constatacao" style="display:none; background:rgba(217,119,6,0.08); border:1.5px solid #d97706; border-radius:8px; padding:10px; margin-top:4px;">
+                <div style="font-size:12px; font-weight:700; color:#b45309; margin-bottom:6px;">🔫 Auto de Constatação de Arma de Fogo (Art. 159, § 1º CPP — fora do SPJ)</div>
+                <datalist id="dl-policiais-arma"></datalist>
+                <div class="grid-2">
+                  <div>
+                    <label>Perito Nomeado 1 (Ad Hoc / Policial):</label>
+                    <input type="text" id="arma-perito1" list="dl-policiais-arma" placeholder="Nome completo do 1º perito">
+                  </div>
+                  <div>
+                    <label>Perito Nomeado 2 (Ad Hoc / Policial):</label>
+                    <input type="text" id="arma-perito2" list="dl-policiais-arma" placeholder="Nome completo do 2º perito">
+                  </div>
+                  <div class="full">
+                    <label>Objeto do Exame (Arma de Fogo / Calibre / Série):</label>
+                    <input type="text" id="arma-objeto" placeholder="Ex: 01 (um) revólver calibre .38, marca Taurus, nº de série...">
+                  </div>
+                  <div class="full">
+                    <label>1. Qual a arma apresentada para exame?</label>
+                    <input type="text" id="arma-q1" value="Revólver." placeholder="Ex: Revólver calibre .38 / Pistola 9mm">
+                  </div>
+                  <div class="full">
+                    <label>2. Quais suas atuais condições de funcionamento?</label>
+                    <input type="text" id="arma-q2" value="O armamento encontra-se em condições de funcionamento.">
+                  </div>
+                  <div class="full">
+                    <label>3. A arma apresenta condições de produzir disparos?</label>
+                    <input type="text" id="arma-q3" value="Sim, apresenta condições de produzir disparos.">
+                  </div>
+                  <div class="full">
+                    <label>4. Outros dados julgados úteis:</label>
+                    <input type="text" id="arma-q4" value="Nada mais digno de registro foi observado pelos peritos além do já consignado.">
+                  </div>
+                </div>
+                <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
+                  <button type="button" class="btn btn-dourado btn-sm" onclick="aplicarAutoConstatacaoArma(true)">⚡ Aplicar Texto, Quesitos e Peritos na Folha A4</button>
+                </div>
               </div>
               <div class="full" id="wrap-cautelar-subtipo" style="display:none;">
                 <label>Espécie de Medida Cautelar:</label>
@@ -1429,7 +1467,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.4</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.5</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -1853,7 +1891,7 @@
         "certidao", "despacho", "portaria",
         "termo_declaracoes", "termo_depoimento", "termo_interrogatorio",
         "termo_degravacao", "termo_compromisso",
-        "auto_apreensao", "auto_restituicao", "auto_reconhecimento",
+        "auto_apreensao", "auto_restituicao", "auto_reconhecimento", "auto_constatacao_arma",
         "ordem_servico", "informacao", "relatorio_investigacao"
       ]).has(tipo);
     }
@@ -1871,9 +1909,21 @@
       toast("Destinatário removido (peça nos próprios autos).");
     }
 
+    function atualizarDatalistPeritosArma() {
+      const dl = document.getElementById("dl-policiais-arma");
+      if (!dl) return;
+      const pols = (appState && appState.pessoas && appState.pessoas.policiais) || [];
+      dl.innerHTML = pols.map(p => `<option value="${esc(p.nome)}">${esc(p.det1 || "")}</option>`).join("");
+    }
+
     function onTipoDocChange() {
       const tipo = document.getElementById("doc-tipo").value;
       document.getElementById("wrap-cautelar-subtipo").style.display = tipo === "cautelar" ? "block" : "none";
+      const wrapArma = document.getElementById("wrap-arma-constatacao");
+      if (wrapArma) {
+        wrapArma.style.display = tipo === "auto_constatacao_arma" ? "block" : "none";
+        if (tipo === "auto_constatacao_arma") atualizarDatalistPeritosArma();
+      }
       atualizarAvisoDestinatario(tipo);
       const destEl = document.getElementById("doc-destinatario");
       if (destEl && ehTipoSemDestinatario(tipo) && destEl.value.trim() === DESTINATARIO_PADRAO_LEGADO) {
@@ -1885,6 +1935,10 @@
     function aplicarModeloBase(forcar) {
       if (!forcar) return;
       const tipo = document.getElementById("doc-tipo").value;
+      if (tipo === "auto_constatacao_arma") {
+        aplicarAutoConstatacaoArma(true);
+        return;
+      }
       const caut = document.getElementById("doc-cautelar-tipo").value;
       const temConteudo = (appState.docAtual.blocos || []).some(b => b.tipo === "texto" && b.conteudo.trim().length > 10);
       if (temConteudo && !confirm("Deseja substituir o texto atual pelo texto-base sugerido deste modelo?\n(As imagens já anexadas podem ser preservadas depois.)")) {
@@ -3126,6 +3180,7 @@
         auto_apreensao: "AUTO DE EXIBIÇÃO E APREENSÃO",
         auto_restituicao: "AUTO DE RESTITUIÇÃO E ENTREGA",
         auto_reconhecimento: "AUTO DE RECONHECIMENTO",
+        auto_constatacao_arma: "AUTO DE CONSTATAÇÃO DE FUNCIONAMENTO E POTENCIALIDADE DE ARMA DE FOGO",
         termo_compromisso: "TERMO DE COMPROMISSO",
         mandado_intimacao: "MANDADO DE INTIMAÇÃO",
         livre: d.assunto ? d.assunto.toUpperCase() : "EXPEDIENTE POLICIAL"
@@ -4780,6 +4835,8 @@
       const titC = document.getElementById("doc-titulo-custom");
       if (titC) titC.value = d.tituloCustom || "";
       document.getElementById("wrap-cautelar-subtipo").style.display = d.tipo === "cautelar" ? "block" : "none";
+      const wrapArmaInit = document.getElementById("wrap-arma-constatacao");
+      if (wrapArmaInit) { wrapArmaInit.style.display = d.tipo === "auto_constatacao_arma" ? "block" : "none"; if (d.tipo === "auto_constatacao_arma") atualizarDatalistPeritosArma(); }
       document.getElementById("doc-cautelar-tipo").value = d.cautelarTipo || "Busca e Apreensão";
       document.getElementById("doc-numero").value = d.numero || "";
       document.getElementById("doc-data").value = d.data || new Date().toISOString().slice(0,10);
@@ -4809,6 +4866,131 @@
       atualizarPreview();
     }
 
+
+    function numeroPorExtensoDia(n) {
+      return String(n).padStart(2, "0");
+    }
+
+    function anoExtensoSimples(ano) {
+      const m = {
+        2024: "dois mil e vinte e quatro",
+        2025: "dois mil e vinte e cinco",
+        2026: "dois mil e vinte e seis",
+        2027: "dois mil e vinte e sete",
+        2028: "dois mil e vinte e oito",
+        2029: "dois mil e vinte e nove",
+        2030: "dois mil e trinta"
+      };
+      return m[ano] || String(ano);
+    }
+
+    function buscarAssinaturaSalvaPorNome(nome) {
+      if (!nome) return "";
+      const pols = (appState && appState.pessoas && appState.pessoas.policiais) || [];
+      const found = pols.find(p => (p.nome || "").trim().toLowerCase() === nome.trim().toLowerCase());
+      return found ? { img: found.assinaturaImg || "", alt: found.assinaturaAltura || 72, mat: found.det2 || "", cargo: found.det1 || "" } : null;
+    }
+
+    function aplicarAutoConstatacaoArma(atualizarAssinantes, overrides) {
+      const ov = overrides || {};
+      const dtStr = document.getElementById("doc-data").value || new Date().toISOString().slice(0, 10);
+      const dt = new Date(dtStr + "T12:00:00");
+      const meses = ["janeiro","fevereiro","março","abril","maio","junho","julho","agosto","setembro","outubro","novembro","dezembro"];
+      const dia = isNaN(dt.getTime()) ? "xx" : numeroPorExtensoDia(dt.getDate());
+      const mes = isNaN(dt.getTime()) ? "xx" : meses[dt.getMonth()];
+      const ano = isNaN(dt.getTime()) ? 2026 : dt.getFullYear();
+      const cidade = ((appState.unidade && appState.unidade.cidade) || "São José do Norte").trim();
+      const ocorrencia = (document.getElementById("doc-ocorrencia").value || "xxxx/2026").trim();
+
+      const pols = (appState.pessoas && appState.pessoas.policiais) || [];
+      const delCad = pols.find(p => /delegad/i.test(p.det1 || ""));
+      const escCad = pols.find(p => /escriv|inspetor|comiss/i.test(p.det1 || "") && !/delegad/i.test(p.det1 || ""));
+      const nomeDelegado = (ov.delegado || (delCad && delCad.nome) || "________________________").trim();
+      const nomeEscrivao = (ov.escrivao || (escCad && escCad.nome) || "________________________").trim();
+
+      const perito1 = (document.getElementById("arma-perito1").value || "________________________").trim();
+      const perito2 = (document.getElementById("arma-perito2").value || "________________________").trim();
+      const objeto = (document.getElementById("arma-objeto").value || "01 (uma) arma de fogo").trim();
+      const q1 = (document.getElementById("arma-q1").value || "Revólver.").trim();
+      const q2 = (document.getElementById("arma-q2").value || "O armamento encontra-se em condições de funcionamento.").trim();
+      const q3 = (document.getElementById("arma-q3").value || "Sim, apresenta condições de produzir disparos.").trim();
+      const q4 = (document.getElementById("arma-q4").value || "Nada mais digno de registro foi observado pelos peritos além do já consignado.").trim();
+
+      const p1 = `Aos ${dia} dias do mês de ${mes} do ano de ${anoExtensoSimples(ano)} (${ano}), nesta cidade de ${cidade}/RS, no prédio onde funciona a Delegacia de Polícia, no Cartório desta repartição policial, presente o(a) Delegado(a) de Polícia ${nomeDelegado}, comigo, Escrivão(ã) de Polícia ${nomeEscrivao}, compareceram os peritos nomeados ${perito1} e ${perito2}, os quais, nos termos do art. 159, § 1º, do Código de Processo Penal, prestaram o compromisso legal de bem e fielmente desempenharem o encargo, sem dolo nem malícia.`;
+      const p2 = `Ato contínuo, passou-se à realização do EXAME DE FUNCIONAMENTO E POTENCIALIDADE, tendo por objeto ${objeto}, conforme descrito em Auto de Apreensão atinente à ocorrência nº ${ocorrencia}.`;
+      const p3 = `Submetido o material aos exames de praxe, os peritos passaram a responder aos **QUESITOS** formulados pela Autoridade Policial:\n` +
+        `1. QUAL A ARMA APRESENTADA PARA EXAME? ${q1}\n` +
+        `2. QUAIS SUAS ATUAIS CONDIÇÕES DE FUNCIONAMENTO? ${q2}\n` +
+        `3. A ARMA APRESENTA CONDIÇÕES DE PRODUZIR DISPAROS? ${q3}\n` +
+        `4. OUTROS DADOS JULGADOS ÚTEIS: ${q4}`;
+      const p4 = `E, para constar, lavrou-se o presente auto, que lido e achado conforme, vai devidamente assinado pela Autoridade Policial, pelos peritos e por mim, Escrivão(ã) de Polícia.`;
+
+      appState.docAtual.blocos = [
+        { id: "b_arma_1_" + Date.now(), tipo: "texto", titulo: "", conteudo: p1 },
+        { id: "b_arma_2_" + Date.now(), tipo: "texto", titulo: "", conteudo: p2 },
+        { id: "b_arma_3_" + Date.now(), tipo: "texto", titulo: "", conteudo: p3 },
+        { id: "b_arma_4_" + Date.now(), tipo: "texto", titulo: "", conteudo: p4 }
+      ];
+
+      if (atualizarAssinantes) {
+        const mkSig = (nome, cargoPadrao) => {
+          const nm = (nome || "").replace(/_+/g, "").trim();
+          const info = buscarAssinaturaSalvaPorNome(nm);
+          return {
+            id: "sig_" + Date.now() + "_" + Math.floor(Math.random()*9999),
+            policialId: "",
+            textoTopo: "",
+            nome: nm || cargoPadrao,
+            cargo: cargoPadrao,
+            matricula: (info && info.mat) ? info.mat : "",
+            assinaturaImg: (info && info.img) ? info.img : "",
+            assinaturaAltura: (info && info.alt) ? info.alt : 72
+          };
+        };
+        const novaLista = [];
+        novaLista.push(mkSig(nomeDelegado, "Autoridade Policial — Delegado(a) de Polícia"));
+        novaLista.push(mkSig(perito1, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)"));
+        novaLista.push(mkSig(perito2, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)"));
+        novaLista.push(mkSig(nomeEscrivao, "Escrivão(ã) de Polícia"));
+        appState.docAtual.assinantes = novaLista;
+        appState.docAtual.exibirAssinaturas = true;
+        const chkAss = document.getElementById("doc-exibir-ass");
+        if (chkAss) chkAss.checked = true;
+        renderSignatarios();
+      }
+
+      renderBlocos();
+      atualizarPreview();
+      toast("Auto de Constatação de Arma de Fogo aplicado na folha A4!");
+    }
+
+    function verificarParametrosUrlFormatador() {
+      try {
+        const qs = new URLSearchParams(window.location.search || "");
+        const tipo = qs.get("tipo");
+        if (tipo === "auto_constatacao_arma") {
+          document.getElementById("doc-tipo").value = "auto_constatacao_arma";
+          document.getElementById("doc-proc-tipo").value = "APF";
+          if (qs.get("bo")) document.getElementById("doc-ocorrencia").value = qs.get("bo");
+          document.getElementById("doc-assunto").value = "Auto de Constatação de Funcionamento e Potencialidade de Arma de Fogo";
+          document.getElementById("doc-destinatario").value = "";
+          document.getElementById("doc-tipo-ass").value = "fisica";
+          if (qs.get("perito1")) document.getElementById("arma-perito1").value = qs.get("perito1");
+          if (qs.get("perito2")) document.getElementById("arma-perito2").value = qs.get("perito2");
+          if (qs.get("arma")) document.getElementById("arma-objeto").value = qs.get("arma");
+          if (qs.get("q1")) document.getElementById("arma-q1").value = qs.get("q1");
+          if (qs.get("q2")) document.getElementById("arma-q2").value = qs.get("q2");
+          if (qs.get("q3")) document.getElementById("arma-q3").value = qs.get("q3");
+          if (qs.get("q4")) document.getElementById("arma-q4").value = qs.get("q4");
+          onTipoDocChange();
+          aplicarAutoConstatacaoArma(true, {
+            delegado: qs.get("delegado") || "",
+            escrivao: qs.get("escrivao") || ""
+          });
+        }
+      } catch (e) {}
+    }
+
     // INIT
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -4817,6 +4999,7 @@
     if (!appState.marcaDagua.imgProcessada) {
       reprocessarMarcaDagua();
     }
+    verificarParametrosUrlFormatador();
     sincronizarPortasHub(false);
   </script>
 </body>
