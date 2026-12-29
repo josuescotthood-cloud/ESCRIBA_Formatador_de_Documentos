@@ -952,7 +952,7 @@
       <div class="aop-title">
         <h1>ESCRIBA — FORMATADOR DE DOCUMENTOS POLICIAIS</h1>
         <p id="lbl-header-del">Polícia Civil RS • Peças, Ofícios, Cautelares e Relatórios</p>
-        <small>Versão 1.5.0 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
+        <small>Versão 1.5.1 • Integrado ao Livro de Ofícios (:8086), Painel (:8085) e Custódia FAV (:${getPortasAtuais().custodia})</small>
       </div>
     </div>
     <div class="header-right">
@@ -1025,32 +1025,38 @@
                 <datalist id="dl-policiais-arma"></datalist>
                 <div class="grid-2">
                   <div>
-                    <label>Perito Nomeado 1 (Ad Hoc / Policial):</label>
-                    <input type="text" id="arma-perito1" list="dl-policiais-arma" placeholder="Nome completo do 1º perito">
+                    <label>1º Perito Nomeado (Ad Hoc / Policial):</label>
+                    <select id="arma-perito1-sel" onchange="onSelecionarPeritoArma(1, this.value)" style="margin-bottom:4px;">
+                      <option value="">-- Selecionar policial cadastrado --</option>
+                    </select>
+                    <input type="text" id="arma-perito1" list="dl-policiais-arma" placeholder="Nome completo do 1º perito" oninput="atualizarPeritosNoAutoArma(false)" onchange="atualizarPeritosNoAutoArma(true)">
                   </div>
                   <div>
-                    <label>Perito Nomeado 2 (Ad Hoc / Policial):</label>
-                    <input type="text" id="arma-perito2" list="dl-policiais-arma" placeholder="Nome completo do 2º perito">
+                    <label>2º Perito Nomeado (Ad Hoc / Policial):</label>
+                    <select id="arma-perito2-sel" onchange="onSelecionarPeritoArma(2, this.value)" style="margin-bottom:4px;">
+                      <option value="">-- Selecionar policial cadastrado --</option>
+                    </select>
+                    <input type="text" id="arma-perito2" list="dl-policiais-arma" placeholder="Nome completo do 2º perito" oninput="atualizarPeritosNoAutoArma(false)" onchange="atualizarPeritosNoAutoArma(true)">
                   </div>
                   <div class="full">
                     <label>Objeto do Exame (Arma de Fogo / Calibre / Série):</label>
-                    <input type="text" id="arma-objeto" placeholder="Ex: 01 (um) revólver calibre .38, marca Taurus, nº de série...">
+                    <input type="text" id="arma-objeto" placeholder="Ex: 01 (um) revólver calibre .38, marca Taurus, nº de série..." oninput="atualizarCamposArmaNoTexto()">
                   </div>
                   <div class="full">
                     <label>1. Qual a arma apresentada para exame?</label>
-                    <input type="text" id="arma-q1" value="Revólver." placeholder="Ex: Revólver calibre .38 / Pistola 9mm">
+                    <input type="text" id="arma-q1" value="Revólver." placeholder="Ex: Revólver calibre .38 / Pistola 9mm" oninput="atualizarCamposArmaNoTexto()">
                   </div>
                   <div class="full">
                     <label>2. Quais suas atuais condições de funcionamento?</label>
-                    <input type="text" id="arma-q2" value="O armamento encontra-se em condições de funcionamento.">
+                    <input type="text" id="arma-q2" value="O armamento encontra-se em condições de funcionamento." oninput="atualizarCamposArmaNoTexto()">
                   </div>
                   <div class="full">
                     <label>3. A arma apresenta condições de produzir disparos?</label>
-                    <input type="text" id="arma-q3" value="Sim, apresenta condições de produzir disparos.">
+                    <input type="text" id="arma-q3" value="Sim, apresenta condições de produzir disparos." oninput="atualizarCamposArmaNoTexto()">
                   </div>
                   <div class="full">
                     <label>4. Outros dados julgados úteis:</label>
-                    <input type="text" id="arma-q4" value="Nada mais digno de registro foi observado pelos peritos além do já consignado.">
+                    <input type="text" id="arma-q4" value="Nada mais digno de registro foi observado pelos peritos além do já consignado." oninput="atualizarCamposArmaNoTexto()">
                   </div>
                 </div>
                 <div style="margin-top:8px; display:flex; gap:6px; flex-wrap:wrap;">
@@ -1502,7 +1508,7 @@
   </div>
 
   <footer class="app-footer">
-    <strong>ESCRIBA — Formatador de Documentos Policiais v1.4.9</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
+    <strong>ESCRIBA — Formatador de Documentos Policiais v1.5.1</strong> • Desenvolvido por <strong>Escrivão Josué Scott Hood Fernandes</strong> (Polícia Civil RS) • 📱 WhatsApp: <strong>(53) 99927-9492</strong> • Lei nº 9.609/1998 e Lei nº 9.610/1998
   </footer>
 
   <!-- MODAL RASCUNHOS -->
@@ -1552,15 +1558,20 @@
         </label>
         <button type="button" class="btn btn-dourado btn-sm" onclick="executarExtracaoTexto(false)">🔍 Indexar Informações</button>
         <button type="button" class="btn btn-cinza btn-sm" onclick="limparIndexador()">🧹 Limpar</button>
+        <label style="margin:0; margin-left:auto; display:flex; align-items:center; gap:5px; font-size:11.5px; font-weight:700; cursor:pointer;">
+          <input type="checkbox" id="chk-auto-indexar" style="width:auto;" checked>
+          ⚡ Leitura automática ao colar / anexar
+        </label>
       </div>
       <div id="drop-print-area" style="border:1.5px dashed var(--border); border-radius:6px; padding:8px; margin-bottom:8px; font-size:11.5px; color:var(--muted); text-align:center; background:var(--bg);">
         📋 Clique nesta janela e pressione <strong>Ctrl+V</strong> para colar prints/imagens diretamente, ou cole textos abaixo.
       </div>
       <div id="lista-prints-anexados" style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:8px;"></div>
-      <textarea id="txt-bruto-extrair" rows="6" placeholder="Cole aqui o texto da ocorrência, decisão, relatório ou despacho para indexação automática..." oninput="previsualizarIndexacao()"></textarea>
+      <textarea id="txt-bruto-extrair" rows="6" placeholder="Cole aqui o texto da ocorrência, decisão, relatório ou despacho para indexação automática..." oninput="onTextoIndexadorInput()" onpaste="setTimeout(() => onTextoIndexadorInput(true), 60)"></textarea>
       <div id="box-indexados" style="margin-top:8px; background:var(--bg); border:1px solid var(--border); border-radius:6px; padding:8px; font-size:11.5px; display:none;"></div>
       <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:10px; flex-wrap:wrap;">
         <button class="btn btn-cinza" onclick="fecharModal('modal-extrair')">Fechar</button>
+        <button type="button" class="btn btn-dourado" id="btn-salvar-partes-idx" style="display:none;" onclick="salvarPartesIndexadasNoCadastro()">👥 Salvar Partes no Cadastro</button>
         <button class="btn btn-azul" onclick="executarExtracaoTexto(false)">⚡ Aplicar Campos Indexados</button>
         <button class="btn btn-verde" onclick="executarExtracaoTexto(true)">⚡ Aplicar Campos + Inserir Texto no Corpo</button>
       </div>
@@ -1945,10 +1956,26 @@
     }
 
     function atualizarDatalistPeritosArma() {
-      const dl = document.getElementById("dl-policiais-arma");
-      if (!dl) return;
       const pols = (appState && appState.pessoas && appState.pessoas.policiais) || [];
-      dl.innerHTML = pols.map(p => `<option value="${esc(p.nome)}">${esc(p.det1 || "")}</option>`).join("");
+      const dl = document.getElementById("dl-policiais-arma");
+      if (dl) {
+        dl.innerHTML = pols.map(p => `<option value="${esc(p.nome)}">${esc(p.det1 || "")}</option>`).join("");
+      }
+      const opts = `<option value="">-- Selecionar policial cadastrado --</option>` +
+        pols.map(p => `<option value="${esc(p.nome)}">${esc(p.nome)}${p.det1 ? " — " + esc(p.det1) : ""}</option>`).join("");
+      ["arma-perito1-sel", "arma-perito2-sel"].forEach((sid, idx) => {
+        const sel = document.getElementById(sid);
+        if (!sel) return;
+        const inp = document.getElementById(idx === 0 ? "arma-perito1" : "arma-perito2");
+        const valAtual = inp ? inp.value.trim() : sel.value;
+        sel.innerHTML = opts;
+        if (valAtual && pols.some(p => (p.nome || "").trim().toLowerCase() === valAtual.toLowerCase())) {
+          const match = pols.find(p => (p.nome || "").trim().toLowerCase() === valAtual.toLowerCase());
+          sel.value = match ? match.nome : "";
+        } else {
+          sel.value = "";
+        }
+      });
     }
 
     function onTipoDocChange() {
@@ -2624,14 +2651,31 @@
       }
       const p = (appState.pessoas[cat] || []).find(x => x.id === idReal)
         || (appState.pessoas.policiais || []).find(x => x.id === refId);
+      const ehArma = (document.getElementById("doc-tipo") && document.getElementById("doc-tipo").value === "auto_constatacao_arma");
+      const ehPeritoSlot = ehArma && (sig.papelPerito || ((idx === 1 || idx === 2) && /perito/i.test(sig.cargo || "")));
       if (p) {
         sig.nome = p.nome || "";
-        sig.cargo = p.det1 || "";
+        if (ehPeritoSlot) {
+          sig.cargo = sig.papelPerito || (idx === 1 ? "1º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)" : "2º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
+        } else {
+          sig.cargo = p.det1 || "";
+        }
         sig.matricula = cat === "policiais" ? (p.det2 || "") : (p.det2 ? (cat === "advogados" ? "OAB " + p.det2 : "CPF/RG " + p.det2) : "");
         sig.assinaturaImg = p.assinaturaImg || "";
         sig.assinaturaAltura = p.assinaturaAltura || 72;
         sig.assinaturaRemoverFundo = p.assinaturaRemoverFundo !== false;
+        if (ehPeritoSlot) {
+          const numPer = (idx === 1 || /1º/.test(sig.cargo)) ? 1 : 2;
+          const inp = document.getElementById(numPer === 1 ? "arma-perito1" : "arma-perito2");
+          const sel = document.getElementById(numPer === 1 ? "arma-perito1-sel" : "arma-perito2-sel");
+          if (inp) inp.value = p.nome || "";
+          if (sel) sel.value = p.nome || "";
+          atualizarTextoPrimeiroBlocoArma();
+        } else if (ehArma && (idx === 0 || idx === 3)) {
+          atualizarTextoPrimeiroBlocoArma();
+        }
       }
+      salvarEstado();
       renderSignatarios();
       atualizarPreview();
     }
@@ -2669,6 +2713,29 @@
       atualizarPreview();
     }
 
+    function sincronizarAssinaturaParaCadastro(sig, removerDoCadastro) {
+      if (!sig) return false;
+      const ref = String(sig.policialId || "");
+      if (ref.startsWith("partes:") || ref.startsWith("advogados:")) return false;
+      const idReal = ref.startsWith("policiais:") ? ref.slice("policiais:".length) : ref;
+      const nomeLimpo = String(sig.nome || "").trim().toLowerCase();
+      const policiais = appState.pessoas.policiais || [];
+      const item = policiais.find(p => (idReal && p.id === idReal) || (nomeLimpo && (p.nome || "").trim().toLowerCase() === nomeLimpo));
+      if (!item) return false;
+      if (removerDoCadastro) {
+        delete item.assinaturaImg;
+        delete item.assinaturaAltura;
+        delete item.assinaturaRemoverFundo;
+      } else if (sig.assinaturaImg) {
+        item.assinaturaImg = sig.assinaturaImg;
+        item.assinaturaAltura = Number(sig.assinaturaAltura) || 72;
+        item.assinaturaRemoverFundo = sig.assinaturaRemoverFundo !== false;
+        sig.policialId = "policiais:" + item.id;
+      }
+      appState.pessoas.policiais = policiais;
+      return true;
+    }
+
     function salvarAssinanteNoCadastro(idx) {
       const lista = garantirAssinantesDoc();
       const sig = lista[idx];
@@ -2677,10 +2744,14 @@
         return;
       }
       const policiais = appState.pessoas.policiais || [];
-      let item = policiais.find(p => (sig.policialId && p.id === sig.policialId) || p.nome.trim().toLowerCase() === sig.nome.trim().toLowerCase());
+      const ref = String(sig.policialId || "");
+      const idReal = ref.startsWith("policiais:") ? ref.slice("policiais:".length) : ref;
+      let item = policiais.find(p => (idReal && p.id === idReal) || p.nome.trim().toLowerCase() === sig.nome.trim().toLowerCase());
       if (item) {
         item.nome = sig.nome.trim();
-        item.det1 = sig.cargo.trim();
+        if (!sig.papelPerito && !/perito/i.test(sig.cargo || "")) {
+          item.det1 = sig.cargo.trim();
+        }
         item.det2 = sig.matricula.trim();
         if (sig.assinaturaImg) {
           item.assinaturaImg = sig.assinaturaImg;
@@ -2689,7 +2760,7 @@
         } else {
           delete item.assinaturaImg;
         }
-        sig.policialId = item.id;
+        sig.policialId = "policiais:" + item.id;
       } else {
         const novoId = "p_" + Date.now();
         item = {
@@ -2797,9 +2868,12 @@
         const chkAss = document.getElementById("doc-exibir-ass");
         if (chkAss) chkAss.checked = true;
         appState.docAtual.exibirAssinaturas = true;
+        const sinc = sincronizarAssinaturaParaCadastro(sig, false);
+        salvarEstado();
+        if (sinc) renderPessoas();
         renderSignatarios();
         atualizarPreview();
-        toast("Assinatura digitalizada inserida acima da linha!");
+        toast(sinc ? "Assinatura digitalizada inserida e salva no cadastro do policial!" : "Assinatura digitalizada inserida! (Clique em 💾 Salvar para vincular ao cadastro)");
       });
     }
 
@@ -2846,6 +2920,8 @@
       if (!base) return;
       processarImagemAssinatura(base, sig.assinaturaRemoverFundo, (proc) => {
         sig.assinaturaImg = proc;
+        sincronizarAssinaturaParaCadastro(sig, false);
+        salvarEstado();
         renderSignatarios();
         atualizarPreview();
       });
@@ -2858,6 +2934,8 @@
       sig.assinaturaAltura = Number(val) || 72;
       const lbl = document.getElementById("lbl-sig-alt-" + idx);
       if (lbl) lbl.textContent = sig.assinaturaAltura + "px";
+      sincronizarAssinaturaParaCadastro(sig, false);
+      salvarEstado();
       atualizarPreview();
     }
 
@@ -2867,9 +2945,10 @@
       if (!sig) return;
       delete sig.assinaturaImg;
       delete sig.assinaturaImgOrig;
+      salvarEstado();
       renderSignatarios();
       atualizarPreview();
-      toast("Imagem da assinatura removida.");
+      toast("Imagem da assinatura removida deste documento (o cadastro do policial foi preservado).");
     }
 
     // CAMPOS CUSTOMIZADOS
@@ -4664,8 +4743,29 @@
       }
     });
 
+    const _scriptsExtPromises = {};
+    function carregarScriptExtIdx(url) {
+      if (_scriptsExtPromises[url]) return _scriptsExtPromises[url];
+      _scriptsExtPromises[url] = new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = url;
+        s.async = true;
+        s.onload = () => resolve();
+        s.onerror = () => reject(new Error("Falha ao carregar: " + url));
+        document.head.appendChild(s);
+      });
+      return _scriptsExtPromises[url];
+    }
+
     async function extrairTextoDocx(buf) {
       try {
+        try {
+          await carregarScriptExtIdx("https://cdn.jsdelivr.net/npm/mammoth@1.6.0/mammoth.browser.min.js");
+          if (window.mammoth) {
+            const res = await window.mammoth.extractRawText({ arrayBuffer: buf });
+            if (res && res.value && res.value.trim()) return res.value.trim();
+          }
+        } catch (eMam) {}
         const u8 = new Uint8Array(buf);
         const dv = new DataView(buf);
         let pos = 0;
@@ -4690,10 +4790,12 @@
             }
             if (xmlTxt) {
               return xmlTxt
-                .replace(/<\/w:p>/g, "\n")
-                .replace(/<w:tab\/>/g, " ")
+                .replace(/<\/w:tc>/g, " \t ")
+                .replace(/<\/(?:w:p|w:tr)>/g, "\n")
+                .replace(/<w:(?:tab|br)\/>/g, " ")
                 .replace(/<[^>]+>/g, "")
-                .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">")
+                .replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, "\"")
+                .replace(/[ \t]+/g, " ")
                 .replace(/\n{3,}/g, "\n\n").trim();
             }
           }
@@ -4706,6 +4808,8 @@
       const files = Array.from(input.files || []);
       if (!files.length) return;
       const areaTxt = document.getElementById("txt-bruto-extrair");
+      let algumTextoLido = false;
+      toast("Lendo arquivo(s) anexado(s)...");
       for (const f of files) {
         if (f.type && f.type.startsWith("image/")) {
           const rd = new FileReader();
@@ -4722,85 +4826,597 @@
           const txt = await extrairTextoDocx(buf);
           if (txt) {
             areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + txt;
+            algumTextoLido = true;
           } else {
             toast(`Não foi possível ler o .docx (${f.name}). Copie e cole o texto dele.`);
           }
         } else if (/\.pdf$/i.test(f.name)) {
           const buf = await f.arrayBuffer();
-          const raw = new TextDecoder("latin1").decode(buf);
-          const trechos = (raw.match(/\(([A-Za-z0-9À-ÿ\s.,;:\-\/º°]{4,})\)/g) || [])
-            .map(s => s.slice(1, -1)).join(" ").replace(/\s+/g, " ").trim();
-          if (trechos.length > 30) {
-            areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + trechos;
+          const txt = await extrairTextoPdfReal(buf);
+          if (txt && txt.length >= 15) {
+            areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + txt;
+            algumTextoLido = true;
           } else {
-            toast(`PDF (${f.name}) pode ser escaneado/compactado — se faltar texto, cole manualmente.`);
+            toast(`PDF (${f.name}) é escaneado (imagem) ou protegido sem camada de texto — cole o texto copiado ou um print.`);
           }
         } else {
-          const txt = await f.text();
-          const limpo = /\.html?$/i.test(f.name) ? txt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") : txt;
-          areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + limpo.trim();
+          const buf = await f.arrayBuffer();
+          const u8 = new Uint8Array(buf);
+          let ctrlCount = 0;
+          const amostra = Math.min(u8.length, 4096);
+          for (let k = 0; k < amostra; k++) {
+            const b = u8[k];
+            if (b === 0 || (b < 9) || (b > 13 && b < 32)) ctrlCount++;
+          }
+          if (amostra > 0 && ctrlCount / amostra > 0.05) {
+            toast(`Arquivo (${f.name}) é binário/não suportado diretamente. Converta para .docx, .pdf ou copie o texto.`);
+          } else {
+            const txt = new TextDecoder("utf-8", { fatal: false }).decode(u8);
+            const limpo = /\.html?$/i.test(f.name) ? txt.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ") : txt;
+            if (limpo.trim()) {
+              areaTxt.value = (areaTxt.value ? areaTxt.value + "\n\n" : "") + limpo.trim();
+              algumTextoLido = true;
+            }
+          }
         }
       }
       input.value = "";
-      previsualizarIndexacao();
-      toast("Anexo(s) processado(s) para indexação!");
+      onTextoIndexadorInput(true);
+      if (algumTextoLido) {
+        toast("Texto lido e indexado automaticamente!");
+      }
+    }
+
+    function ehTextoLegivelPdf(s) {
+      if (!s) return false;
+      const t = s.replace(/\s+/g, " ").trim();
+      if (t.length < 2) return false;
+      let boas = 0;
+      for (let i = 0; i < t.length; i++) {
+        const c = t.charCodeAt(i);
+        if ((c >= 32 && c <= 126) || (c >= 192 && c <= 255) || c === 186 || c === 176 || c === 167) {
+          boas++;
+        }
+      }
+      if (boas / t.length < 0.85) return false;
+      const letrasNums = (t.match(/[A-Za-zÀ-ÿ0-9]/g) || []).length;
+      if (t.length >= 6 && letrasNums === 0) return false;
+      return true;
+    }
+
+    function parseCmapToUnicodeBrowser(dec) {
+      const cmap = new Map();
+      if (!dec || (!dec.includes("beginbfchar") && !dec.includes("beginbfrange"))) return cmap;
+      const decHex = (h) => {
+        let txt = "";
+        for (let i = 0; i + 3 < h.length; i += 4) {
+          txt += String.fromCharCode(parseInt(h.slice(i, i + 4), 16));
+        }
+        if (!txt && h.length === 2) txt = String.fromCharCode(parseInt(h, 16));
+        return txt;
+      };
+      const reBfChar = /beginbfchar([\s\S]*?)endbfchar/g;
+      let mc;
+      while ((mc = reBfChar.exec(dec)) !== null) {
+        const rePair = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+        let mp;
+        while ((mp = rePair.exec(mc[1])) !== null) {
+          const k = mp[1].toUpperCase();
+          const txt = decHex(mp[2]);
+          if (txt) cmap.set(k, txt);
+        }
+      }
+      const reBfRange = /beginbfrange([\s\S]*?)endbfrange/g;
+      let mr;
+      while ((mr = reBfRange.exec(dec)) !== null) {
+        const bloco = mr[1];
+        const reRngArr = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*\[([\s\S]*?)\]/g;
+        let mra;
+        while ((mra = reRngArr.exec(bloco)) !== null) {
+          const ini = parseInt(mra[1], 16);
+          const padLen = mra[1].length;
+          const itens = mra[3].match(/<([0-9A-Fa-f]+)>/g) || [];
+          for (let idx = 0; idx < itens.length; idx++) {
+            const txt = decHex(itens[idx].slice(1, -1));
+            if (txt) cmap.set((ini + idx).toString(16).toUpperCase().padStart(padLen, "0"), txt);
+          }
+        }
+        const reRng = /<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>\s*<([0-9A-Fa-f]+)>/g;
+        let mrg;
+        while ((mrg = reRng.exec(bloco)) !== null) {
+          const ini = parseInt(mrg[1], 16);
+          const fim = parseInt(mrg[2], 16);
+          let dst = parseInt(mrg[3], 16);
+          const padLen = mrg[1].length;
+          if (fim >= ini && (fim - ini) <= 1024) {
+            for (let c = ini; c <= fim; c++, dst++) {
+              cmap.set(c.toString(16).toUpperCase().padStart(padLen, "0"), String.fromCharCode(dst));
+            }
+          }
+        }
+      }
+      return cmap;
+    }
+
+    function decodificarStringPdfLiteral(raw) {
+      return raw
+        .replace(/\\([0-7]{1,3})/g, (_, oct) => String.fromCharCode(parseInt(oct, 8)))
+        .replace(/\\n/g, "\n")
+        .replace(/\\r/g, "\r")
+        .replace(/\\t/g, "\t")
+        .replace(/\\([()\\])/g, "$1");
+    }
+
+    function extrairOperadoresTextoPdf(streamStr, cmap) {
+      const decNorm = streamStr.replace(/\b(Td|TD|T\*|Tm)\b/g, " \n ");
+      const linhas = [];
+      for (const ln of decNorm.split(/\r?\n/)) {
+        const pedacos = [];
+        let i = 0;
+        const n = ln.length;
+        while (i < n) {
+          const ch = ln[i];
+          if (ch === "(") {
+            let depth = 1, j = i + 1, buf = "";
+            while (j < n && depth > 0) {
+              const c = ln[j];
+              if (c === "\\" && j + 1 < n) { buf += c + ln[j + 1]; j += 2; continue; }
+              if (c === "(") depth++;
+              else if (c === ")") { depth--; if (depth === 0) break; }
+              buf += c; j++;
+            }
+            let dec = decodificarStringPdfLiteral(buf);
+            if (cmap && cmap.size > 0 && dec) {
+              let hits = 0, mapped = "";
+              for (let idx = 0; idx < dec.length; idx++) {
+                const hx = (dec.charCodeAt(idx) & 0xFF).toString(16).toUpperCase().padStart(2, "0");
+                if (cmap.has(hx)) { mapped += cmap.get(hx); hits++; }
+                else mapped += dec[idx];
+              }
+              if (hits > 0 && hits >= dec.length * 0.4) dec = mapped;
+            }
+            if (dec) pedacos.push(dec);
+            i = j + 1;
+          } else if (ch === "<" && ln[i + 1] !== "<") {
+            const end = ln.indexOf(">", i + 1);
+            if (end !== -1 && end - i < 4000) {
+              const hex = ln.slice(i + 1, end).replace(/\s+/g, "").toUpperCase();
+              if (/^[0-9A-F]{2,}$/.test(hex) && hex.length % 2 === 0) {
+                let out = "";
+                if (cmap && cmap.size > 0) {
+                  let mapped = "", hits = 0;
+                  const step = (hex.length % 4 === 0 && !cmap.has(hex.slice(0, 2))) ? 4 : 2;
+                  for (let k = 0; k + step <= hex.length; k += step) {
+                    const g = hex.slice(k, k + step);
+                    if (cmap.has(g)) { mapped += cmap.get(g); hits++; }
+                  }
+                  if (hits > 0) out = mapped;
+                }
+                if (!out) {
+                  if (hex.startsWith("FEFF") && hex.length % 4 === 0) {
+                    for (let k = 4; k < hex.length; k += 4) out += String.fromCharCode(parseInt(hex.slice(k, k + 4), 16));
+                  } else {
+                    for (let k = 0; k < hex.length; k += 2) {
+                      const code = parseInt(hex.slice(k, k + 2), 16);
+                      if (code >= 32) out += String.fromCharCode(code);
+                    }
+                  }
+                }
+                if (out) pedacos.push(out);
+              }
+              i = end + 1;
+            } else { i++; }
+          } else { i++; }
+        }
+        const linhaLimpa = pedacos.join("").replace(/\s+/g, " ").trim();
+        if (linhaLimpa && ehTextoLegivelPdf(linhaLimpa)) linhas.push(linhaLimpa);
+      }
+      return linhas.join("\n");
+    }
+
+    async function descomprimirFlatePdf(bytes) {
+      if (typeof DecompressionStream === "undefined" || !bytes || !bytes.length) return "";
+      const tentar = async (b) => {
+        for (const fmt of ["deflate", "deflate-raw"]) {
+          try {
+            const ds = new DecompressionStream(fmt);
+            const stream = new Blob([b]).stream().pipeThrough(ds);
+            const ab = await new Response(stream).arrayBuffer();
+            return new TextDecoder("latin1").decode(new Uint8Array(ab));
+          } catch (e) {}
+        }
+        return "";
+      };
+      let res = await tentar(bytes);
+      if (!res && bytes.length > 2) res = await tentar(bytes.subarray(0, bytes.length - 1));
+      return res;
+    }
+
+    async function extrairTextoPdfReal(buf) {
+      // Camada 1: pdf.js (quando online) — lê 100% dos PDFs com texto (SPJ, Eproc, Word, Chrome)
+      try {
+        await carregarScriptExtIdx("https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js");
+        if (window.pdfjsLib) {
+          window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+            "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+          const pdf = await window.pdfjsLib.getDocument({ data: new Uint8Array(buf.slice(0)) }).promise;
+          const paginas = [];
+          for (let p = 1; p <= pdf.numPages; p++) {
+            const page = await pdf.getPage(p);
+            const content = await page.getTextContent();
+            let linhaAtual = "", ultimoY = null;
+            const linhasPag = [];
+            for (const it of (content.items || [])) {
+              const s = (it.str || "");
+              const y = it.transform ? Math.round(it.transform[5]) : null;
+              if (ultimoY !== null && y !== null && Math.abs(y - ultimoY) > 3) {
+                if (linhaAtual.trim()) linhasPag.push(linhaAtual.trim());
+                linhaAtual = s;
+              } else {
+                linhaAtual += (linhaAtual && s && !linhaAtual.endsWith(" ") && !s.startsWith(" ") ? " " : "") + s;
+              }
+              if (y !== null) ultimoY = y;
+            }
+            if (linhaAtual.trim()) linhasPag.push(linhaAtual.trim());
+            if (linhasPag.length) paginas.push(linhasPag.join("\n"));
+          }
+          const txtPdfJs = paginas.join("\n\n").trim();
+          if (txtPdfJs && txtPdfJs.length >= 15) return txtPdfJs;
+
+          // Camada 3: PDF escaneado (imagem) — tenta OCR via Tesseract se online
+          try {
+            await carregarScriptExtIdx("https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js");
+            if (window.Tesseract) {
+              toast("PDF escaneado detectado — executando leitura OCR das páginas...");
+              const maxPags = Math.min(pdf.numPages, 4);
+              const ocrPags = [];
+              for (let p = 1; p <= maxPags; p++) {
+                const page = await pdf.getPage(p);
+                const vp = page.getViewport({ scale: 2.0 });
+                const cv = document.createElement("canvas");
+                cv.width = vp.width;
+                cv.height = vp.height;
+                await page.render({ canvasContext: cv.getContext("2d"), viewport: vp }).promise;
+                const resOcr = await window.Tesseract.recognize(cv, "por");
+                if (resOcr && resOcr.data && resOcr.data.text && resOcr.data.text.trim()) {
+                  ocrPags.push(resOcr.data.text.trim());
+                }
+              }
+              const txtOcr = ocrPags.join("\n\n").trim();
+              if (txtOcr) return txtOcr;
+            }
+          } catch (eOcr) {}
+        }
+      } catch (ePdfJs) {}
+
+      // Camada 2: Parser offline puro com suporte a ToUnicode CMap
+      try {
+        const u8 = new Uint8Array(buf);
+        const raw = new TextDecoder("latin1").decode(u8);
+        const cmapGlobal = new Map();
+        const conteudos = [];
+        const reStream = /stream[ \t]*(?:\r\n|\n|\r)/g;
+        let ms;
+        while ((ms = reStream.exec(raw)) !== null) {
+          const idxStream = ms.index;
+          const dict = raw.slice(Math.max(0, idxStream - 600), idxStream);
+          const dataStart = idxStream + ms[0].length;
+          const idxEnd = raw.indexOf("endstream", dataStart);
+          if (idxEnd === -1) break;
+          reStream.lastIndex = idxEnd + 9;
+          const ehImagem = /\/Subtype\s*\/Image\b|\/(?:DCTDecode|JPXDecode|JBIG2Decode|CCITTFaxDecode)\b/i.test(dict);
+          if (ehImagem) continue;
+          const ehFlate = /\/FlateDecode\b/i.test(dict);
+          let conteudo = ehFlate
+            ? await descomprimirFlatePdf(u8.slice(dataStart, idxEnd))
+            : raw.slice(dataStart, idxEnd);
+          if (!conteudo) continue;
+          if (conteudo.includes("beginbfchar") || conteudo.includes("beginbfrange")) {
+            const cm = parseCmapToUnicodeBrowser(conteudo);
+            for (const [k, v] of cm.entries()) cmapGlobal.set(k, v);
+          } else if (/\b(?:BT|Tj|TJ)\b/.test(conteudo)) {
+            conteudos.push(conteudo);
+          }
+        }
+        const saida = [];
+        for (const c of conteudos) {
+          const txt = extrairOperadoresTextoPdf(c, cmapGlobal);
+          if (txt) saida.push(txt);
+        }
+        return saida.join("\n").replace(/\n{3,}/g, "\n\n").trim();
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function extrairArmaDoTexto(t) {
+      if (!t) return "";
+      const norm = String(t).replace(/\r/g, "");
+      const linhas = norm.split(/\n|;|\.(?!\d)/).map(s => s.trim()).filter(Boolean);
+      const rxArma = /\b(rev[oó]lver|pistola|espingarda|carabina|garrucha|fuzil|rifle|submetralhadora|arma\s+de\s+fogo)\b/i;
+      const rxDet = /\b(?:esp[eé]cie|tipo|marca|fabricante|modelo|calibre|cal\.?|taurus|rossi|glock|imbel|cbc|beretta|colt|boito|bersa|s[eé]rie|numera[cç][aã]o|cano|tiros?|capacidade)\b/i;
+      const rxOutroObjeto = /\b(?:celular|smartphone|aparelho\s+telef[oô]nico|telefone|iphone|samsung|motorola|xiaomi|redmi|ve[ií]culo|autom[oó]vel|carro|motocicleta|moto|caminhonete|muni[cç][aã]o|muni[cç][oõ]es|cartucho|cartuchos|estojo|estojos|proj[eé]til|balança|entorpecente|maconha|coca[ií]na|crack|dinheiro|moeda|c[eé]dula|faca|canivete|arma\s+branca|mochila|bolsa|carteira|capacete|placa)\b/i;
+      const rxNovoItem = /^\s*(?:\d{1,2}\s*[-.)]|item\s*\d+|objeto\s*\d+|bem\s*\d+|0?\d+\s*\([a-z]+\)|[•\-*])\s+/i;
+
+      const extrairDeBloco = (blocoArma) => {
+        // 1. Tipo / Espécie
+        let tipo = "";
+        const mTipoFicha = blocoArma.match(/(?:Esp[eé]cie|Tipo(?:\s+de\s+arma)?)\s*[:\-]\s*([A-Za-zÀ-ÿ\s]{3,35})/i);
+        if (mTipoFicha) {
+          const cand = mTipoFicha[1].split(/[,;|\n]/)[0].trim();
+          if (rxArma.test(cand)) tipo = cand;
+        }
+        if (!tipo) {
+          const mTipo = blocoArma.match(rxArma);
+          if (mTipo) tipo = mTipo[1];
+        }
+        if (!tipo) return { texto: "", score: 0 };
+        tipo = tipo.charAt(0).toUpperCase() + tipo.slice(1).toLowerCase();
+        if (/^revolver$/i.test(tipo)) tipo = "Revólver";
+
+        // 2. Marca (somente dentro do bloco isolado da arma)
+        let marca = "";
+        const mMarcaFicha = blocoArma.match(/(?:Marca|Fabricante)\s*[:\-]\s*([A-Za-zÀ-ÿ0-9&.\-\s]{2,30})/i);
+        if (mMarcaFicha) {
+          const candM = mMarcaFicha[1].split(/[,;|\n]|\b(?:modelo|mod\.?|calibre|cal\.?|s[eé]rie|n[uú]mero|numera[cç][aã]o|cano|cor|acabamento|n[º°])\b/i)[0].trim();
+          if (candM && !/^(?:samsung|motorola|apple|xiaomi|lg|nokia|fiat|volkswagen|vw|chevrolet|ford|honda|yamaha|hyundai|toyota|renault|peugeot)$/i.test(candM)) {
+            marca = candM;
+          }
+        }
+        if (!marca) {
+          const mMarcaKnown = blocoArma.match(/\b(Taurus|Rossi|Amadeo\s+Rossi|Glock|Imbel|CBC|Beretta|Colt|Boito|Bersa|Smith\s*&\s*Wesson|INA|CZ|Sig\s*Sauer|Ruger|Winchester|Browning|Walther|Tanfoglio|Hatsan|Stoeger|Benelli)\b/i);
+          if (mMarcaKnown) marca = mMarcaKnown[1].trim();
+        }
+
+        // 3. Modelo
+        let modelo = "";
+        const mMod = blocoArma.match(/(?:Modelo|Mod\.?)\s*[:\-]?\s*([A-Za-z0-9.\-\/\s]{2,25})/i);
+        if (mMod) {
+          modelo = mMod[1].split(/[,;|\n]|\b(?:calibre|cal\.?|s[eé]rie|n[uú]mero|numera[cç][aã]o|cano|marca|com|sem|cor)\b|\s+n[º°]/i)[0].replace(/\s+n$/i, "").trim();
+        }
+
+        // 4. Calibre
+        let calibre = "";
+        const mCal = blocoArma.match(/(?:Calibre|Cal\.?)\s*[:\-]?\s*(\d+(?:[.,]\d+)?\s*(?:mm|ga|gauge|magnum|spl|auto)?|\.[\d]{2,3}\s*(?:mm|magnum|spl|auto|acp)?)/i)
+          || blocoArma.match(/\b(\.380|\.38|\.40|\.45|\.357|\.32|\.22|9\s*mm|7[.,]65\s*mm|5[.,]56\s*mm|7[.,]62\s*mm|12\s*ga)\b/i);
+        if (mCal) {
+          calibre = mCal[1].replace(/\s+/g, " ").trim().replace(/[,;.]+$/, "").trim();
+        }
+
+        // 5. Número de série / numeração
+        let serie = "";
+        if (/numera[cç][aã]o\s+(?:suprimida|raspada|adulterada|ileg[ií]vel|ausente)|sem\s+numera[cç][aã]o|n[º°]?\s*de\s*s[eé]rie\s*(?:suprimid|raspad|ileg)/i.test(blocoArma)) {
+          const mSup = blocoArma.match(/(numera[cç][aã]o\s+(?:suprimida|raspada|adulterada|ileg[ií]vel|ausente)|sem\s+numera[cç][aã]o)/i);
+          serie = mSup ? mSup[1].toLowerCase() : "numeração suprimida";
+        } else {
+          const mSerie = blocoArma.match(/(?:n[uú]mero\s+de\s+s[eé]rie|n[º°.]?\s*(?:de\s*)?s[eé]rie|s[eé]rie\s*(?:n[º°.]?)?|numera[cç][aã]o)\s*[:\-]?\s*([A-Za-z0-9\-\/]{3,24})/i);
+          if (mSerie) {
+            const valS = mSerie[1].trim();
+            if (/\d/.test(valS) && !/^(?:da|de|do|em|com|sem|para|por)$/i.test(valS)) {
+              serie = "nº de série " + valS;
+            }
+          }
+        }
+
+        const partes = [tipo];
+        let score = 1;
+        if (marca) { partes.push("marca " + marca); score += 2; }
+        if (modelo) { partes.push("modelo " + modelo); score += 2; }
+        if (calibre) { partes.push("calibre " + calibre); score += 2; }
+        if (serie) { partes.push(serie); score += 2; }
+        return { texto: partes.join(", ").replace(/\s+/g, " ").trim(), score };
+      };
+
+      // Isolar blocos individuais por âncora de arma (sem misturar com outros objetos)
+      let melhor = { texto: "", score: 0 };
+      for (let i = 0; i < linhas.length; i++) {
+        const ln = linhas[i];
+        if (!rxArma.test(ln)) continue;
+        // Ignora menção a arma dentro de linha de munição/outro objeto (ex: "10 munições para pistola 9mm")
+        if (/^\s*(?:\d+\s*)?(?:muni[cç]|cartucho|estojo|proj[eé]til)/i.test(ln)) continue;
+        if (rxOutroObjeto.test(ln) && !/\b(?:apreendid[oa]|arma\s+de\s+fogo)\b/i.test(ln)) {
+          // Se a mesma linha tiver outro objeto antes da arma, pega só o trecho a partir da arma
+          const mPos = ln.match(rxArma);
+          if (mPos && mPos.index > 0) {
+            // segue usando recorte a partir da arma
+          }
+        }
+
+        const grupo = [];
+        const mPos = ln.match(rxArma);
+        const trechoAncora = (mPos && rxOutroObjeto.test(ln.slice(0, mPos.index))) ? ln.slice(mPos.index) : ln;
+        grupo.push(trechoAncora);
+
+        for (let j = i + 1; j < Math.min(linhas.length, i + 6); j++) {
+          const prox = linhas[j];
+          // Para imediatamente se iniciar outro item/objeto diferente
+          if (rxNovoItem.test(prox) || rxOutroObjeto.test(prox) || rxArma.test(prox)) break;
+          if (/^\s*(?:observa[cç][aã]o|hist[oó]rico|relato|local|v[ií]tima|autor|suspeito|condutor|testemunha)\b/i.test(prox)) break;
+          if (rxDet.test(prox)) {
+            grupo.push(prox);
+          } else {
+            break;
+          }
+        }
+
+        const res = extrairDeBloco(grupo.join(" | "));
+        if (res.score > melhor.score) {
+          melhor = res;
+        }
+      }
+      return melhor.texto;
     }
 
     function analisarTextoIndexacao(t) {
       const mEproc = t.match(/\b\d{7}-\d{2}\.\d{4}\.\d\.\d{2}\.\d{4}\b/);
-      const mIp = t.match(/(?:IP|Inquérito(?:\s+Policial)?)\s*(?:n[º°]?\.?)?\s*(\d{1,6}\/\d{4})/i);
-      const mBo = t.match(/(?:BO|RO|Ocorrência(?:\s+Policial)?)\s*(?:n[º°]?\.?)?\s*(\d{1,8}\/\d{4})/i);
-      const mOf = t.match(/(?:Ofício)\s*(?:n[º°]?\.?)?\s*(\d{1,6})(?:\/\d{4})?/i);
+      let procTipo = "";
+      let procNum = "";
+      const mProc = t.match(/\b(APF|IP|Inqu[eé]rito(?:\s+Policial)?|TCO|VPI|AI|BOC|Cautelar)\s*(?:n[º°]?\.?)?\s*(\d{1,6}[\/-]\d{4})/i);
+      if (mProc) {
+        const tp = mProc[1].toUpperCase();
+        procTipo = tp.startsWith("INQU") ? "IP" : tp;
+        procNum = mProc[2];
+      }
+      const mBo = t.match(/(?:BO|RO|RDO|Registro\s+de\s+Ocorr[eê]ncia|Ocorr[eê]ncia(?:\s+Policial)?)\s*(?:n[º°]?\.?\s*:?|:)?\s*(\d{1,8}\/\d{4}(?:\/\d{2,8}|-\d)?)/i)
+        || t.match(/\b(\d{3,6}\/20\d{2}\/\d{4,7})\b/);
+      const mOf = t.match(/(?:Of[ií]cio)\s*(?:n[º°]?\.?)?\s*(\d{1,6})(?:\/\d{4})?/i);
+      const mData = t.match(/(?:Data(?:\s+do\s+(?:Fato|Registro|BO|RO))?\s*[:\-]?\s*|Em\s+)(\d{2})\/(\d{2})\/(\d{4})/i)
+        || t.match(/\b(\d{2})\/(\d{2})\/(20\d{2})\b/);
+      const dataIso = mData ? `${mData[3]}-${mData[2]}-${mData[1]}` : "";
+      const mAssunto = t.match(/(?:Assunto|Natureza|Tipifica[cç][aã]o|Crime|Delito|(?<!Data\s+do\s+)Fato)\s*[:\-]\s*([^\n]{4,110})/i);
+      const mDest = t.match(/(?:Destinat[aá]rio|Para|Ao\(?a\)?\s+Ilmo|Excelent[ií]ssimo)\s*[:\-]?\s*([^\n]{4,120})/i);
+      const arma = extrairArmaDoTexto(t);
+      const placas = Array.from(new Set(t.match(/\b[A-Z]{3}[- ]?(?:\d{4}|\d[A-Z]\d{2})\b/g) || []));
       const cpfs = Array.from(new Set(t.match(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/g) || []));
+      const rgs = Array.from(new Set((t.match(/\bRG\s*[:\-nº°.]*\s*(\d{6,12})/gi) || []).map(x => x.replace(/^RG\s*[:\-nº°.]*\s*/i, "").trim())));
       const fones = Array.from(new Set(t.match(/(?:\(?\d{2}\)?\s*)?9?\d{4}-\d{4}\b/g) || []));
       const emails = Array.from(new Set(t.match(/[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}/g) || []));
+      const enderecos = Array.from(new Set((t.match(/(?:Rua|Av\.?|Avenida|Travessa|Estrada|Rodovia|Alameda)\s+[^\n,;]{4,70}(?:,?\s*n[º°]?\s*\d{1,5})?/gi) || []))).slice(0, 4);
+
+      const partes = [];
+      const nomesVistos = new Set();
+      const rxParte = /(V[ií]tima|Autor\(?a\)?|Suspeito\(?a\)?|Investigado\(?a\)?|Indiciado\(?a\)?|Condutor\(?a\)?|Testemunha|Comunicante)\s*[:\-]\s*([A-ZÀ-Ÿ][A-Za-zÀ-ÿ\s'.-]{3,65})/gi;
+      let mp;
+      while ((mp = rxParte.exec(t)) !== null) {
+        const cond = mp[1].replace(/\(?a\)?/gi, "").trim();
+        const nome = mp[2].split(/[,;\n]|\b(?:CPF|RG|nascid|filho|end)/i)[0].trim();
+        if (nome.length >= 4 && !nomesVistos.has(nome.toLowerCase())) {
+          nomesVistos.add(nome.toLowerCase());
+          const trecho = t.slice(mp.index, mp.index + 160);
+          const cpfLocal = trecho.match(/\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/);
+          partes.push({ nome, det1: cond, det2: cpfLocal ? cpfLocal[0] : "", det3: "" });
+        }
+      }
+
       return {
         eproc: mEproc ? mEproc[0] : "",
-        ip: mIp ? mIp[1] : "",
+        procTipo,
+        procNum,
+        ip: procTipo === "IP" ? procNum : "",
         bo: mBo ? mBo[1] : "",
         oficio: mOf ? mOf[1] : "",
+        dataIso,
+        assunto: mAssunto ? mAssunto[1].trim() : "",
+        destinatario: mDest ? mDest[1].trim() : "",
+        arma,
+        placas,
         cpfs,
+        rgs,
         fones,
-        emails
+        emails,
+        enderecos,
+        partes
       };
+    }
+
+    function onTextoIndexadorInput(deColagem) {
+      previsualizarIndexacao();
+      const chkAuto = document.getElementById("chk-auto-indexar");
+      if (chkAuto && chkAuto.checked && deColagem) {
+        executarExtracaoTexto(false, true, true);
+      }
     }
 
     function previsualizarIndexacao() {
       const t = document.getElementById("txt-bruto-extrair").value || "";
       const box = document.getElementById("box-indexados");
+      const btnPartes = document.getElementById("btn-salvar-partes-idx");
       if (!box) return;
-      if (!t.trim()) { box.style.display = "none"; return; }
+      if (!t.trim()) {
+        box.style.display = "none";
+        if (btnPartes) btnPartes.style.display = "none";
+        return;
+      }
       const ix = analisarTextoIndexacao(t);
       const itens = [];
-      if (ix.ip) itens.push(`<strong>IP:</strong> ${esc(ix.ip)}`);
+      if (ix.procNum) itens.push(`<strong>${esc(ix.procTipo || "Proc.")}:</strong> ${esc(ix.procNum)}`);
       if (ix.bo) itens.push(`<strong>Ocorrência (BO):</strong> ${esc(ix.bo)}`);
       if (ix.oficio) itens.push(`<strong>Ofício:</strong> ${esc(ix.oficio)}`);
       if (ix.eproc) itens.push(`<strong>Eproc:</strong> ${esc(ix.eproc)}`);
+      if (ix.dataIso) itens.push(`<strong>Data:</strong> ${esc(ix.dataIso.split("-").reverse().join("/"))}`);
+      if (ix.assunto) itens.push(`<strong>Assunto:</strong> ${esc(ix.assunto)}`);
+      if (ix.arma) itens.push(`<strong>Arma de Fogo:</strong> ${esc(ix.arma)}`);
+      if (ix.placas.length) itens.push(`<strong>Placas:</strong> ${esc(ix.placas.join(", "))}`);
       if (ix.cpfs.length) itens.push(`<strong>CPFs:</strong> ${esc(ix.cpfs.join(", "))}`);
+      if (ix.rgs.length) itens.push(`<strong>RGs:</strong> ${esc(ix.rgs.join(", "))}`);
       if (ix.fones.length) itens.push(`<strong>Telefones:</strong> ${esc(ix.fones.join(", "))}`);
       if (ix.emails.length) itens.push(`<strong>E-mails:</strong> ${esc(ix.emails.join(", "))}`);
+      if (ix.enderecos.length) itens.push(`<strong>Endereços:</strong> ${esc(ix.enderecos.join(" | "))}`);
+      if (ix.partes.length) itens.push(`<strong>Envolvidos:</strong> ${esc(ix.partes.map(p => `${p.nome} (${p.det1})`).join(", "))}`);
+      if (btnPartes) btnPartes.style.display = ix.partes.length ? "inline-flex" : "none";
       box.innerHTML = itens.length
         ? `<strong>📌 Campos detectados automaticamente:</strong><br>${itens.join(" &nbsp;•&nbsp; ")}`
-        : "Nenhum padrão numérico (IP, BO, Eproc, CPF) detectado ainda — você ainda pode inserir o texto no corpo.";
+        : "Nenhum padrão específico (BO, IP, Eproc, CPF, Arma) detectado — você ainda pode inserir o texto no corpo.";
       box.style.display = "block";
     }
 
-    function executarExtracaoTexto(inserirNoCorpo) {
+    function salvarPartesIndexadasNoCadastro() {
       const t = document.getElementById("txt-bruto-extrair").value || "";
       const ix = analisarTextoIndexacao(t);
-      if (ix.eproc) document.getElementById("doc-eproc").value = ix.eproc;
-      if (ix.ip) { document.getElementById("doc-proc-tipo").value = "IP"; document.getElementById("doc-proc-num").value = ix.ip; }
-      if (ix.bo) { document.getElementById("doc-ocorrencia").value = ix.bo; }
-      if (ix.oficio && !document.getElementById("doc-numero").value) {
-        document.getElementById("doc-numero").value = ix.oficio;
+      if (!ix.partes.length) { toast("Nenhuma parte identificada no texto."); return; }
+      const lista = appState.pessoas.partes || [];
+      let novos = 0;
+      ix.partes.forEach(pt => {
+        const existe = lista.some(x => (x.nome || "").trim().toLowerCase() === pt.nome.toLowerCase());
+        if (!existe) {
+          lista.push({ id: "pt_" + Date.now() + "_" + Math.floor(Math.random()*999), nome: pt.nome, det1: pt.det1, det2: pt.det2, det3: pt.det3 });
+          novos++;
+        }
+      });
+      appState.pessoas.partes = lista;
+      salvarEstado();
+      renderPessoas();
+      toast(novos ? `${novos} parte(s) adicionada(s) ao cadastro permanente!` : "As partes detectadas já estavam cadastradas.");
+    }
+
+    function executarExtracaoTexto(inserirNoCorpo, apenasVazios, silencioso) {
+      const t = document.getElementById("txt-bruto-extrair").value || "";
+      const ix = analisarTextoIndexacao(t);
+      const setIf = (id, val, force) => {
+        const el = document.getElementById(id);
+        if (!el || !val) return;
+        if (force || !el.value.trim()) el.value = val;
+      };
+      setIf("doc-eproc", ix.eproc, !apenasVazios);
+      if (ix.procNum) {
+        const pEl = document.getElementById("doc-proc-num");
+        if (!apenasVazios || !pEl.value.trim()) {
+          document.getElementById("doc-proc-tipo").value = ix.procTipo || "IP";
+          pEl.value = ix.procNum;
+        }
       }
+      setIf("doc-ocorrencia", ix.bo, !apenasVazios);
+      setIf("doc-numero", ix.oficio, false);
+      setIf("doc-data", ix.dataIso, !apenasVazios);
+      setIf("doc-assunto", ix.assunto, !apenasVazios);
+      setIf("doc-destinatario", ix.destinatario, false);
+
+      let armaAtualizada = false;
+      if (ix.arma) {
+        const objEl = document.getElementById("arma-objeto");
+        const q1El = document.getElementById("arma-q1");
+        if (objEl && (!apenasVazios || !objEl.value.trim())) {
+          objEl.value = ix.arma;
+          armaAtualizada = true;
+        }
+        if (q1El && (!apenasVazios || !q1El.value.trim() || q1El.value.trim() === "Revólver.")) {
+          q1El.value = /[.!?]$/.test(ix.arma) ? ix.arma : (ix.arma + ".");
+          armaAtualizada = true;
+        }
+        if (armaAtualizada && document.getElementById("doc-tipo").value === "auto_constatacao_arma") {
+          atualizarCamposArmaNoTexto();
+        }
+      }
+
       if (inserirNoCorpo && t.trim()) {
         appState.docAtual.blocos.push({ id: "b_" + Date.now(), tipo: "texto", titulo: "DADOS EXTRAÍDOS / ANEXO", conteudo: t.trim() });
         renderBlocos();
       }
-      fecharModal("modal-extrair");
+      if (!silencioso) {
+        fecharModal("modal-extrair");
+        toast("Dados indexados e aplicados ao documento!");
+      }
       atualizarPreview();
-      toast("Dados indexados e aplicados ao documento!");
     }
 
     // RASCUNHOS E BIBLIOTECA DE DOCUMENTOS
@@ -5127,13 +5743,17 @@
       const q3 = (document.getElementById("arma-q3").value || "Sim, apresenta condições de produzir disparos.").trim();
       const q4 = (document.getElementById("arma-q4").value || "Nada mais digno de registro foi observado pelos peritos além do já consignado.").trim();
 
-      const p1 = `Aos ${dia} dias do mês de ${mes} do ano de ${anoExtensoSimples(ano)} (${ano}), nesta cidade de ${cidade}/RS, no prédio onde funciona a Delegacia de Polícia, no Cartório desta repartição policial, presente o(a) Delegado(a) de Polícia ${nomeDelegado}, comigo, ${cargoAgente} ${nomeEscrivao}, compareceram os peritos nomeados ${perito1} e ${perito2}, os quais, nos termos do art. 159, § 1º, do Código de Processo Penal, prestaram o compromisso legal de bem e fielmente desempenharem o encargo, sem dolo nem malícia.`;
+      const fmtNegrito = (txt) => {
+        const limpo = String(txt || "").replace(/\*\*/g, "").trim();
+        return limpo && !/^_+$/.test(limpo) ? `**${limpo}**` : limpo;
+      };
+      const p1 = `Aos ${dia} dias do mês de ${mes} do ano de ${anoExtensoSimples(ano)} (${ano}), nesta cidade de ${cidade}/RS, no prédio onde funciona a Delegacia de Polícia, no Cartório desta repartição policial, presente o(a) Delegado(a) de Polícia ${nomeDelegado}, comigo, ${cargoAgente} ${nomeEscrivao}, compareceram os peritos nomeados ${fmtNegrito(perito1)} e ${fmtNegrito(perito2)}, os quais, nos termos do art. 159, § 1º, do Código de Processo Penal, prestaram o compromisso legal de bem e fielmente desempenharem o encargo, sem dolo nem malícia.`;
       const p2 = `Ato contínuo, passou-se à realização do EXAME DE FUNCIONAMENTO E POTENCIALIDADE, tendo por objeto ${objeto}, conforme descrito em Auto de Apreensão atinente à ocorrência nº ${ocorrencia}.`;
       const p3 = `Submetido o material aos exames de praxe, os peritos passaram a responder aos **QUESITOS** formulados pela Autoridade Policial:\n` +
-        `1. QUAL A ARMA APRESENTADA PARA EXAME? ${q1}\n` +
-        `2. QUAIS SUAS ATUAIS CONDIÇÕES DE FUNCIONAMENTO? ${q2}\n` +
-        `3. A ARMA APRESENTA CONDIÇÕES DE PRODUZIR DISPAROS? ${q3}\n` +
-        `4. OUTROS DADOS JULGADOS ÚTEIS: ${q4}`;
+        `1. QUAL A ARMA APRESENTADA PARA EXAME? ${fmtNegrito(q1)}\n` +
+        `2. QUAIS SUAS ATUAIS CONDIÇÕES DE FUNCIONAMENTO? ${fmtNegrito(q2)}\n` +
+        `3. A ARMA APRESENTA CONDIÇÕES DE PRODUZIR DISPAROS? ${fmtNegrito(q3)}\n` +
+        `4. OUTROS DADOS JULGADOS ÚTEIS: ${fmtNegrito(q4)}`;
       const p4 = `E, para constar, lavrou-se o presente auto, que lido e achado conforme, vai devidamente assinado pela Autoridade Policial, pelos peritos e por mim, ${cargoAgente}.`;
 
       appState.docAtual.blocos = [
@@ -5160,9 +5780,11 @@
         };
         const sDel = mkSig(nomeDelegado, "Autoridade Policial — Delegado(a) de Polícia", false);
         sDel.linha = 1;
-        const sPer1 = mkSig(perito1, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)", false);
+        const sPer1 = mkSig(perito1, "1º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)", false);
+        sPer1.papelPerito = "1º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)";
         sPer1.linha = 2;
-        const sPer2 = mkSig(perito2, "Perito(a) Nomeado(a) (Art. 159, § 1º CPP)", false);
+        const sPer2 = mkSig(perito2, "2º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)", false);
+        sPer2.papelPerito = "2º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)";
         sPer2.linha = 2;
         const sEsc = mkSig(nomeEscrivao, cargoAgente, true);
         sEsc.linha = 3;
@@ -5174,9 +5796,132 @@
         renderSignatarios();
       }
 
+      atualizarDatalistPeritosArma();
       renderBlocos();
       atualizarPreview();
       toast("Auto de Constatação de Arma de Fogo aplicado na folha A4!");
+    }
+
+    function atualizarTextoPrimeiroBlocoArma() {
+      if (!appState || !appState.docAtual || !Array.isArray(appState.docAtual.blocos) || !appState.docAtual.blocos.length) return;
+      const b1 = appState.docAtual.blocos[0];
+      if (!b1 || b1.tipo !== "texto") return;
+      const p1El = document.getElementById("arma-perito1");
+      const p2El = document.getElementById("arma-perito2");
+      const perito1 = ((p1El && p1El.value) || "________________________").trim();
+      const perito2 = ((p2El && p2El.value) || "________________________").trim();
+      const txt = b1.conteudo || "";
+      if (!/compareceram os peritos nomeados/i.test(txt)) return;
+
+      const fmtN = (v) => {
+        const l = String(v || "").replace(/\*\*/g, "").trim();
+        return l && !/^_+$/.test(l) ? `**${l}**` : l;
+      };
+      let novoTxt = txt.replace(
+        /(compareceram os peritos nomeados\s+)([\s\S]*?)(\s*,\s*os quais)/i,
+        `$1${fmtN(perito1)} e ${fmtN(perito2)}$3`
+      );
+      const listaSig = garantirAssinantesDoc();
+      if (listaSig[0] && listaSig[0].nome && !/Delegado\(a\)/i.test(listaSig[0].nome)) {
+        novoTxt = novoTxt.replace(
+          /(presente o\(a\) Delegado\(a\) de Polícia\s+)([\s\S]*?)(\s*,\s*comigo,)/i,
+          `$1${listaSig[0].nome.trim()}$3`
+        );
+      }
+      if (listaSig[3] && listaSig[3].nome && !/Escrivão|Inspetor|Comissário/i.test(listaSig[3].nome)) {
+        const cargo3 = (listaSig[3].cargo || "Escrivão(ã) de Polícia").trim();
+        novoTxt = novoTxt.replace(
+          /(,\s*comigo,\s*)([^,]+?)(\s*,\s*compareceram os peritos)/i,
+          `$1${cargo3} ${listaSig[3].nome.trim()}$3`
+        );
+      }
+      b1.conteudo = novoTxt;
+      renderBlocos();
+      atualizarPreview();
+    }
+
+    function atualizarCamposArmaNoTexto() {
+      if (!appState || !appState.docAtual || !Array.isArray(appState.docAtual.blocos)) return;
+      if (document.getElementById("doc-tipo").value !== "auto_constatacao_arma") return;
+      const blocos = appState.docAtual.blocos;
+      if (blocos.length < 3) return;
+      const ocorrencia = (document.getElementById("doc-ocorrencia").value || "xxxx/2026").trim();
+      const objeto = (document.getElementById("arma-objeto").value || "01 (uma) arma de fogo").trim();
+      const fmtN = (v) => {
+        const l = String(v || "").replace(/\*\*/g, "").trim();
+        return l && !/^_+$/.test(l) ? `**${l}**` : l;
+      };
+      const q1 = (document.getElementById("arma-q1").value || "Revólver.").trim();
+      const q2 = (document.getElementById("arma-q2").value || "O armamento encontra-se em condições de funcionamento.").trim();
+      const q3 = (document.getElementById("arma-q3").value || "Sim, apresenta condições de produzir disparos.").trim();
+      const q4 = (document.getElementById("arma-q4").value || "Nada mais digno de registro foi observado pelos peritos além do já consignado.").trim();
+
+      if (blocos[1] && blocos[1].tipo === "texto" && /EXAME DE FUNCIONAMENTO E POTENCIALIDADE/i.test(blocos[1].conteudo || "")) {
+        blocos[1].conteudo = `Ato contínuo, passou-se à realização do EXAME DE FUNCIONAMENTO E POTENCIALIDADE, tendo por objeto ${objeto}, conforme descrito em Auto de Apreensão atinente à ocorrência nº ${ocorrencia}.`;
+      }
+      if (blocos[2] && blocos[2].tipo === "texto" && /QUESITOS/i.test(blocos[2].conteudo || "")) {
+        blocos[2].conteudo = `Submetido o material aos exames de praxe, os peritos passaram a responder aos **QUESITOS** formulados pela Autoridade Policial:\n` +
+          `1. QUAL A ARMA APRESENTADA PARA EXAME? ${fmtN(q1)}\n` +
+          `2. QUAIS SUAS ATUAIS CONDIÇÕES DE FUNCIONAMENTO? ${fmtN(q2)}\n` +
+          `3. A ARMA APRESENTA CONDIÇÕES DE PRODUZIR DISPAROS? ${fmtN(q3)}\n` +
+          `4. OUTROS DADOS JULGADOS ÚTEIS: ${fmtN(q4)}`;
+      }
+      renderBlocos();
+      atualizarPreview();
+    }
+
+    function onSelecionarPeritoArma(num, nome) {
+      const inp = document.getElementById(num === 1 ? "arma-perito1" : "arma-perito2");
+      if (inp) inp.value = nome || "";
+      atualizarPeritosNoAutoArma(true);
+    }
+
+    function atualizarPeritosNoAutoArma(sincronizarSelect) {
+      const p1Nome = ((document.getElementById("arma-perito1") && document.getElementById("arma-perito1").value) || "").trim();
+      const p2Nome = ((document.getElementById("arma-perito2") && document.getElementById("arma-perito2").value) || "").trim();
+      if (sincronizarSelect) {
+        const sel1 = document.getElementById("arma-perito1-sel");
+        const sel2 = document.getElementById("arma-perito2-sel");
+        const pols = (appState && appState.pessoas && appState.pessoas.policiais) || [];
+        if (sel1) {
+          const m1 = pols.find(p => (p.nome || "").trim().toLowerCase() === p1Nome.toLowerCase());
+          sel1.value = m1 ? m1.nome : "";
+        }
+        if (sel2) {
+          const m2 = pols.find(p => (p.nome || "").trim().toLowerCase() === p2Nome.toLowerCase());
+          sel2.value = m2 ? m2.nome : "";
+        }
+      }
+
+      const blocos = (appState.docAtual && appState.docAtual.blocos) || [];
+      const temBlocoArma = blocos.some(b => b.tipo === "texto" && /compareceram os peritos nomeados/i.test(b.conteudo || ""));
+      if (!temBlocoArma) {
+        aplicarAutoConstatacaoArma(true);
+        return;
+      }
+
+      atualizarTextoPrimeiroBlocoArma();
+
+      const lista = garantirAssinantesDoc();
+      const atualizarSlotPerito = (idxSlot, nomePerito, rotuloPerito) => {
+        const nm = (nomePerito || "").replace(/_+/g, "").trim();
+        const info = buscarAssinaturaSalvaPorNome(nm);
+        if (!lista[idxSlot]) return;
+        lista[idxSlot].policialId = (info && info.id) ? ("policiais:" + info.id) : "";
+        lista[idxSlot].nome = nm || rotuloPerito;
+        lista[idxSlot].papelPerito = rotuloPerito;
+        lista[idxSlot].cargo = rotuloPerito;
+        lista[idxSlot].matricula = (info && info.mat) ? info.mat : "";
+        lista[idxSlot].assinaturaImg = (info && info.img) ? info.img : "";
+        lista[idxSlot].assinaturaAltura = (info && info.alt) ? info.alt : 72;
+        lista[idxSlot].linha = 2;
+      };
+      if (lista.length >= 3) {
+        atualizarSlotPerito(1, p1Nome, "1º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
+        atualizarSlotPerito(2, p2Nome, "2º Perito(a) Nomeado(a) (Art. 159, § 1º CPP)");
+        renderSignatarios();
+        atualizarPreview();
+      }
     }
 
     function verificarParametrosUrlFormatador() {

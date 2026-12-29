@@ -1,14 +1,14 @@
 {
-  "versao": "1.5.0",
-  "html": "formatador_documentos_v1_5_0.html",
+  "versao": "1.5.1",
+  "html": "formatador_documentos_v1_5_1.html",
   "arquivos": [
     "index.html",
-    "formatador_documentos_v1_5_0.html",
+    "formatador_documentos_v1_5_1.html",
     "manifest.json",
     "sw.js",
     "versao.json",
     "icon-192.png",
     "icon-512.png"
   ],
-  "notas": "Formatador v1.5.0: correcao da borda de pagina na impressao/PDF (reset de transform do zoom e margem 0.5mm para borda completa em todas as paginas)."
+  "notas": "Formatador v1.5.1: leitura automatica e indexador em 3 camadas (PDF/DOCX/OCR), isolamento estrito de dados da arma de fogo (tipo, marca, modelo, calibre e serie) no Objeto e Quesito 1, peritos e respostas dos quesitos em negrito, preservacao de rotulos de peritos e salvamento permanente automatico de assinatura digitalizada."
 }
